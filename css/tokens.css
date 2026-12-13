@@ -1,0 +1,87 @@
+/* =====================================================================
+   CocoNotas Web · TOKENS
+   Lo que se cambia aquí cambia en toda la web: tipografía, colores,
+   tamaños de letra, espacios, radios y sombras.
+   ===================================================================== */
+
+/* ---------- Tipografía: N27 (licencia de Cocolab, solo para esta web) ---------- */
+@font-face { font-family: "N27"; src: url("../fuentes/N27-Light.otf") format("opentype");   font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "N27"; src: url("../fuentes/N27-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "N27"; src: url("../fuentes/N27-Medium.otf") format("opentype");  font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "N27"; src: url("../fuentes/N27-Bold.otf") format("opentype");    font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* Fuente */
+  --fuente: "N27", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --peso-ligero: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-negrita: 700;
+
+  /* Colores de marca */
+  --naranja: #ff450d;
+  --naranja-hover: #ff5a26;
+  --naranja-claro: #ff8a5c;          /* naranja para texto sobre oscuro */
+  --naranja-texto: #c4380a;          /* naranja para texto sobre claro */
+  --naranja-suave: rgba(255, 69, 13, 0.14);
+
+  /* Fondos */
+  --negro: #0b0b0c;                  /* fondo de la página, entre paneles */
+  --negro-panel: #151517;            /* paneles oscuros */
+  --crema: #f3efe8;                  /* paneles claros */
+  --crema-2: #e9e3d9;
+  --ventana: #1e1e20;                /* ventanas de la app */
+  --ventana-barra: #2a2a2d;
+  --caja: #2c2c2f;
+
+  /* Texto */
+  --tinta: #151412;                  /* texto sobre crema */
+  --blanco: #f5f5f7;                 /* texto sobre oscuro */
+  --gris-claro: #b3b0ab;
+  --gris: #8d8a85;
+  --gris-oscuro: #5f5b55;
+
+  /* Colores de corrección (los mismos que la app) */
+  --rojo: #ff3b30;
+  --azul: #1f6fd6;
+  --verde: #30d158;
+  --amarillo: rgba(255, 214, 10, 0.55);
+
+  /* Escala de letra (fluida: crece con la pantalla, con mínimo y máximo) */
+  --t-titular: clamp(3rem, 7.4vw, 6.75rem);
+  --t-titulo: clamp(2.375rem, 5vw, 4.25rem);
+  --t-frase: clamp(2.125rem, 5.2vw, 4.625rem);
+  --t-subtitulo: 1.375rem;
+  --t-entrada: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --t-cuerpo: 1rem;
+  --t-pequeno: 0.875rem;
+  --t-mini: 0.75rem;
+
+  /* Espacios */
+  --hueco-pagina: 0.75rem;           /* separación entre paneles */
+  --relleno-panel: 7.5rem 2.5rem;
+  --ancho-max: 75rem;                /* 1200 px */
+
+  /* Radios */
+  --radio-panel: 2.25rem;
+  --radio-grande: 1.5rem;
+  --radio: 1rem;
+  --radio-pequeno: 0.625rem;
+  --redondo: 999px;
+
+  /* Sombras */
+  --sombra-ventana: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2.5rem 7rem rgba(0, 0, 0, 0.6);
+  --sombra-flotante: 0 1.25rem 3rem rgba(0, 0, 0, 0.5);
+  --sombra-crema: 0 2rem 5rem rgba(40, 25, 10, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+  /* Movimiento */
+  --curva: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@media (max-width: 51.25em) {      /* 820 px: móvil y tablet vertical */
+  :root {
+    --hueco-pagina: 0.5rem;
+    --relleno-panel: 5.25rem 1.25rem;
+    --radio-panel: 1.625rem;
+  }
+}

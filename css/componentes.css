@@ -1,0 +1,155 @@
+/* =====================================================================
+   CocoNotas Web · COMPONENTES
+   Piezas que se repiten: botones, barra, paneles, ventana de Mac,
+   escenas escalables, pastillas, stickers, checks y grano de película.
+   ===================================================================== */
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625em;
+  min-height: 3.5rem; padding: 0 1.75rem; border: 0; border-radius: var(--redondo);
+  background: var(--naranja); color: #fff;
+  font-size: 1.0625rem; font-weight: var(--peso-negrita); text-decoration: none; cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.boton:hover { background: var(--naranja-hover); transform: translateY(-1px); }
+.boton svg { width: 1.1em; height: 1.1em; flex: none; }
+.boton--blanco { background: #fff; color: var(--tinta); box-shadow: 0 0.75rem 1.875rem rgba(120, 30, 0, 0.25); }
+.boton--blanco:hover { background: #fff; }
+.boton--blanco svg { color: var(--naranja); }
+.boton--grande { min-height: 3.75rem; padding: 0 2rem; font-size: 1.125rem; }
+.boton--borde {
+  background: transparent; color: inherit; font-weight: var(--peso-medio);
+  box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.9;
+}
+.boton--borde:hover { background: transparent; opacity: 1; }
+.botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.centrado .botones { justify-content: center; }
+
+/* ---------- Barra superior flotante (pastilla de cristal) ---------- */
+.barra {
+  position: sticky; top: 1rem; z-index: 40; align-self: center;
+  display: flex; align-items: center; gap: 0.375rem;
+  padding: 0.375rem 0.375rem 0.375rem 1rem; margin-bottom: -4.75rem;
+  border-radius: var(--redondo);
+  background: rgba(28, 28, 30, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 0.625rem 1.875rem rgba(0, 0, 0, 0.35);
+}
+.barra a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem;
+  border-radius: var(--redondo); color: #d9d6d1; font-size: var(--t-pequeno); text-decoration: none;
+}
+.barra a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.barra .barra__marca { gap: 0.5rem; padding: 0 0.625rem 0 0; color: #fff; font-size: 0.9375rem; font-weight: var(--peso-negrita); }
+.barra .barra__marca img { width: 1.625rem; height: 1.625rem; }
+.barra .barra__descargar { padding: 0 1.125rem; background: var(--naranja); color: #fff; font-weight: var(--peso-negrita); }
+.barra .barra__descargar:hover { background: var(--naranja-hover); }
+@media (max-width: 51.25em) {
+  .barra { top: 0.625rem; padding: 0.3125rem 0.3125rem 0.3125rem 0.75rem; margin-bottom: -4.125rem; }
+  .barra .barra__enlace { display: none; }
+}
+
+/* ---------- Paneles (cada sección es un panel redondeado) ---------- */
+.panel { position: relative; overflow: hidden; border-radius: var(--radio-panel); padding: var(--relleno-panel); }
+.panel--oscuro { background: var(--negro-panel); color: var(--blanco); }
+.panel--crema  { background: var(--crema); color: var(--tinta); }
+.panel--naranja { background: var(--naranja); color: #fff; }
+.panel--oscuro .entrada, .panel--oscuro .suave { color: var(--gris-claro); }
+.panel--crema .entrada,  .panel--crema .suave  { color: var(--gris-oscuro); }
+.panel--naranja .suave { color: rgba(255, 255, 255, 0.85); }
+.panel > * { position: relative; z-index: 1; }
+
+/* ---------- Grano de película (SVG de ruido encima del degradado) ---------- */
+.panel > .grano { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.7; mix-blend-mode: overlay; }
+
+/* ---------- Escena escalable ----------
+   Las animaciones se dibujan en «píxeles de diseño» (el ancho de la escena dividido entre su ancho de diseño)
+   y se escalan solas con la pantalla. Dentro, todo se mide con  calc(N * var(--px)). */
+.escena { container-type: inline-size; width: 100%; margin-inline: auto; }
+.escena__lienzo {
+  --px: calc(100cqw / var(--ancho-diseno));
+  position: relative; width: 100cqw; height: calc(var(--alto-diseno) * var(--px));
+  font-size: calc(16 * var(--px));
+}
+
+/* ---------- Ventana de Mac ---------- */
+.ventana { position: absolute; overflow: hidden; border-radius: calc(16 * var(--px)); background: var(--ventana); box-shadow: var(--sombra-ventana); color: var(--blanco); }
+.ventana__barra {
+  display: flex; align-items: center; gap: calc(8 * var(--px)); height: calc(38 * var(--px)); padding: 0 calc(14 * var(--px));
+  background: var(--ventana-barra); box-shadow: inset 0 -0.5px 0 rgba(255, 255, 255, 0.08); font-size: calc(13 * var(--px)); white-space: nowrap;
+}
+.semaforo { display: flex; gap: calc(8 * var(--px)); }
+.semaforo span { width: calc(12 * var(--px)); height: calc(12 * var(--px)); border-radius: 50%; background: #ff5f57; }
+.semaforo span:nth-child(2) { background: #febc2e; }
+.semaforo span:nth-child(3) { background: #28c840; }
+
+/* Pantalla de la app (captura a doble resolución dentro de un marco redondeado) */
+.pantalla { position: relative; overflow: hidden; border-radius: calc(18 * var(--px)); box-shadow: var(--sombra-ventana); background: var(--ventana); }
+.pantalla > img { width: 100%; height: auto; }
+
+/* ---------- Stickers (piezas de la app flotando) ---------- */
+.sticker { position: absolute; z-index: 3; animation: flota 6s ease-in-out infinite; }
+.sticker--2 { animation-delay: -2s; }
+.sticker--3 { animation-delay: -4s; }
+@keyframes flota {
+  0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); }
+  50% { transform: translateY(calc(-10 * var(--px, 0.0625rem))) rotate(var(--giro, 0deg)); }
+}
+
+/* ---------- Pastilla pequeña (etiquetas) ---------- */
+.etiqueta {
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.5em 0.875em; border-radius: var(--redondo);
+  background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14); color: #d9d6d1;
+}
+
+/* ---------- Lista con checks ---------- */
+.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: flex; gap: 0.75rem; font-size: var(--t-cuerpo); line-height: 1.5; color: var(--gris-claro); }
+.checks strong { display: block; margin-bottom: 0.125rem; color: var(--blanco); font-size: 1.0625rem; }
+.checks svg { flex: none; width: 1.375rem; height: 1.375rem; margin-top: 0.1875rem; color: var(--naranja-claro); }
+@media (max-width: 51.25em) { .checks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Pestañas tipo «historias» (barra que se llena) ---------- */
+.historias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.historia {
+  display: flex; flex-direction: column; gap: 0.625rem; padding: 0; border: 0; background: none;
+  text-align: left; cursor: pointer; opacity: 0.5; transition: opacity 0.25s;
+}
+.historia:hover { opacity: 0.85; }
+.historia[aria-selected="true"] { opacity: 1; }
+.historia__linea { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.historia__linea span { display: block; height: 100%; background: var(--naranja); transform: scaleX(0); transform-origin: left; }
+.historia[aria-selected="true"] .historia__linea span { animation: llena var(--duracion, 8s) linear forwards; }
+.historias--quietas .historia[aria-selected="true"] .historia__linea span { animation: none; transform: scaleX(1); }
+@keyframes llena { to { transform: scaleX(1); } }
+.historia__num { font-size: 0.8125rem; font-weight: var(--peso-negrita); color: var(--naranja-claro); }
+.historia__titulo { font-size: 1.25rem; font-weight: var(--peso-negrita); letter-spacing: -0.01em; line-height: 1.25; }
+.historia__texto { font-size: 0.9375rem; line-height: 1.5; color: var(--gris-claro); max-height: 0; overflow: hidden; transition: max-height 0.4s; }
+.historia[aria-selected="true"] .historia__texto { max-height: 14rem; }
+@media (max-width: 51.25em) {
+  .historias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.875rem; }
+  .historia__titulo { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .historia[aria-selected="true"] .historia__linea span { animation: none; transform: scaleX(1); } }
+
+/* ---------- Aviso flotante sobre una pantalla ---------- */
+.aviso-escena {
+  position: absolute; left: 50%; bottom: calc(28 * var(--px)); z-index: 12; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.625em 1em; border-radius: var(--redondo);
+  background: rgba(20, 20, 22, 0.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16); color: var(--blanco); font-size: calc(15 * var(--px)); white-space: nowrap;
+}
+
+/* ---------- Diálogo (aviso «es para Mac» en el móvil) ---------- */
+.dialogo {
+  width: min(26rem, calc(100% - 2rem)); padding: 2rem 1.75rem 1.75rem; border: 0; border-radius: var(--radio-grande);
+  background: var(--crema); color: var(--tinta); text-align: center; box-shadow: var(--sombra-crema);
+}
+.dialogo::backdrop { background: rgba(11, 11, 12, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dialogo img { width: 4.5rem; height: 4.5rem; margin: 0 auto 1rem; }
+.dialogo h2 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.dialogo p { color: var(--gris-oscuro); margin-bottom: 1.5rem; }
+.dialogo .botones { flex-direction: column; }
+.dialogo .boton--borde { color: var(--tinta); }
+.dialogo__aviso { min-height: 1.5em; margin: 0.75rem 0 0 !important; font-size: var(--t-pequeno); color: var(--naranja-texto) !important; }
