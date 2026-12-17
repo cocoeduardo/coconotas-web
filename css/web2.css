@@ -1,0 +1,249 @@
+/* =====================================================================
+   CocoNotas Web 2.0 · «El escritorio del profe»
+   Boceto aprobado: lienzo «Coconotas UI 2.0», página «CocoNotas Web 2.0», mesa «4 · Boceto · el escritorio del profe».
+   Colores y fuente N27 de css/tokens.css. Los acentos en cursiva, en Fraunces (como cocolab.es).
+   1 Base y fondos · 2 Letras · 3 Botones · 4 Píldora · 5 Escena (llegada + demo) · 6 Escritorio · 7 Ventana y
+   anotaciones · 8 Pasos · 9 Tu Mac · 10 Ficha · 11 Descarga · 12 Preguntas · 13 Pie y diálogo · 14 Móvil
+   ===================================================================== */
+
+/* ---------- 1. Base y fondos ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:#f3efe8;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;font-family:var(--fuente);color:var(--tinta);background:#f3efe8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px;border-radius:6px}
+.contenedor{width:calc(100% - 5rem);max-width:90rem;margin:0 auto}
+/* crema con grano (como Cocolab · Formación) y negro con grano */
+.crema{background-color:#f3efe8;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>")}
+.negro{background-color:#0f0f10;color:var(--blanco);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.12'/></svg>")}
+
+/* ---------- 2. Letras: MAYÚSCULAS en N27 y una palabra en Fraunces cursiva ---------- */
+em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.titular{margin:0;font-size:clamp(2.75rem,5vw,4.5rem);line-height:.98;font-weight:500;letter-spacing:-.035em;text-transform:uppercase}
+.titular em{font-size:1.04em;letter-spacing:-.02em}
+.titulo{margin:0;font-size:clamp(2.25rem,4.4vw,4rem);line-height:.98;font-weight:500;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.titulo--claro{color:var(--blanco)}
+.entrada{margin:0;max-width:32rem;font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.5}
+.entrada--gris{color:var(--gris-oscuro)}
+.mini{margin:0;font-size:.6875rem;line-height:1.4;letter-spacing:.09em;text-transform:uppercase;color:#7a756d;font-variant-numeric:tabular-nums}
+.mini--tinta{color:var(--tinta)}
+.mini--gris{color:var(--gris)}
+.mini--claro{color:var(--blanco)}
+
+/* ---------- 3. Botones (una sola acción naranja por pantalla) ---------- */
+.botones{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.boton{display:inline-flex;align-items:center;gap:.55rem;height:3rem;padding:0 1.375rem;border:0;border-radius:var(--redondo);background:var(--naranja);color:#fff;font:inherit;font-size:1.0625rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s var(--curva),transform .2s var(--curva)}
+.boton svg{width:1.1rem;height:1.1rem}
+.boton:hover{background:var(--naranja-hover)}
+.boton:active{transform:scale(.98)}
+.boton--borde{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.boton--borde:hover{background:rgba(21,20,18,.06)}
+
+/* ---------- 4. La píldora (aparece al bajar) ---------- */
+.pildora{position:fixed;z-index:60;left:50%;top:.875rem;display:flex;align-items:center;gap:.625rem;height:2.75rem;padding:0 .375rem 0 .5rem;border-radius:var(--redondo);background:rgba(21,20,18,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25);
+  transform:translate(-50%,-160%);opacity:0;transition:transform .45s var(--curva),opacity .3s;pointer-events:none}
+.pildora.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.pildora__logo{flex:none;display:flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:700;text-decoration:none}
+.pildora__logo img{border-radius:6px}
+.pildora__donde{padding:0 .375rem;font-size:.75rem;font-weight:500;color:var(--gris-claro);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pildora__donde:empty{display:none}
+.pildora__descargar{flex:none;display:inline-flex;align-items:center;height:2rem;padding:0 .875rem;border-radius:var(--redondo);background:var(--naranja);font-size:.8125rem;font-weight:700;text-decoration:none}
+
+/* ---------- 5. Escena: llegada + demo, fija mientras se baja ---------- */
+/* 1 pantalla de llegada + 8 pasos + un poco de salida. --p (0→1) es la llegada; lo demás lo pone web2.js */
+.escena{position:relative;height:calc(100vh * 10)}
+.escena__fija{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
+.arriba{position:absolute;inset:0 0 auto;z-index:5;transform:translateY(calc(var(--p,0) * -9rem));opacity:calc(1 - var(--p,0) * 2.2)}
+.tira{display:flex;align-items:center;justify-content:space-between;height:1.875rem;padding:0 2.5rem;font-size:.65625rem;letter-spacing:.09em;text-transform:uppercase;color:#7a756d;border-bottom:1px solid rgba(21,20,18,.12);font-variant-numeric:tabular-nums}
+.tira span{display:flex;align-items:center;gap:.45rem}
+.vivo{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.18)}
+.regla{position:relative;height:8px;margin:0 2.5rem;background:repeating-linear-gradient(90deg,rgba(21,20,18,.25) 0 1px,transparent 1px 12px)}
+.regla::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:repeating-linear-gradient(90deg,rgba(21,20,18,.4) 0 1px,transparent 1px 120px)}
+.barra{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem 0}
+.logo{display:inline-flex;align-items:center;gap:.55rem;height:2.5rem;padding:0 1rem 0 .5rem;border-radius:10px;background:var(--tinta);color:#fff;font-size:1.0625rem;font-weight:700;text-decoration:none}
+.logo img{border-radius:6px}
+.pastillas-nav{display:flex;gap:.625rem}
+.pn{display:inline-flex;align-items:center;height:2.25rem;padding:0 1rem;border-radius:var(--redondo);border:1.5px solid var(--tinta);font-size:.9375rem;font-weight:500;text-decoration:none;transition:background .2s}
+.pn:hover{background:rgba(21,20,18,.06)}
+.pn--naranja{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.pn--naranja:hover{background:var(--naranja-hover)}
+
+.mensaje{position:absolute;z-index:3;left:2.5rem;top:15vh;width:min(54rem,60vw);display:flex;flex-direction:column;gap:1.375rem;
+  transform:translateY(calc(var(--p,0) * -45vh));opacity:calc(1 - var(--p,0) * 1.8)}
+
+/* el texto del paso, a la izquierda de la ventana */
+.paso{position:absolute;z-index:3;left:2.5rem;top:6.5rem;width:var(--col,19rem);display:flex;flex-direction:column;gap:1rem;opacity:0;transform:translateY(1rem);transition:opacity .4s,transform .5s var(--curva);pointer-events:none}
+.listo .paso{opacity:1;transform:none;transition-delay:.15s}
+.paso__titulo{margin:0;font-size:clamp(2rem,3.1vw,3.1rem);line-height:.98;font-weight:500;letter-spacing:-.03em;text-transform:uppercase}
+.paso__frase{margin:0;font-size:1.0625rem;line-height:1.5;color:var(--gris-oscuro)}
+.paso.cambiando .paso__titulo,.paso.cambiando .paso__frase,.paso.cambiando .mini{opacity:0}
+.paso__titulo,.paso__frase,.paso .mini{transition:opacity .2s}
+
+/* ---------- 6. El escritorio del profe ---------- */
+.escritorio{position:absolute;inset:0;z-index:1;transform:translateY(calc(var(--p,0) * -7vh));pointer-events:none}
+.escritorio > *{position:absolute;left:var(--x);top:var(--y)}
+.ic{width:6rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.71875rem;line-height:1.2;text-align:center}
+.ic small{display:block;max-width:6rem;padding:1px 5px;border-radius:4px;font-size:inherit}
+.ic--sel small{background:#2f6fe0;color:#fff}
+.carp{position:relative;display:block;width:62px;height:46px;margin-top:8px;border-radius:5px;background:linear-gradient(#8cc4f7,#5ea8ef);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.15)}
+.carp::before{content:"";position:absolute;left:0;top:-7px;width:26px;height:10px;border-radius:4px 4px 0 0;background:#6fb2f2}
+.carp--verde{background:linear-gradient(#a7dcae,#5bbd6c)}.carp--verde::before{background:#7ccb88}
+.doc{position:relative;display:block;width:46px;height:58px;border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);overflow:hidden}
+.doc::before{content:"";position:absolute;right:0;top:0;border-width:0 12px 12px 0;border-style:solid;border-color:#f3efe8 #f3efe8 #d9d2c6 #d9d2c6;z-index:1}
+.doc i{position:absolute;left:7px;right:9px;height:2px;background:#ddd7cc}
+.doc i:nth-of-type(1){top:12px}.doc i:nth-of-type(2){top:18px}.doc i:nth-of-type(3){top:24px}
+.doc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.doc b{position:absolute;left:0;right:0;bottom:7px;margin:auto;width:max-content;padding:1px 4px;border-radius:2px;font-size:8.5px;color:#fff;letter-spacing:.04em}
+.zip{background:#8a8a8a}.xls{background:#1d7044}.pdf{background:#e0322b}
+.nota{width:10.5rem;padding:1rem 1rem 1.125rem;background:#ffe98a;box-shadow:0 10px 20px rgba(60,40,10,.18);font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font-size:1.1875rem;line-height:1.2;color:#3b2f10;transform:rotate(-5deg)}
+.nota::before{content:"";position:absolute;left:50%;top:-9px;width:60px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55)}
+.pegatina{display:grid;place-items:center;width:6.75rem;height:6.75rem;border-radius:50%;background:var(--tinta);color:#fff;text-align:center;font-size:.71875rem;line-height:1.25;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transform:rotate(12deg);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.pegatina em{font-size:1.3rem;letter-spacing:0}
+.pegatina--naranja{background:var(--naranja)}
+
+/* ---------- 7. La ventana de la app y sus anotaciones ---------- */
+.ventana{position:absolute;z-index:2;border-radius:14px;overflow:hidden;background:#1e1e20;transform-origin:0 0;will-change:transform;
+  box-shadow:0 0 0 1px rgba(0,0,0,.18),0 40px 90px rgba(40,25,10,.35),0 10px 26px rgba(40,25,10,.2)}
+.ventana__pantalla{position:relative;aspect-ratio:2560/1580;background:#1b1b1d}
+.ventana__pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.ventana__pantalla video.activo{opacity:1}
+.ventana--clara{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 30px 70px rgba(40,25,10,.28)}
+
+/* Una anotación: punto en la pieza de la app, línea fina y rótulo («las entrañas») */
+.notas-app{position:absolute;inset:0;pointer-events:none}
+.na{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;flex-direction:row}
+.na--izq{flex-direction:row-reverse;transform:translateX(-100%)}
+.na::before{content:"";flex:none;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 4px rgba(255,69,13,.25);transform:scale(0);transition:transform .3s var(--curva)}
+.na__linea{flex:none;width:var(--l,3.5rem);height:0;border-top:1.5px solid var(--naranja);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva) .12s}
+.na--izq .na__linea{transform-origin:right}
+.na__rotulo{display:inline-flex;align-items:center;gap:.4rem;height:1.625rem;padding:0 .625rem;border-radius:var(--redondo);background:var(--naranja);color:#fff;font-size:.6875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s .45s,transform .4s var(--curva) .45s;box-shadow:0 6px 16px rgba(255,69,13,.35)}
+.na__rotulo b{font-weight:700;opacity:.75;font-variant-numeric:tabular-nums}
+.na.on::before{transform:scale(1)}
+.na.on .na__linea{transform:scaleX(1)}
+.na.on .na__rotulo{opacity:1;transform:none}
+
+/* ---------- 8. Los pasos, como pastillas (los vistos en negro, el actual con número naranja) ---------- */
+.pasos{position:absolute;z-index:3;left:2.5rem;right:2.5rem;bottom:1.5rem;display:flex;flex-wrap:nowrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.pasos li{opacity:0;transform:translateY(1.25rem);transition:opacity .35s,transform .45s var(--curva);transition-delay:calc(var(--i) * 55ms)}
+.listo .pasos li{opacity:1;transform:none}
+.pasos button{display:inline-flex;align-items:center;gap:.5rem;height:2.125rem;padding:0 .8rem 0 .375rem;border-radius:var(--redondo);border:1.5px solid rgba(21,20,18,.25);background:transparent;color:var(--gris-oscuro);font:inherit;font-size:.8125rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pasos button i{display:inline-grid;place-items:center;width:1.375rem;height:1.375rem;border-radius:50%;background:rgba(21,20,18,.08);font-style:normal;font-size:.65625rem;font-weight:700;color:var(--tinta);transition:background .25s,color .25s}
+.pasos .visto button{color:var(--tinta);border-color:var(--tinta)}
+.pasos .visto button i{background:var(--tinta);color:#fff}
+.pasos .actual button{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pasos .actual button i{background:var(--naranja);color:#fff}
+
+/* ---------- 9. Tu Mac ---------- */
+.seccion{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.625rem;border-top:1px solid rgba(21,20,18,.85);font-size:.9375rem}
+.seccion span:first-child{display:flex;align-items:center;gap:.625rem;font-variant-numeric:tabular-nums}
+.seccion i{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--tinta);color:#fff;font-style:normal;font-size:.6875rem;font-weight:700}
+.seccion a{text-decoration:none;color:var(--naranja-texto)}
+.seccion--clara{border-color:rgba(255,255,255,.7)}
+.seccion--clara i{background:var(--naranja)}
+.tu-mac{position:relative;height:calc(100vh * 3)}
+.tu-mac__fija{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:1.75rem;padding:5rem 2.5rem 2.5rem}
+.tu-mac__cabecera{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem}
+.tu-mac__cabecera .titulo{max-width:44rem}
+.tu-mac__cabecera .entrada{max-width:28rem}
+.tu-mac__escena{position:relative;flex:1;min-height:0}
+.tu-mac__atras{position:absolute;left:0;top:0;width:min(62%,calc((100vh - 22rem) * 2560 / 1580))}
+/* --q 0 → escondida detrás · 1 → fuera, solapada y un poco girada */
+.tu-mac__delante{position:absolute;right:0;bottom:0;width:min(56%,calc((100vh - 24rem) * 2560 / 1580));z-index:2;
+  transform:translate(calc((1 - var(--q,0)) * -30%), calc((1 - var(--q,0)) * -18%)) scale(calc(.9 + var(--q,0) * .1)) rotate(calc(var(--q,0) * 1.2deg));opacity:calc(var(--q,0) * 3);will-change:transform}
+.tu-mac__nota{position:absolute;z-index:3;left:44%;bottom:-.5rem;width:13rem;font-size:1.3rem;opacity:calc(var(--q,0) * 2 - 1)}
+
+/* ---------- 10. Lo que hay dentro: ficha técnica en filas ---------- */
+.ficha{padding:2.5rem 0 5rem}
+.ficha .titulo{margin:3.5rem 0 2.75rem}
+.filas{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.filas li{display:grid;grid-template-columns:5.5rem 16rem 1fr 14rem;align-items:baseline;gap:1.5rem;padding:1.375rem 0;border-top:1px solid rgba(255,255,255,.14)}
+.filas__c{font-size:.6875rem;letter-spacing:.1em;color:var(--gris);font-variant-numeric:tabular-nums}
+.filas h3{margin:0;font-size:1.875rem;font-weight:500;letter-spacing:-.02em;text-transform:uppercase}
+.filas p{margin:0;font-size:1rem;line-height:1.5;color:var(--gris-claro)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.375rem;justify-content:flex-end}
+.etiquetas span{display:inline-flex;align-items:center;height:1.625rem;padding:0 .7rem;border-radius:var(--redondo);border:1px solid rgba(255,255,255,.3);font-size:.75rem}
+
+/* ---------- 11. Descarga: tarjeta oscura que sube torcida y se endereza ---------- */
+.descarga{padding:2.5rem 0 6rem;scroll-margin-top:3rem}
+.tarjeta{position:relative;overflow:hidden;width:calc(100% - 5rem);max-width:90rem;margin:2.5rem auto 0;padding:4rem;border-radius:2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;
+  transform:translateY(calc((1 - var(--t,1)) * 30%)) rotate(calc((1 - var(--t,1)) * -3deg));transform-origin:50% 100%;box-shadow:0 40px 90px rgba(40,25,10,.35);will-change:transform}
+.tarjeta__forma{position:absolute;right:-6rem;bottom:-9rem;width:29rem;height:24rem;border-radius:4rem;background:var(--naranja);transform:rotate(-14deg)}
+.tarjeta > div:not(.tarjeta__forma):not(.pegatina){position:relative}
+.tarjeta__llamada{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
+.tarjeta__llamada img{border-radius:20px}
+.tarjeta__detalles{display:flex;flex-direction:column;gap:.875rem;font-size:.9375rem;line-height:1.5;color:var(--gris-claro)}
+.instalar{margin:0 0 1rem;padding:0 0 0 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.instalar strong{color:#fff;font-weight:500}
+.requisitos{margin:0;padding:0;list-style:none}
+.requisitos li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid rgba(255,255,255,.1);color:var(--blanco)}
+.requisitos span{color:var(--gris)}
+.tarjeta .pegatina{position:absolute;left:46%;top:-1.25rem;width:7.5rem;height:7.5rem;font-size:.8125rem;transform:rotate(-10deg)}
+
+/* ---------- 12. Preguntas ---------- */
+.preguntas{padding:2.5rem 0 7rem;scroll-margin-top:3rem}
+.preguntas__fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;margin-top:3.5rem;align-items:start}
+.preguntas__lista details{border-top:1.5px solid var(--tinta)}
+.preguntas__lista details:last-child{border-bottom:1.5px solid var(--tinta)}
+.preguntas__lista summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-size:1.375rem;font-weight:500;cursor:pointer;list-style:none}
+.preguntas__lista summary::-webkit-details-marker{display:none}
+.preguntas__lista summary::after{content:"+";font-size:1.625rem;font-weight:300;line-height:1}
+.preguntas__lista details[open] summary::after{content:"–"}
+.preguntas__lista p{margin:-.25rem 0 1.25rem;max-width:40rem;font-size:1rem;line-height:1.55;color:var(--gris-oscuro)}
+
+/* ---------- 13. Pie y diálogo ---------- */
+.pie{position:relative;overflow:hidden;height:20rem}
+.pie__fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2.25rem;font-size:.875rem;color:var(--gris-claro)}
+.pie__fila strong{color:#fff;font-weight:700}
+.pie__enlaces{display:flex;gap:1.5rem}
+.pie__enlaces a{text-decoration:none}
+.pie__enlaces a:hover{color:#fff}
+.pie__marca{position:absolute;left:1.5rem;right:1.5rem;bottom:-.2em;margin:0;font-size:min(17.5vw,15.75rem);line-height:1;font-weight:700;letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);white-space:nowrap;text-align:center}
+.dialogo{max-width:22rem;padding:2rem;border:0;border-radius:1.5rem;background:var(--tinta);color:#fff;text-align:center}
+.dialogo::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dialogo img{margin:0 auto 1rem;border-radius:14px}
+.dialogo h2{margin:0 0 .5rem;font-size:1.25rem;font-weight:500}
+.dialogo p{margin:0 0 1.25rem;font-size:.9375rem;line-height:1.5;color:var(--gris-claro)}
+.dialogo .botones{justify-content:center}
+.dialogo .boton--borde:hover{background:rgba(255,255,255,.08)}
+.dialogo__aviso{margin:1rem 0 0 !important;font-size:.8125rem !important;word-break:break-all}
+
+/* ---------- 14. Móvil y movimiento reducido: sin escenas fijas, todo apilado ---------- */
+@media (max-width: 56rem), (prefers-reduced-motion: reduce){
+  .escena,.tu-mac{height:auto}
+  .escena__fija,.tu-mac__fija{position:static;height:auto;overflow:visible}
+  .escena__fija{display:flex;flex-direction:column;gap:2rem;padding:0 0 3.5rem}
+  .arriba{position:static;transform:none;opacity:1}
+  .mensaje{position:static;width:auto;padding:0 1.25rem;transform:none;opacity:1}
+  .escritorio{display:none}
+  .ventana{position:static;width:calc(100% - 2.5rem);margin:0 auto;transform:none !important}
+  .paso,.pasos{display:none}
+  .fichas{display:flex;flex-direction:column;gap:3rem;padding:1rem 1.25rem 0}
+  .ficha-paso{display:flex;flex-direction:column;gap:.875rem}
+  .ficha-paso h3{margin:0;font-size:1.75rem;line-height:1;font-weight:500;letter-spacing:-.02em;text-transform:uppercase}
+  .ficha-paso p{margin:0;font-size:1rem;line-height:1.5;color:var(--gris-oscuro)}
+  .ficha-paso .ventana{width:100%}
+  .tu-mac__fija{padding:3.5rem 1.25rem}
+  .tu-mac__cabecera{flex-direction:column;align-items:flex-start;gap:1rem}
+  .tu-mac__escena{flex:none;display:flex;flex-direction:column;gap:1rem}
+  .tu-mac__atras,.tu-mac__delante{position:static;width:100%;transform:none;opacity:1}
+  .tu-mac__nota{position:static;opacity:1;margin:0 auto}
+  .tarjeta{grid-template-columns:1fr;gap:2.5rem;padding:2.5rem 1.5rem 3rem;transform:none}
+  .tarjeta .pegatina{left:auto;right:1rem;top:1rem;width:5.5rem;height:5.5rem;font-size:.6875rem}
+  .preguntas__fila{grid-template-columns:1fr;gap:2rem}
+  .filas li{grid-template-columns:1fr;gap:.5rem}
+  .etiquetas{justify-content:flex-start}
+}
+@media (max-width: 56rem){
+  .contenedor,.tarjeta{width:calc(100% - 2.5rem)}
+  .tira{padding:0 1.25rem}.tira span:nth-child(n+3){display:none}
+  .regla{margin:0 1.25rem}
+  .barra{padding:.875rem 1.25rem 0}
+  .pastillas-nav .pn:not(.pn--naranja){display:none}
+  .titular{font-size:2.75rem}
+  .pie{height:13rem}
+  .pildora__donde{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important}
+}

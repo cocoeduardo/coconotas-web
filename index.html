@@ -3,468 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CocoNotas · Toda tu corrección, en un solo sitio</title>
-<meta name="description" content="Entregas, correcciones, rúbricas y calificaciones, conectadas. La forma más eficiente de corregir los trabajos de tus alumnos. Beta gratuita para Mac.">
-<meta name="theme-color" content="#0b0b0c">
-
-<!-- Al compartir el enlace (WhatsApp, correo, redes) -->
+<title>CocoNotas · Empieza a corregir de otra manera</title>
+<meta name="description" content="Tus correcciones, tus rúbricas y tus notas en un solo sitio. Hecha por un docente, para docentes. Beta gratuita para Mac.">
+<meta name="theme-color" content="#f3efe8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="CocoNotas">
-<meta property="og:title" content="CocoNotas · Toda tu corrección, en un solo sitio">
-<meta property="og:description" content="Entregas, correcciones, rúbricas y calificaciones, conectadas. Beta gratuita para Mac.">
+<meta property="og:title" content="CocoNotas · Empieza a corregir de otra manera">
+<meta property="og:description" content="Tus correcciones, tus rúbricas y tus notas en un solo sitio. Beta gratuita para Mac.">
 <meta property="og:image" content="https://cocoeduardo.github.io/coconotas-web/img/compartir.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fuentes/N27-Bold.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/componentes.css">
-<link rel="stylesheet" href="css/secciones.css">
-<script>document.documentElement.classList.add('js');</script>
-<script src="js/main.js" defer></script>
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+<link rel="preload" href="./fuentes/N27-Medium.otf" as="font" type="font/otf" crossorigin>
+<!-- Fraunces (libre, OFL): la cursiva de los acentos, como en cocolab.es. PENDIENTE: alojarla aquí (ahora viene de Google Fonts). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="css/web2.css">
 </head>
 <body>
 
-<!-- Ruido para el grano de película (lo usan la portada y el cierre) -->
-<svg width="0" height="0" aria-hidden="true" style="position: absolute;">
-  <filter id="ruido" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" stitchTiles="stitch"/>
-    <feColorMatrix type="saturate" values="0"/>
-    <feComponentTransfer>
-      <feFuncR type="linear" slope="2.2" intercept="-0.6"/>
-      <feFuncG type="linear" slope="2.2" intercept="-0.6"/>
-      <feFuncB type="linear" slope="2.2" intercept="-0.6"/>
-    </feComponentTransfer>
-  </filter>
-</svg>
+<!-- La píldora: aparece al bajar, con el paso o la sección en la que estás -->
+<header class="pildora" data-pildora aria-label="Navegación">
+  <a class="pildora__logo" href="#arriba"><img src="./img/icono-512.png" alt="" width="24" height="24">CocoNotas</a>
+  <span class="pildora__donde" data-donde></span>
+  <a class="pildora__descargar" href="#descargar" data-descarga>Descargar</a>
+</header>
 
-<div class="pagina">
+<main id="arriba">
 
-  <!-- ============ BARRA ============ -->
-  <nav class="barra" aria-label="Principal">
-    <a class="barra__marca" href="#"><img src="img/icono-512.png" alt="" width="26" height="26">CocoNotas</a>
-    <a class="barra__enlace" href="#como-funciona">Cómo funciona</a>
-    <a class="barra__enlace" href="#ia">IA</a>
-    <a class="barra__enlace" href="#archivos">Tus archivos</a>
-    <a class="barra__enlace" href="#preguntas">Preguntas</a>
-    <a class="barra__descargar" href="#descargar">Descargar</a>
-  </nav>
+  <!-- ============ 1 · Llegada + demo: una sola escena fija. El scroll la mueve ============ -->
+  <section class="escena" data-escena aria-label="CocoNotas en funcionamiento">
+    <div class="escena__fija crema" data-fija>
 
-  <main>
-  <!-- ============ 1 · PORTADA ============ -->
-  <section class="panel panel--oscuro portada" aria-labelledby="titular">
-    <svg class="grano" aria-hidden="true"><rect width="100%" height="100%" filter="url(#ruido)"/></svg>
-    <div class="portada__horizonte" aria-hidden="true"></div>
-
-    <div class="contenedor centrado portada__texto">
-      <p class="etiqueta antetitulo">Beta gratuita · para Mac</p>
-      <h1 id="titular" class="titular">Toda tu corrección,<br>en <span class="resalte">un solo sitio</span>.</h1>
-      <p class="entrada portada__entrada">Entregas, correcciones, rúbricas y calificaciones, conectadas. La forma más eficiente de corregir los trabajos de tus alumnos.</p>
-      <div class="botones">
-        <a class="boton" href="#descargar" data-descarga>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          Descargar para Mac
-        </a>
-        <a class="boton boton--borde" href="#como-funciona">Pruébala aquí</a>
+      <!-- La tira técnica y la barra de arriba (se van al bajar) -->
+      <div class="arriba" data-arriba>
+        <div class="tira">
+          <span>CocoNotas · <span data-version-corta>beta</span></span>
+          <span><i class="vivo"></i>Beta gratuita · funcionando</span>
+          <span>macOS 26 · Mac con chip de Apple</span>
+          <span>Hecha en Pamplona · Cocolab</span>
+        </div>
+        <div class="regla" aria-hidden="true"></div>
+        <nav class="barra" aria-label="Principal">
+          <a class="logo" href="#arriba"><img src="./img/icono-512.png" alt="" width="26" height="26">CocoNotas</a>
+          <div class="pastillas-nav">
+            <a class="pn" href="#como-funciona" data-ver-demo>Cómo funciona</a>
+            <a class="pn" href="#tu-mac">Tu Mac</a>
+            <a class="pn" href="#preguntas">Preguntas</a>
+            <a class="pn pn--naranja" href="#descargar" data-descarga>Descargar</a>
+          </div>
+        </nav>
       </div>
+
+      <!-- El escritorio del profe (de adorno: carpetas, entregas, un pósit y una pegatina) -->
+      <div class="escritorio" data-escritorio aria-hidden="true">
+        <div class="ic" style="--x:70.1%;--y:14.4%"><span class="carp"></span><small>2º Diseño Gráfico</small></div>
+        <div class="ic" style="--x:78.5%;--y:13.1%"><span class="carp"></span><small>1º GPI</small></div>
+        <div class="ic" style="--x:87.5%;--y:15.1%"><span class="carp carp--verde"></span><small>Rúbricas viejas</small></div>
+        <div class="ic ic--sel" style="--x:73.6%;--y:27.8%"><span class="doc"><i></i><i></i><b class="zip">ZIP</b></span><small>Entregas_FINAL (2).zip</small></div>
+        <div class="ic" style="--x:82.6%;--y:29.1%"><span class="doc"><i></i><i></i><i></i><b class="xls">XLSX</b></span><small>Notas 2ºB DEFINITIVO.xlsx</small></div>
+        <div class="ic" style="--x:77.1%;--y:42.2%"><span class="doc"><i></i><i></i><b class="pdf">PDF</b></span><small>IMG_4521 (1).pdf</small></div>
+        <div class="ic" style="--x:84%;--y:44%"><span class="doc"><img src="img/pdf-lucia.jpg" alt="" loading="lazy"><b class="pdf">PDF</b></span><small>Trabajo_Lucia_ok_v3.pdf</small></div>
+        <div class="nota" style="--x:61.1%;--y:33.3%">Corregir 2ºB antes del viernes!!</div>
+        <div class="pegatina" style="--x:90.7%;--y:26.2%">Hecha<br>en el<br><em>aula</em></div>
+      </div>
+
+      <!-- El mensaje -->
+      <div class="mensaje" data-mensaje>
+        <p class="mini mini--tinta">● Para profes que corrigen en el Mac</p>
+        <h1 class="titular">Empieza a corregir<br><em>de otra manera.</em></h1>
+        <p class="entrada">Tus correcciones, tus rúbricas y tus notas en un solo sitio. Hecha por un docente, para docentes.</p>
+        <div class="botones">
+          <a class="boton" href="#descargar" data-descarga>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            Descargar para Mac
+          </a>
+          <a class="boton boton--borde" href="#como-funciona" data-ver-demo>Ver cómo funciona</a>
+        </div>
+        <p class="mini">Gratis en la beta · sin registro · tus archivos se quedan en tu Mac</p>
+      </div>
+
+      <!-- El texto del paso (a la izquierda, cuando la demo ya está en su sitio) -->
+      <div class="paso" data-paso-texto aria-live="polite">
+        <p class="mini mini--tinta"><span data-paso-numero>01</span> / 08</p>
+        <h2 class="paso__titulo" data-paso-titulo>CocoNotas, <em>recién abierta</em></h2>
+        <p class="paso__frase" data-paso-frase></p>
+        <p class="mini" data-paso-nota></p>
+      </div>
+
+      <!-- La app: una ventana con un vídeo por paso y sus anotaciones encima -->
+      <div class="ventana" data-ventana id="como-funciona">
+        <div class="ventana__pantalla">
+          <video data-paso="0" muted loop playsinline preload="auto" src="videos/inicio.mp4" aria-label="La pantalla de inicio de CocoNotas"></video>
+          <video data-paso="1" muted loop playsinline preload="none" data-src="videos/importar.mp4" aria-label="Importar un curso con IA"></video>
+          <video data-paso="2" muted loop playsinline preload="none" data-src="videos/entregas.mp4" aria-label="Las entregas de un ejercicio"></video>
+          <video data-paso="3" muted loop playsinline preload="none" data-src="videos/anotar.mp4" aria-label="Anotar el PDF y puntuar la rúbrica"></video>
+          <video data-paso="4" muted loop playsinline preload="none" data-src="videos/ia.mp4" aria-label="La IA propone correcciones"></video>
+          <video data-paso="5" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" aria-label="La tabla de calificaciones"></video>
+          <video data-paso="6" muted loop playsinline preload="none" data-src="videos/nuevo.mp4" aria-label="Un ejercicio nuevo con su rúbrica"></video>
+          <video data-paso="7" muted loop playsinline preload="none" data-src="videos/zip.mp4" aria-label="Soltar el zip de entregas"></video>
+          <div class="notas-app" data-anotaciones aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Los 8 pasos, como pastillas -->
+      <ol class="pasos" data-pasos aria-label="Pasos de la demo"></ol>
     </div>
+  </section>
 
-    <!-- Escena: se corrige el trabajo, se puntúa la rúbrica y la nota salta a Calificaciones (bucle de 10 s) -->
-    <div class="escena portada__escena">
-      <div class="escena__lienzo" style="--ancho-diseno: 1100; --alto-diseno: 760;" role="img" aria-label="Se corrige un trabajo, se puntúa la rúbrica y la nota aparece sola en la tabla de calificaciones">
-
-        <div class="ventana" style="left: calc(100 * var(--px)); top: calc(40 * var(--px)); width: calc(900 * var(--px)); height: calc(560 * var(--px));">
-          <div class="ventana__barra">
-            <span class="semaforo"><span></span><span></span><span></span></span>
-            <span style="margin-left: calc(6 * var(--px)); color: #c7c7cc;">Eduardo Tanco</span>
-            <span class="suave">· E_06 · Brandbook NEXO</span>
-          </div>
-
-          <!-- documento: página real del brandbook con las correcciones del profesor -->
-          <div class="doc">
-            <div class="doc__pagina">
-              <img src="img/trabajo/pagina-21.jpg" alt="" width="1600" height="1131">
-              <span class="doc__subrayado"></span>
-              <svg class="doc__trazo" viewBox="0 0 440 311" aria-hidden="true"><rect x="259" y="84" width="68" height="18" rx="3"/></svg>
-              <span class="doc__nota">Más aire sobre el título</span>
-              <span class="doc__caja"></span>
-            </div>
-            <span class="doc__paginador">‹&nbsp; Página 21 de 28 &nbsp;›</span>
-          </div>
-
-          <!-- rúbrica lateral, como la de la app -->
-          <div class="rubrica">
-            <div class="rubrica__alumno">
-              <span class="rubrica__nombre"><strong>Eduardo Tanco</strong><span>Curso de ejemplo · E_06 · 3 de 24</span></span>
-              <span class="rubrica__flechas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></span>
-            </div>
-            <div class="rubrica__cabecera"><strong>Rúbrica · Brandbook</strong><span>10 puntos</span></div>
-            <div class="criterio" style="--fr: 0.8;  --t0: 32;"><div class="criterio__fila"><span class="criterio__num c1">1</span><span class="criterio__nombre">Sistema de logotipo</span><span class="criterio__valor"><span class="criterio__guion g1">–</span><span class="criterio__puntos v1">2</span></span><span class="criterio__max">/ 2,5</span></div><div class="criterio__barra"><span class="criterio__pista"></span><span class="criterio__lleno l1"></span><span class="criterio__marcas"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="criterio__bola b1"></span></div></div>
-            <div class="criterio" style="--fr: 1;"><div class="criterio__fila"><span class="criterio__num c2">2</span><span class="criterio__nombre">Aplicaciones</span><span class="criterio__valor"><span class="criterio__guion g2">–</span><span class="criterio__puntos v2">2,5</span></span><span class="criterio__max">/ 2,5</span></div><div class="criterio__barra"><span class="criterio__pista"></span><span class="criterio__lleno l2"></span><span class="criterio__marcas"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="criterio__bola b2"></span></div></div>
-            <div class="criterio" style="--fr: 0.8;"><div class="criterio__fila"><span class="criterio__num c3">3</span><span class="criterio__nombre">Color</span><span class="criterio__valor"><span class="criterio__guion g3">–</span><span class="criterio__puntos v3">2</span></span><span class="criterio__max">/ 2,5</span></div><div class="criterio__barra"><span class="criterio__pista"></span><span class="criterio__lleno l3"></span><span class="criterio__marcas"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="criterio__bola b3"></span></div></div>
-            <div class="criterio" style="--fr: 0.8;"><div class="criterio__fila"><span class="criterio__num c4">4</span><span class="criterio__nombre">Tipografía</span><span class="criterio__valor"><span class="criterio__guion g4">–</span><span class="criterio__puntos v4">2</span></span><span class="criterio__max">/ 2,5</span></div><div class="criterio__barra"><span class="criterio__pista"></span><span class="criterio__lleno l4"></span><span class="criterio__marcas"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="criterio__bola b4"></span></div></div>
-            <div class="rubrica__pie"><span class="suave">Nota</span><span class="rubrica__total">8,5</span><span class="suave">/ 10</span><span class="rubrica__completa">Completa</span></div>
-          </div>
-        </div>
-
-        <!-- la nota que salta de la rúbrica a la tabla -->
-        <span class="ficha-nota" aria-hidden="true">8,5</span>
-
-        <!-- sticker: Calificaciones -->
-        <div class="sticker tabla-mini" style="--giro: 2deg; left: calc(800 * var(--px)); top: calc(600 * var(--px));">
-          <div class="tabla-mini__fila tabla-mini__cabecera"><span>Calificaciones</span><span>E_05</span><span class="tabla-mini__activa">E_06</span><span>Media</span></div>
-          <div class="tabla-mini__fila"><span>Iker Lasa</span><span>7,0</span><span>9,0</span><b>8,0</b></div>
-          <div class="tabla-mini__fila"><b>Eduardo Tanco</b><span>8,0</span><span class="tabla-mini__celda"><span class="tabla-mini__valor">8,5</span></span><b><span class="tabla-mini__valor">8,3</span></b></div>
-          <div class="tabla-mini__fila"><span>Ane Goñi</span><span>6,5</span><span class="suave">—</span><b>6,5</b></div>
-        </div>
-
-        <!-- sticker: el ejercicio -->
-        <div class="sticker sticker--2 pieza pieza--oscura" style="--giro: -3deg; left: calc(820 * var(--px)); top: 0;">
-          <svg viewBox="0 0 24 24" class="pieza__icono" aria-hidden="true"><path d="M3 7V6a1.5 1.5 0 0 1 1.5-1.5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 8v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18zM3 9.5h18"/></svg>
-          <span class="pieza__textos"><strong>E_06 · Brandbook</strong><span class="suave">24 entregas · 9 por corregir</span></span>
-        </div>
-
-        <!-- sticker: corrección -->
-        <div class="sticker sticker--3 pieza pieza--crema pieza--columna" style="--giro: -4deg; left: 0; top: calc(330 * var(--px)); width: calc(230 * var(--px));">
-          <span class="pieza__tipo"><i></i>Falta leve</span>
-          <span><s class="suave">tipografia</s> → <strong>tipografía</strong></span>
-        </div>
-
-        <!-- sticker: PDF corregido -->
-        <div class="sticker pieza pieza--naranja" style="--giro: 3deg; left: calc(30 * var(--px)); top: calc(70 * var(--px));">
-          <span class="pieza__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          PDF corregido, listo para devolver
-        </div>
-
-        <!-- los tres tiempos -->
-        <div class="tiempos" aria-hidden="true">
-          <span><span class="t1">Corriges</span><i><b class="b1"></b></i></span>
-          <span><span class="t2">Puntúas</span><i><b class="b2"></b></i></span>
-          <span><span class="t3">Ya está calificado</span><i><b class="b3"></b></i></span>
-        </div>
+  <!-- ============ 2 · Tu Mac: CocoNotas, Excel y el Finder en el mismo escritorio ============ -->
+  <section class="tu-mac" id="tu-mac" data-tumac data-seccion="Tu Mac" aria-labelledby="titulo-tumac">
+    <div class="tu-mac__fija crema">
+      <div class="seccion"><span><i>02</i>Tu Mac</span><span>Tus datos, a salvo</span></div>
+      <div class="tu-mac__cabecera">
+        <h2 class="titulo" id="titulo-tumac">Todo sigue en <em>tus carpetas</em></h2>
+        <p class="entrada entrada--gris">Nada se sube a ningún servidor. CocoNotas trabaja sobre tus carpetas y tu Excel de siempre: lo que cambias en un sitio, cambia en el otro.</p>
+      </div>
+      <div class="tu-mac__escena">
+        <div class="ventana ventana--clara tu-mac__atras"><div class="ventana__pantalla"><video muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" data-src2="videos/nuevo.mp4" aria-label="CocoNotas"></video></div></div>
+        <div class="ventana ventana--clara tu-mac__delante"><div class="ventana__pantalla"><video muted loop playsinline preload="none" data-src="videos/excel.mp4" data-src2="videos/finder.mp4" aria-label="Excel y el Finder"></video></div></div>
+        <div class="nota tu-mac__nota" data-tumac-nota>8,50 aquí = 8,50 en tu Excel ✓</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 2 · LA FRASE ============ -->
-  <section class="panel panel--crema frase" aria-label="Qué puedes corregir">
-    <p class="contenedor frase__texto">
-      <span class="sube">Corriges
-        <span class="pastilla" tabindex="0" aria-label="Ejemplo: un PDF">
-          <span class="pastilla__mini" aria-hidden="true"><img src="img/trabajo/degradado.jpg" alt="" loading="lazy" style="object-position: 20% 45%;"></span>
-          <span class="pastilla__grande" aria-hidden="true"><img src="img/trabajo/portada.jpg" alt="" loading="lazy" width="1600" height="1131" style="--ancho: 23.75rem;"><span class="pastilla__pie"><b class="tipo-archivo" style="background: #e5392f;">PDF</b>Brandbook NEXO.pdf<small>28 páginas</small></span></span>
-        </span>
-        PDF,</span>
-      <span class="sube">
-        <span class="pastilla" tabindex="0" aria-label="Ejemplo: una imagen">
-          <span class="pastilla__mini" aria-hidden="true"><img src="img/trabajo/cartel.jpg" alt="" loading="lazy" style="object-position: 50% 30%;"></span>
-          <span class="pastilla__grande" aria-hidden="true"><img src="img/trabajo/cartel.jpg" alt="" loading="lazy" width="460" height="610" style="--ancho: 14.375rem;"><span class="pastilla__pie"><b class="tipo-archivo" style="background: #2f6fd6;">JPG</b>Cartel.jpg</span></span>
-        </span>
-        imágenes y hasta</span>
-      <span class="sube">
-        <span class="pastilla" tabindex="0" aria-label="Ejemplo: un vídeo">
-          <span class="pastilla__mini video" aria-hidden="true"><i class="video__cuadro"></i><i class="video__circulo"></i><i class="video__barra"></i></span>
-          <span class="pastilla__grande" aria-hidden="true">
-            <span class="video video--grande"><i class="video__cuadro"></i><i class="video__circulo"></i>
-              <span class="video__controles"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></svg><span>0:03</span><i class="video__linea"><b></b></i><span>0:12</span></span>
-            </span>
-            <span class="pastilla__pie"><b class="tipo-archivo" style="background: #151412;">MOV</b>Animación_cartel.mov<small>se abre en QuickTime</small></span>
-          </span>
-        </span>
-        vídeos o un Photoshop.</span>
-      <span class="sube frase__gris">Todo acaba en <span class="pastilla-nota">8,5</span> la misma tabla.</span>
-    </p>
-  </section>
-
-  <!-- ============ 3 · CÓMO FUNCIONA (Y PRUÉBALA) ============ -->
-  <section id="como-funciona" class="panel panel--oscuro recorrido" aria-labelledby="titulo-recorrido">
+  <!-- ============ 3 · Lo que hay dentro: ficha técnica en filas ============ -->
+  <section class="ficha negro" id="dentro" data-seccion="Lo que hay dentro" aria-labelledby="titulo-ficha">
     <div class="contenedor">
-      <div class="fila cabecera-seccion">
-        <div class="pila">
-          <p class="antetitulo" style="color: #d9d6d1;">Cómo funciona</p>
-          <h2 id="titulo-recorrido" class="titulo">De la entrega a la nota.<br><span class="suave" style="color: var(--gris);">Y puedes verlo en marcha.</span></h2>
-        </div>
-        <p class="entrada" style="max-width: 27.5rem;">Sin cinco programas abiertos ni notas que pasar a mano. Elige un paso y mira la pantalla de verdad, con un curso de ejemplo.</p>
-      </div>
-
-      <div class="historias" role="tablist" aria-label="Pasos">
-        <button class="historia" role="tab" aria-selected="true" aria-controls="paso-1" id="tab-1" data-paso="1"><span class="historia__linea"><span></span></span><span class="historia__num">01</span><span class="historia__titulo">Recoges las entregas</span><span class="historia__texto">Arrastras los trabajos a la ventana y CocoNotas los reparte: cada uno a su alumno y a su ejercicio.</span></button>
-        <button class="historia" role="tab" aria-selected="false" aria-controls="paso-2" id="tab-2" data-paso="2" tabindex="-1"><span class="historia__linea"><span></span></span><span class="historia__num">02</span><span class="historia__titulo">Corriges encima</span><span class="historia__texto">Notas, subrayados y marcas sobre el trabajo, con la rúbrica al lado. La nota se calcula mientras corriges.</span></button>
-        <button class="historia" role="tab" aria-selected="false" aria-controls="paso-3" id="tab-3" data-paso="3" tabindex="-1"><span class="historia__linea"><span></span></span><span class="historia__num">03</span><span class="historia__titulo">Ya está en Calificaciones</span><span class="historia__texto">La tabla del curso se rellena sola: evaluaciones, bloques, porcentajes, descuentos y medias.</span></button>
-        <button class="historia" role="tab" aria-selected="false" aria-controls="paso-4" id="tab-4" data-paso="4" tabindex="-1"><span class="historia__linea"><span></span></span><span class="historia__num">04</span><span class="historia__titulo">Y cualquier otro archivo</span><span class="historia__texto">¿Un vídeo, un Photoshop o un 3D? Se abre en su programa y la rúbrica flota encima.</span></button>
-      </div>
-
-      <div class="escena recorrido__escena">
-        <div class="escena__lienzo" style="--ancho-diseno: 1280; --alto-diseno: 800;">
-          <div class="pantalla recorrido__pantalla">
-
-            <!-- Paso 1: empieza vacío, cae el montón y cada archivo va a su alumno (7 s) -->
-            <div class="paso paso--activo" id="paso-1" role="tabpanel" aria-labelledby="tab-1">
-              <img src="img/app/entregas.jpg" alt="La pantalla de entregas de un ejercicio, con una tarjeta por alumno" width="2560" height="1600">
-              <div class="entregas" aria-hidden="true">
-                <span class="entregas__tarjeta" style="--x: 266; --y: 430; --w: 198; --h: 180; --t: 47;"></span>
-                <span class="entregas__tarjeta" style="--x: 478; --y: 430; --w: 231; --h: 180; --t: 49.2;"></span>
-                <span class="entregas__tarjeta" style="--x: 723; --y: 430; --w: 231; --h: 180; --t: 51.4;"></span>
-                <span class="entregas__tarjeta" style="--x: 968; --y: 430; --w: 148; --h: 180; --t: 53.6;"></span>
-                <span class="entregas__tarjeta" style="--x: 266; --y: 625; --w: 231; --h: 130; --t: 55.8;"></span>
-                <span class="entregas__tarjeta" style="--x: 511; --y: 625; --w: 231; --h: 130; --t: 58;"></span>
-                <span class="entregas__tarjeta" style="--x: 756; --y: 625; --w: 156; --h: 130; --t: 60.2;"></span>
-                <span class="entregas__tarjeta" style="--x: 926; --y: 625; --w: 231; --h: 130; --t: 62.4;"></span>
-                <div class="entregas__tapa">
-                  <div class="entregas__vacio"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><strong>Arrastra aquí las entregas</strong><span>Carpetas, archivos sueltos o el .zip de Classroom</span></div>
-                  <div class="entregas__suelta"><svg viewBox="0 0 24 24"><path d="M3 7V6a1.5 1.5 0 0 1 1.5-1.5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 8v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18zM3 9.5h18"/></svg><strong>Suéltalos y se copian a «Ej. 1 · Cartel»</strong><span>24 archivos · los originales se quedan donde están</span><small>Cada archivo se asigna a su alumno</small></div>
-                </div>
-                <div class="entregas__monton"><span></span><span></span><span><strong>Entregas E_06</strong><small>24 archivos</small></span></div>
-                <i class="entregas__archivo" style="--c: #2f5bd3; --dx: -348; --dy: -70; --t: 47;"></i>
-                <i class="entregas__archivo" style="--c: #ff450d; --dx: -119; --dy: -70; --t: 49.2;"></i>
-                <i class="entregas__archivo" style="--c: #30d158; --dx: 126; --dy: -70; --t: 51.4;"></i>
-                <i class="entregas__archivo" style="--c: #bf5af2; --dx: -331; --dy: 100; --t: 55.8;"></i>
-                <i class="entregas__archivo" style="--c: #409cff; --dx: -86; --dy: 100; --t: 58;"></i>
-                <i class="entregas__archivo" style="--c: #ffb21a; --dx: 121; --dy: 100; --t: 60.2;"></i>
-                <i class="entregas__archivo" style="--c: #ff375f; --dx: 329; --dy: 100; --t: 62.4;"></i>
-              </div>
-              <span class="aviso-escena">Arrastras las entregas y cada una va a su alumno</span>
-            </div>
-
-            <!-- Paso 2: el editor -->
-            <div class="paso" id="paso-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-              <img src="img/app/corregir.jpg" alt="El editor de CocoNotas: una página del brandbook con correcciones y la rúbrica al lado" width="2560" height="1600" loading="lazy">
-            </div>
-
-            <!-- Paso 3: Calificaciones -->
-            <div class="paso" id="paso-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-              <img src="img/app/notas.jpg" alt="La tabla de calificaciones del curso de ejemplo, con evaluaciones, bloques, porcentajes y medias" width="2560" height="1600" loading="lazy">
-            </div>
-
-            <!-- Paso 4: otros archivos (Photoshop con la rúbrica flotante) -->
-            <div class="paso" id="paso-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-              <img src="img/app/flotante.jpg" alt="Un cartel abierto en Photoshop con la rúbrica flotante de CocoNotas encima" width="2400" height="1500" loading="lazy">
-              <span class="aviso-escena" style="left: 36%;">La rúbrica flota siempre delante, aunque estés en Photoshop</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 4 · INTELIGENCIA ARTIFICIAL ============ -->
-  <section id="ia" class="panel panel--crema ia" aria-labelledby="titulo-ia">
-    <div class="contenedor">
-      <div class="fila">
-        <div class="pila">
-          <p class="antetitulo">Con inteligencia artificial, si quieres</p>
-          <h2 id="titulo-ia" class="titulo">La IA te propone.<br><span class="resalte">Tú decides.</span></h2>
-        </div>
-        <div class="pila" style="gap: 1.375rem;">
-          <p class="entrada">Pídele que revise un trabajo y verás sus correcciones aparecer encima, marcadas con ✦ para que las aceptes, las cambies o las quites. Con tu propia cuenta, y opcional.</p>
-          <ul class="logos" aria-label="Funciona con">
-            <li><img src="img/logos/chatgpt.svg" alt="" width="26" height="26">ChatGPT</li>
-            <li><img class="logo-ancho" src="img/logos/claude.svg" alt="Claude" height="24"></li>
-            <li><img class="logo-ancho" src="img/logos/gemini.svg" alt="Gemini" height="26"></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- La mesa de trabajo real: imagen sin el chat + cada trozo del chat y cada marca aparecen en su momento (14 s) -->
-      <div class="escena ia__escena">
-        <div class="escena__lienzo" style="--ancho-diseno: 1280; --alto-diseno: 800;" role="img" aria-label="El chat de CocoNotas revisa la página de colores del brandbook y sus correcciones aparecen sobre el trabajo">
-          <div class="pantalla ia__pantalla">
-            <img src="img/app/ia-base.jpg" alt="" width="2560" height="1600" loading="lazy">
-            <span class="trozo" style="--x: 940; --y: 140; --w: 330; --h: 95; --a: 3; --b: 7;"></span>
-            <span class="trozo" style="--x: 912; --y: 236; --w: 360; --h: 52; --a: 10; --b: 13;"></span>
-            <span class="trozo" style="--x: 940; --y: 292; --w: 330; --h: 26; --a: 15; --b: 17;"></span>
-            <span class="trozo" style="--x: 914; --y: 292; --w: 24; --h: 26; --a: 27; --b: 28;"></span>
-            <span class="girando" style="--x: 920; --y: 298; --a: 15; --b: 27;"></span>
-            <span class="trozo" style="--x: 940; --y: 318; --w: 330; --h: 26; --a: 27; --b: 29;"></span>
-            <span class="trozo" style="--x: 914; --y: 318; --w: 24; --h: 26; --a: 58; --b: 59;"></span>
-            <span class="girando" style="--x: 920; --y: 324; --a: 27; --b: 58;"></span>
-            <span class="trozo" style="--x: 912; --y: 350; --w: 360; --h: 74; --a: 58; --b: 62;"></span>
-            <span class="trozo" style="--x: 912; --y: 426; --w: 360; --h: 160; --a: 68; --b: 72;"></span>
-            <span class="trozo" style="--x: 300; --y: 196; --w: 100; --h: 22; --a: 52; --b: 55;"></span>
-            <span class="trozo" style="--x: 523; --y: 222; --w: 135; --h: 74; --a: 34; --b: 37;"></span>
-            <span class="trozo" style="--x: 613; --y: 296; --w: 182; --h: 82; --a: 44; --b: 47;"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 5 · TUS ARCHIVOS (FINDER) ============ -->
-  <section id="archivos" class="panel panel--oscuro archivos" aria-labelledby="titulo-archivos">
-    <div class="contenedor">
-      <div class="fila cabecera-seccion">
-        <div class="pila">
-          <p class="antetitulo" style="color: #d9d6d1;">Tus archivos, en tu Mac</p>
-          <h2 id="titulo-archivos" class="titulo">Carpetas de verdad,<br><span style="color: var(--gris);">ordenadas como tu curso.</span></h2>
-        </div>
-        <p class="entrada" style="max-width: 28.75rem;">CocoNotas no se lleva tus trabajos a ninguna nube. Los ordena en tu disco, en carpetas que puedes abrir con el Finder. Explóralas:</p>
-      </div>
-
-      <div class="escena archivos__escena">
-        <div class="escena__lienzo" style="--ancho-diseno: 1100; --alto-diseno: 600;">
-          <div class="finder" data-finder>
-            <div class="finder__lateral">
-              <div class="semaforo finder__semaforo"><span></span><span></span><span></span></div>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2"/></svg>Recientes</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM3 19c.6-3 3-4.8 6-4.8s5.4 1.8 6 4.8M16 5a2.6 2.6 0 0 1 0 5M17.5 14.3c2 .5 3.2 2 3.5 4.2"/></svg>Compartido</span>
-              <span class="finder__seccion">Favoritos</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.2 1 6-5.5-3-5.5 3 1-6L3 9.8 9 9z"/></svg>Aplicaciones</span>
-              <span class="finder__lat finder__lat--activa"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Cursos</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M3.5 5h17v12h-17zM8 20h8"/></svg>Escritorio</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4.5h4.5"/></svg>Documentos</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 8v8M8.5 12.5L12 16l3.5-3.5"/></svg>Descargas</span>
-              <span class="finder__seccion">Ubicaciones</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M7 18h10.5a3.5 3.5 0 0 0 .5-7 5.5 5.5 0 0 0-10.6-1.5A4.3 4.3 0 0 0 7 18z"/></svg>iCloud Drive</span>
-              <span class="finder__lat"><svg viewBox="0 0 24 24"><path d="M3.5 7h17v10h-17zM7 13.5h.01M17 13.5h-4"/></svg>Macintosh HD</span>
-            </div>
-            <div class="finder__derecha">
-              <div class="finder__barra">
-                <span class="capsula"><span><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></span><i></i><span><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></span></span>
-                <strong class="finder__titulo" data-finder-titulo>Eduardo Tanco</strong>
-                <span class="capsula"><span><svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg></span><span class="capsula__activa"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.3 5v14M14.7 5v14"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v9H4zM4 18h3M10.5 18h3M17 18h3"/></svg></span></span>
-                <span class="capsula finder__solo-ancho"><span><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8-9 9zM8 8h.01"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></span></span>
-                <span class="capsula capsula--redonda"><span><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.3 15.3L20 20"/></svg></span></span>
-              </div>
-              <div class="finder__ruta" data-finder-ruta>Eduardo Tanco</div>
-              <div class="finder__cuerpo">
-                <div class="finder__columnas" data-finder-columnas></div>
-                <div class="finder__vista" data-finder-vista></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <ul class="checks archivos__checks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Sin nube y sin registrarte</strong>No hay cuenta de CocoNotas ni servidores nuestros.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Los originales, intactos</strong>El corregido se guarda al lado; el del alumno no se toca.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Se actualiza sola</strong>Cuando hay versión nueva, te avisa y se instala con un clic.</span></li>
+      <div class="seccion seccion--clara"><span><i>03</i>Lo que hay dentro</span><span>Ficha técnica</span></div>
+      <h2 class="titulo titulo--claro" id="titulo-ficha">Todo lo que <em>ya haces</em>,<br>en un solo sitio.</h2>
+      <ul class="filas">
+        <li><span class="filas__c">F—01</span><h3>Corregir</h3><p>Rectángulos, flechas, subrayados y notas sobre el PDF o la imagen. El original del alumno nunca se toca: exportas una copia corregida con ⌘E.</p><span class="etiquetas"><span>PDF</span><span>JPG</span><span>PNG</span><span>⌘E</span></span></li>
+        <li><span class="filas__c">F—02</span><h3>Rúbricas</h3><p>Apartados con deslizador o niveles, mínimos de sí o no y descuentos. La nota se calcula sola mientras puntúas.</p><span class="etiquetas"><span>Deslizador</span><span>Niveles</span><span>Mínimos</span></span></li>
+        <li><span class="filas__c">F—03</span><h3>Calificaciones</h3><p>Evaluaciones, bloques, porcentajes y condiciones, como tu Excel. Se guarda en un Calificaciones.xlsx que puedes abrir cuando quieras.</p><span class="etiquetas"><span>.xlsx</span><span>%</span><span>Convocatorias</span></span></li>
+        <li><span class="filas__c">F—04</span><h3>Entregas</h3><p>Sueltas el .zip de Classroom o tus carpetas y cada archivo encuentra a su alumno por el nombre. Sin IA.</p><span class="etiquetas"><span>.zip</span><span>Classroom</span><span>Grupos</span></span></li>
+        <li><span class="filas__c">F—05</span><h3>IA opcional</h3><p>Con tu cuenta de siempre. Propone correcciones y te monta un curso desde tu Excel; tú decides qué se queda.</p><span class="etiquetas"><span>ChatGPT</span><span>Claude</span><span>Gemini</span></span></li>
+        <li><span class="filas__c">F—06</span><h3>Tu Mac</h3><p>Todo en tus carpetas, en este Mac o en un disco externo. Copias de seguridad automáticas. Nada sale de tu ordenador.</p><span class="etiquetas"><span>Sin nube</span><span>Copias</span><span>iPad · pronto</span></span></li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ 6 · DESCARGA ============ -->
-  <section id="descargar" class="panel panel--naranja descarga" aria-labelledby="titulo-descarga">
+  <!-- ============ 4 · Descarga: tarjeta oscura que sube torcida sobre el crema ============ -->
+  <section class="descarga crema" id="descargar" data-seccion="Descargar" aria-labelledby="titulo-descarga">
     <div class="contenedor">
-      <div class="fila descarga__fila">
-        <div class="centrado descarga__llamada">
-          <img class="descarga__icono" src="img/icono-512.png" alt="Icono de CocoNotas" width="132" height="132">
-          <h2 id="titulo-descarga" class="titulo">Descárgala gratis.</h2>
-          <a class="boton boton--blanco boton--grande" href="https://github.com/cocoeduardo/CocoNotas/releases/latest/download/CocoNotas.dmg" data-descarga>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+      <div class="seccion"><span><i>04</i>Descargar</span><span>Beta gratuita</span></div>
+    </div>
+    <div class="tarjeta negro" data-tarjeta>
+      <div class="tarjeta__forma" aria-hidden="true"></div>
+      <div class="tarjeta__llamada">
+        <img src="./img/icono-512.png" alt="Icono de CocoNotas" width="84" height="84">
+        <h2 class="titulo titulo--claro" id="titulo-descarga">Pruébala con tu <em>próximo ejercicio.</em></h2>
+        <div class="botones">
+          <a class="boton" href="https://github.com/cocoeduardo/CocoNotas/releases/latest/download/CocoNotas.dmg" data-descarga>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
             Descargar para Mac
           </a>
-          <span class="suave" data-version>Beta gratuita · siempre la última versión</span>
-        </div>
-        <div class="requisitos">
-          <table>
-            <caption>Lo que necesitas</caption>
-            <tbody>
-              <tr><th scope="row">Sistema</th><td>macOS 26 Tahoe o posterior</td></tr>
-              <tr><th scope="row">Ordenador</th><td>Mac con chip de Apple (M1 o posterior)</td></tr>
-              <tr><th scope="row">Espacio</th><td>Unos 35 MB</td></tr>
-              <tr><th scope="row">IA</th><td>Opcional, con tu cuenta de ChatGPT, Claude o Gemini</td></tr>
-              <tr><th scope="row">iPad</th><td><span class="proximamente">Próximamente</span></td></tr>
-            </tbody>
-          </table>
-          <p class="requisitos__nota">No funciona en Mac con Intel ni en Windows.</p>
+          <span class="mini mini--gris" data-version>Siempre la última versión</span>
         </div>
       </div>
-
-      <div class="instalar">
-        <h3 class="subtitulo">Instálala en tres pasos</h3>
-        <ol class="instalar__pasos">
-          <li>
-            <div class="instalar__imagen">
-              <div class="descargas-mini">
-                <span class="descargas-mini__titulo">Descargas</span>
-                <span class="descargas-mini__fila"><img src="img/icono-512.png" alt="" width="40" height="40" loading="lazy"><span><strong>CocoNotas.dmg</strong><i><b></b></i><small data-peso>10 MB</small></span></span>
-              </div>
-            </div>
-            <p><strong>1.</strong> Abre <strong>CocoNotas.dmg</strong> desde tus Descargas.</p>
-          </li>
-          <li>
-            <div class="instalar__imagen"><img src="img/app/instalador.png" alt="La ventana del instalador: arrastra CocoNotas a la carpeta Aplicaciones" width="1320" height="760" loading="lazy" class="instalar__dmg"></div>
-            <p><strong>2.</strong> Arrastra CocoNotas a <strong>Aplicaciones</strong>.</p>
-          </li>
-          <li>
-            <div class="instalar__imagen">
-              <div class="permiso">
-                <strong>Privacidad y seguridad</strong>
-                <span>Se ha bloqueado «CocoNotas» para proteger tu Mac.</span>
-                <span class="permiso__boton">Abrir igualmente</span>
-              </div>
-            </div>
-            <p><strong>3.</strong> Solo la primera vez: Ajustes del Sistema › Privacidad y seguridad › <strong>Abrir igualmente</strong>.</p>
-          </li>
+      <div class="tarjeta__detalles">
+        <p class="mini mini--claro">Instálala en tres pasos</p>
+        <ol class="instalar">
+          <li>Abre <strong>CocoNotas.dmg</strong> desde tus Descargas.</li>
+          <li>Arrastra CocoNotas a <strong>Aplicaciones</strong>.</li>
+          <li>Solo la primera vez: Ajustes del Sistema › Privacidad y seguridad › <strong>Abrir igualmente</strong>.</li>
         </ol>
+        <p class="mini mini--claro">Lo que necesitas</p>
+        <ul class="requisitos">
+          <li><span>Sistema</span>macOS 26 Tahoe o posterior</li>
+          <li><span>Ordenador</span>Mac con chip de Apple (M1 o posterior)</li>
+          <li><span>Espacio</span>Unos 35 MB</li>
+          <li><span>IA</span>Opcional, con tu cuenta de ChatGPT, Claude o Gemini</li>
+        </ul>
       </div>
+      <div class="pegatina pegatina--naranja" aria-hidden="true">Gratis<br>en la<br>beta</div>
     </div>
   </section>
 
-  <!-- ============ 7 · PREGUNTAS ============ -->
-  <section id="preguntas" class="panel panel--crema preguntas" aria-labelledby="titulo-preguntas">
-    <div class="contenedor fila preguntas__fila">
-      <div class="pila preguntas__titulo">
-        <p class="antetitulo">Preguntas</p>
-        <h2 id="titulo-preguntas" class="titulo">Lo que suelen preguntar.</h2>
-        <p class="entrada">¿Te queda alguna? Escríbenos a <a href="mailto:hola@cocolab.es" class="enlace-naranja">hola@cocolab.es</a></p>
-      </div>
-      <div class="preguntas__lista">
-        <details name="preguntas" open><summary>¿Es gratis?</summary><p>Sí. CocoNotas está en beta gratuita: la descargas y la usas sin pagar nada y sin registrarte.</p></details>
-        <details name="preguntas"><summary>¿Dónde se guardan mis cursos y las notas?</summary><p>En tu Mac, en las carpetas que tú elijas. CocoNotas no sube nada a ningún servidor. Si usas la IA, solo se envía a tu cuenta de ChatGPT, Claude o Gemini lo que le pides que lea.</p></details>
-        <details name="preguntas"><summary>¿Necesito pagar una IA?</summary><p>No. La IA es opcional y funciona con tu propia cuenta. Gemini sirve incluso con una cuenta gratuita de Google (con un límite semanal).</p></details>
-        <details name="preguntas"><summary>¿Qué archivos puedo corregir?</summary><p>PDF e imágenes se corrigen dentro de CocoNotas. Cualquier otro archivo (vídeo, Photoshop, Illustrator, 3D…) se abre con su programa y la rúbrica queda flotando encima para puntuarlo.</p></details>
-        <details name="preguntas"><summary>¿Funciona en Windows o en iPad?</summary><p>Por ahora es solo para Mac con chip de Apple. La versión para iPad llegará pronto.</p></details>
-        <details name="preguntas"><summary>¿Cómo me actualizo?</summary><p>No tienes que hacer nada: cuando hay una versión nueva, CocoNotas te avisa y se actualiza con un clic.</p></details>
+  <!-- ============ 5 · Preguntas ============ -->
+  <section class="preguntas crema" id="preguntas" data-seccion="Preguntas" aria-labelledby="titulo-preguntas">
+    <div class="contenedor">
+      <div class="seccion"><span><i>05</i>Preguntas</span><span>¿Te queda alguna? <a href="mailto:hola@cocolab.es">hola@cocolab.es</a></span></div>
+      <div class="preguntas__fila">
+        <h2 class="titulo" id="titulo-preguntas">Lo que <em>suelen</em> preguntar.</h2>
+        <div class="preguntas__lista">
+          <details name="preguntas" open><summary>¿Es gratis?</summary><p>Sí. CocoNotas está en beta gratuita: la descargas y la usas sin pagar nada y sin registrarte.</p></details>
+          <details name="preguntas"><summary>¿Dónde se guardan mis cursos y las notas?</summary><p>En tu Mac, en las carpetas que tú elijas. CocoNotas no sube nada a ningún servidor. Si usas la IA, solo se envía a tu cuenta de ChatGPT, Claude o Gemini lo que le pides que lea.</p></details>
+          <details name="preguntas"><summary>¿Puedo seguir usando mi Excel de notas?</summary><p>Sí. Las calificaciones de cada curso se guardan en un Calificaciones.xlsx dentro de su carpeta: lo abres con Excel cuando quieras y lo que cambies allí se ve en CocoNotas.</p></details>
+          <details name="preguntas"><summary>¿Necesito pagar una IA?</summary><p>No. La IA es opcional y funciona con tu propia cuenta. Gemini sirve incluso con una cuenta gratuita de Google (con un límite semanal).</p></details>
+          <details name="preguntas"><summary>¿Qué archivos puedo corregir?</summary><p>PDF e imágenes se corrigen dentro de CocoNotas. Cualquier otro archivo (vídeo, Photoshop, Illustrator, 3D…) se abre con su programa y la rúbrica queda flotando encima para puntuarlo.</p></details>
+          <details name="preguntas"><summary>¿Funciona en Windows o en iPad?</summary><p>Por ahora es solo para Mac con chip de Apple. La versión para iPad llegará pronto.</p></details>
+          <details name="preguntas"><summary>¿Cómo me actualizo?</summary><p>No tienes que hacer nada: cuando hay una versión nueva, CocoNotas te avisa y se actualiza con un clic.</p></details>
+        </div>
       </div>
     </div>
   </section>
-  </main>
+</main>
 
-  <!-- ============ 8 · CIERRE Y PIE ============ -->
-  <footer class="panel panel--oscuro cierre">
-    <svg class="grano" aria-hidden="true"><rect width="100%" height="100%" filter="url(#ruido)"/></svg>
-    <div class="contenedor centrado cierre__llamada">
-      <p class="titular cierre__titulo">Empieza a corregir<br>de otra manera.</p>
-      <div class="botones">
-        <a class="boton" href="#descargar" data-descarga>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          Descargar para Mac
-        </a>
-        <a class="boton boton--borde" href="#como-funciona">Pruébala aquí</a>
-      </div>
-    </div>
-    <div class="contenedor pie">
-      <span class="pie__marca"><img src="img/icono-512.png" alt="" width="28" height="28" loading="lazy"><strong>CocoNotas</strong> · un proyecto de Cocolab, Pamplona</span>
-      <nav class="pie__enlaces" aria-label="Pie">
-        <a href="mailto:hola@cocolab.es">hola@cocolab.es</a>
-        <a href="https://www.cocolab.es">cocolab.es</a>
-        <span>© <span data-anio>2026</span> Cocolab</span>
-      </nav>
-    </div>
-    <p class="cierre__marca" aria-hidden="true">CocoNotas</p>
-  </footer>
+<footer class="pie negro">
+  <div class="contenedor pie__fila">
+    <span><strong>CocoNotas</strong> · un proyecto de Cocolab, Pamplona</span>
+    <nav class="pie__enlaces" aria-label="Pie"><a href="mailto:hola@cocolab.es">hola@cocolab.es</a><a href="https://www.cocolab.es">cocolab.es</a><span>© <span data-anio>2026</span> Cocolab</span></nav>
+  </div>
+  <p class="pie__marca" aria-hidden="true">CocoNotas</p>
+</footer>
 
-</div>
-
-<!-- En el móvil: CocoNotas es para Mac -->
+<!-- En el móvil o el iPad: CocoNotas es para Mac -->
 <dialog class="dialogo" id="para-mac" aria-labelledby="para-mac-titulo">
-  <img src="img/icono-512.png" alt="" width="72" height="72">
+  <img src="./img/icono-512.png" alt="" width="64" height="64">
   <h2 id="para-mac-titulo">CocoNotas es para Mac</h2>
   <p>Ábrela desde tu ordenador para descargarla. Si quieres, te llevas el enlace:</p>
-  <div class="botones">
-    <button class="boton" type="button" data-compartir>Enviarme el enlace</button>
-    <button class="boton boton--borde" type="button" data-cerrar>Cerrar</button>
-  </div>
+  <div class="botones"><button class="boton" type="button" data-compartir>Enviarme el enlace</button><button class="boton boton--borde" type="button" data-cerrar>Cerrar</button></div>
   <p class="dialogo__aviso" data-aviso aria-live="polite"></p>
 </dialog>
 
+<script src="js/web2.js"></script>
 </body>
 </html>
