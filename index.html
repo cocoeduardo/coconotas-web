@@ -11,13 +11,15 @@
 <meta property="og:site_name" content="CocoNotas">
 <meta property="og:title" content="CocoNotas · Empieza a corregir de otra manera">
 <meta property="og:description" content="Tus correcciones, tus rúbricas y tus notas en un solo sitio. Beta gratuita para Mac.">
-<meta property="og:image" content="https://cocoeduardo.github.io/coconotas-web/img/compartir.jpg">
+<meta property="og:image" content="https://cocoeduardo.github.io/coconotas-web/img/compartir.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cocoeduardo.github.io/coconotas-web/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="./img/favicon.png">
 <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
 <link rel="preload" href="./fuentes/N27-Medium.otf" as="font" type="font/otf" crossorigin>
-<!-- Fraunces (libre, OFL): la cursiva de los acentos, como en cocolab.es. PENDIENTE: alojarla aquí (ahora viene de Google Fonts). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
+<link rel="preload" href="fuentes/Fraunces-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/tokens.css">
 <link rel="stylesheet" href="css/web2.css">
 </head>
@@ -95,14 +97,14 @@
       <!-- La app: una ventana con un vídeo por paso y sus anotaciones encima -->
       <div class="ventana" data-ventana id="como-funciona">
         <div class="ventana__pantalla">
-          <video data-paso="0" muted loop playsinline preload="auto" src="videos/inicio.mp4" aria-label="La pantalla de inicio de CocoNotas"></video>
-          <video data-paso="1" muted loop playsinline preload="none" data-src="videos/importar.mp4" aria-label="Importar un curso con IA"></video>
-          <video data-paso="2" muted loop playsinline preload="none" data-src="videos/entregas.mp4" aria-label="Las entregas de un ejercicio"></video>
-          <video data-paso="3" muted loop playsinline preload="none" data-src="videos/anotar.mp4" aria-label="Anotar el PDF y puntuar la rúbrica"></video>
-          <video data-paso="4" muted loop playsinline preload="none" data-src="videos/ia.mp4" aria-label="La IA propone correcciones"></video>
-          <video data-paso="5" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" aria-label="La tabla de calificaciones"></video>
-          <video data-paso="6" muted loop playsinline preload="none" data-src="videos/nuevo.mp4" aria-label="Un ejercicio nuevo con su rúbrica"></video>
-          <video data-paso="7" muted loop playsinline preload="none" data-src="videos/zip.mp4" aria-label="Soltar el zip de entregas"></video>
+          <video poster="videos/carteles/inicio.jpg" data-paso="0" muted loop playsinline preload="auto" src="videos/inicio.mp4" aria-label="La pantalla de inicio de CocoNotas"></video>
+          <video poster="videos/carteles/importar.jpg" data-paso="1" muted loop playsinline preload="none" data-src="videos/importar.mp4" aria-label="Importar un curso con IA"></video>
+          <video poster="videos/carteles/entregas.jpg" data-paso="2" muted loop playsinline preload="none" data-src="videos/entregas.mp4" aria-label="Las entregas de un ejercicio"></video>
+          <video poster="videos/carteles/anotar.jpg" data-paso="3" muted loop playsinline preload="none" data-src="videos/anotar.mp4" aria-label="Anotar el PDF y puntuar la rúbrica"></video>
+          <video poster="videos/carteles/ia.jpg" data-paso="4" muted loop playsinline preload="none" data-src="videos/ia.mp4" aria-label="La IA propone correcciones"></video>
+          <video poster="videos/carteles/calificaciones.jpg" data-paso="5" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" aria-label="La tabla de calificaciones"></video>
+          <video poster="videos/carteles/nuevo.jpg" data-paso="6" muted loop playsinline preload="none" data-src="videos/nuevo.mp4" aria-label="Un ejercicio nuevo con su rúbrica"></video>
+          <video poster="videos/carteles/zip.jpg" data-paso="7" muted loop playsinline preload="none" data-src="videos/zip.mp4" aria-label="Soltar el zip de entregas"></video>
           <div class="notas-app" data-anotaciones aria-hidden="true"></div>
         </div>
       </div>
@@ -121,8 +123,8 @@
         <p class="entrada entrada--gris">Nada se sube a ningún servidor. CocoNotas trabaja sobre tus carpetas y tu Excel de siempre: lo que cambias en un sitio, cambia en el otro.</p>
       </div>
       <div class="tu-mac__escena">
-        <div class="ventana ventana--clara tu-mac__atras"><div class="ventana__pantalla"><video muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" data-src2="videos/nuevo.mp4" aria-label="CocoNotas"></video></div></div>
-        <div class="ventana ventana--clara tu-mac__delante"><div class="ventana__pantalla"><video muted loop playsinline preload="none" data-src="videos/excel.mp4" data-src2="videos/finder.mp4" aria-label="Excel y el Finder"></video></div></div>
+        <div class="ventana ventana--clara tu-mac__atras"><div class="ventana__pantalla"><video poster="videos/carteles/calificaciones.jpg" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" data-src2="videos/nuevo.mp4" aria-label="CocoNotas"></video></div></div>
+        <div class="ventana ventana--clara tu-mac__delante"><div class="ventana__pantalla"><video poster="videos/carteles/excel.jpg" muted loop playsinline preload="none" data-src="videos/excel.mp4" data-src2="videos/finder.mp4" aria-label="Excel y el Finder"></video></div></div>
         <div class="nota tu-mac__nota" data-tumac-nota>8,50 aquí = 8,50 en tu Excel ✓</div>
       </div>
     </div>

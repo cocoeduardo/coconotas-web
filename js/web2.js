@@ -163,7 +163,7 @@
     tumac.dataset.momento = String(segundo);
     tumacVideos.forEach((v) => {
       const src = segundo ? v.dataset.src2 : v.dataset.src;
-      if (src && v.getAttribute('src') !== src) { v.src = src; reproducir(v); }
+      if (src && v.getAttribute('src') !== src) { v.poster = src.replace('videos/', 'videos/carteles/').replace('.mp4', '.jpg'); v.src = src; reproducir(v); }
       v.classList.add('activo');
     });
     tumacNota.textContent = segundo ? 'Su carpeta, ya en tu Finder ✓' : '8,50 aquí = 8,50 en tu Excel ✓';
@@ -230,6 +230,7 @@
         const v = document.createElement('video');
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
         v.dataset.src = videos[i].dataset.src || videos[i].getAttribute('src');
+        v.poster = videos[i].getAttribute('poster') || '';
         v.setAttribute('aria-label', videos[i].getAttribute('aria-label') || '');
         $('.ventana__pantalla', ficha).append(v);
         fichas.append(ficha);
