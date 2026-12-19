@@ -101,7 +101,7 @@
     }
     const li = document.createElement('li');
     li.innerHTML = `<button type="button" title="${p.corto}" aria-label="${dos(i)} · ${p.corto}"><i>${dos(i)}</i><span>${p.corto}</span></button>`;
-    li.firstChild.addEventListener('click', () => scrollTo({ top: escena.offsetTop + (i + 1.5) * innerHeight, behavior: 'smooth' }));
+    li.firstChild.addEventListener('click', () => irA(escena.offsetTop + (i + 1.5) * innerHeight, i));
     listaPasos.append(li);
   });
   [...listaPasos.children].forEach((li, k) => { li.style.setProperty('--i', k); if (!li.classList.contains('pasos__grupo')) pastillas.push(li); });
@@ -232,9 +232,28 @@
     const vh = innerHeight;
     const enEscena = escena.getBoundingClientRect().bottom > vh * 0.5;
     pildora.classList.toggle('ver', recorrido > vh * 0.45 || !enEscena);
-    if (enEscena) { donde.textContent = actual !== null && actual >= 0 ? `${dos(actual)} / 08 · ${PASOS[actual].corto}` : ""; return; }
+    if (enEscena) { ponerDonde(actual !== null && actual >= 0 ? `${dos(actual)} / 08 · ${PASOS[actual].corto}` : ''); return; }
     const s = secciones.filter((el) => el.getBoundingClientRect().top < vh * 0.5).pop();
-    donde.textContent = s ? s.dataset.seccion : '';
+    ponerDonde(s ? s.dataset.seccion : '');
+  }
+  // Cambia el texto de la píldora sin saltos: el hueco crece o encoge con suavidad hasta el ancho del texto nuevo
+  // (y el texto cambia en un fundido corto). Solo si el texto es otro.
+  let textoDonde = null, cambioDonde;
+  function ponerDonde(texto) {
+    if (texto === textoDonde) return;
+    const primero = textoDonde === null;
+    textoDonde = texto;
+    const antes = donde.offsetWidth;
+    donde.style.width = 'auto';
+    donde.textContent = texto;
+    const despues = texto ? donde.offsetWidth : 0;
+    if (primero || matchMedia('(prefers-reduced-motion: reduce)').matches) { donde.style.width = texto ? '' : '0px'; return; }
+    donde.style.width = antes + 'px';
+    void donde.offsetWidth;                         // (el navegador apunta el ancho de antes…)
+    donde.style.width = despues + 'px';             // (…y la transición lleva al nuevo)
+    donde.classList.add('cambiando');
+    clearTimeout(cambioDonde);
+    cambioDonde = setTimeout(() => donde.classList.toggle('cambiando', false), 160);
   }
 
   // ---------- 5. Tu Mac: el Excel y el Finder juntos; al bajar giran un poco ----------
@@ -263,7 +282,7 @@
       const A = fuera > 0 ? E : S, k = fuera > 0 ? fuera : 1 - e;   // de F hacia A, en la proporción k
       // El paso del iPad: entra y sale con el scroll, a caballo entre un paso y otro (0,25 pantallas); el Mac se encoge
       const r = recorrido / vh;
-      const ip = IPAD < 0 ? 0 : suave(Math.min(limitar((r - IPAD - 0.9) / 0.25), limitar((IPAD + 2.1 - r) / 0.25)));
+      const ip = IPAD < 0 || (salto && salto.paso !== IPAD) ? 0 : suave(Math.min(limitar((r - IPAD - 0.9) / 0.25), limitar((IPAD + 2.1 - r) / 0.25)));
       fija.style.setProperty('--ip', ip.toFixed(4));
       // el escritorio de adorno se queda de fondo (35 %) mientras sube la ventana y se va al empezar el primer paso
       fija.style.setProperty('--demo', limitar((r - 0.9) / 0.3).toFixed(4));
@@ -272,7 +291,9 @@
       ventana.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
       const listo = p >= 0.97 && fuera < 0.15;   // al irse, el texto, las pastillas y las notas se van antes
       if (listo !== fija.classList.contains('listo')) { fija.classList.toggle('listo', listo); anotar(); }
-      ponerPaso(limitar(Math.floor(recorrido / vh + 0.03) - 1, 0, PASOS.length - 1));   // la llegada ya enseña el paso 01
+      // (en un salto con un clic, los pasos de en medio no se encienden: se pone el de destino, o se queda como estaba)
+      if (!salto) ponerPaso(limitar(Math.floor(recorrido / vh + 0.03) - 1, 0, PASOS.length - 1));   // la llegada ya enseña el paso 01
+      else if (salto.paso !== null) ponerPaso(salto.paso);
 
       // Tu Mac: el Finder empieza a sonar al llegar; las piezas giran un poco según se baja (--q de 0 a 1)
       const t = tumac.getBoundingClientRect();
@@ -289,12 +310,48 @@
   let pendiente = false;
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; cada(); }); } }, { passive: true });
   addEventListener('resize', () => { geometria(); cada(); });
+  // Desplazamiento con un clic (el logo, «Descargar», el menú, las pastillas): arranca deprisa y frena al llegar.
+  // Dura según lo lejos que vaya (0,6–1,6 s). Mientras dura, los pasos de en medio no se encienden («salto»); si la
+  // persona toca la rueda, el trackpad o una tecla, se para y manda ella.
+  let salto = null;
+  function irA(y, paso = null) {
+    const desde = scrollY;
+    const hasta = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+    if (salto) cancelAnimationFrame(salto.raf);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(hasta - desde) < 2) { salto = null; scrollTo(0, hasta); return; }
+    const dura = Math.min(1600, 600 + Math.abs(hasta - desde) / innerHeight * 90);
+    const t0 = performance.now();
+    const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // acelera y frena
+    salto = { paso, raf: 0 };
+    if (paso !== null) ponerPaso(paso);
+    const avanzar = (ahora) => {
+      const t = Math.min(1, (ahora - t0) / dura);
+      scrollTo(0, desde + (hasta - desde) * curva(t));
+      if (t < 1) salto.raf = requestAnimationFrame(avanzar);
+      else { salto = null; cada(); }
+    };
+    salto.raf = requestAnimationFrame(avanzar);
+  }
+  const parar = () => { if (salto) { cancelAnimationFrame(salto.raf); salto = null; cada(); } };
+  ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, parar, { passive: true }));
   // «Cómo funciona» y «Ver cómo funciona»: hasta la demo, con la ventana ya en su sitio
   $$('[data-ver-demo]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
-    const destino = apilado.matches ? ventana.getBoundingClientRect().top + scrollY - 5 * parseFloat(getComputedStyle(document.documentElement).fontSize) : escena.offsetTop + innerHeight + 2;
-    scrollTo({ top: destino, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (apilado.matches) irA(ventana.getBoundingClientRect().top + scrollY - 5 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    else irA(escena.offsetTop + innerHeight + 2, 0);
   }));
+  // Los demás enlaces de la página (#arriba, #tu-mac, #preguntas, #descargar), con el mismo desplazamiento suave
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || a.hasAttribute('data-ver-demo')) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id === 'arriba' ? null : document.getElementById(id);
+    if (id !== 'arriba' && !el) return;
+    e.preventDefault();
+    const margen = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0;
+    irA(el ? el.getBoundingClientRect().top + scrollY - margen : 0);
+    history.replaceState(null, '', '#' + id);
+  });
 
   // ---------- 7. Móvil y movimiento reducido: cada paso, una ficha con su vídeo (solo suena el que se ve) ----------
   const mirar = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
