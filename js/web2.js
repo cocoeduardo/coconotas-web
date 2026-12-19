@@ -15,50 +15,61 @@
   const reproducir = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   const dos = (n) => String(n + 1).padStart(2, '0');
 
-  // ---------- 1. Los 8 pasos: título (MAYÚSCULA + cursiva), frase, nota y anotaciones sobre la app ----------
-  // Las anotaciones van en % de la ventana: x, y = la pieza que señalan; «izq» = la etiqueta a su izquierda.
-  // En «frase», lo que va entre <mark> sale subrayado como con el rotulador.
+  // ---------- 1. Los 8 pasos, en dos grupos (boceto: lienzo «Coconotas UI 2.0», tablero «5 · Boceto de la página web») ----------
+  // Título (MAYÚSCULA + cursiva), frase (lo que va entre <mark> sale con subrayador), «extra» (debajo de la frase) y nota.
+  // Las anotaciones van en % de la pantalla de la app: x, y = la pieza que señalan; «izq» = la etiqueta a su izquierda;
+  // d → h = el tramo del vídeo (segundos) en que se ven; «ipad» = sobre la pantalla del iPad (paso con «ipad»).
+  const IAS = '<div class="ias"><span><img src="img/logos/chatgpt.svg" alt="" width="18" height="18">ChatGPT</span>' +
+    '<span><img src="img/logos/claude.svg" alt="Claude" height="15"></span><span><img src="img/logos/gemini.svg" alt="Gemini" height="17"></span></div>';
   const PASOS = [
-    { corto: 'Recién abierta', titulo: 'CocoNotas, <em>recién abierta</em>',
-      frase: 'Todo empieza en la pantalla de inicio: <mark>tus cursos y lo último que corregiste, a un clic</mark>.',
-      nota: 'Tus cursos son carpetas de tu Mac',
-      anot: [{ x: 25, y: 17, t: 'Tus cursos', d: 0.4, h: 5.3 }, { x: 33, y: 35, t: 'Lo último que abriste', d: 1, h: 5.3 }, { x: 75, y: 30, t: 'Se abre con su rúbrica', izq: true, d: 6.2, h: 9 }] },
-    { corto: 'Importar', titulo: 'Tu curso, <em>en un minuto</em>',
-      frase: 'Sueltas tu Excel de notas y tus carpetas. <mark>La IA monta el curso</mark> con sus evaluaciones, ejercicios y notas; antes de copiar nada, lo revisas.',
-      nota: 'Con tu cuenta de IA · nada se copia sin tu visto bueno',
-      anot: [{ x: 25, y: 42, t: 'Tu Excel', d: 4.6, h: 8.8 }, { x: 62, y: 42, t: 'Tus carpetas', d: 5.8, h: 8.8 }, { x: 69, y: 28, t: 'La IA lo lee', d: 8.8, h: 9.7 }, { x: 81, y: 64, izq: true, t: 'Lo revisas antes de copiar', d: 10.2, h: 11.9 }, { x: 40, y: 6.5, t: 'Tu curso, montado', d: 14.2, h: 18 }] },
-    { corto: 'Entregas', titulo: 'Cada entrega, <em>con su alumno</em>',
-      frase: 'Abres un ejercicio y <mark>ves quién ha entregado y qué falta por corregir</mark>. Doble clic y se abre.',
+    { grupo: 'Corregir', corto: 'Anota y puntúa', titulo: 'Corrige y puntúa <em>a la vez.</em>',
+      frase: 'Anotas sobre el PDF o la imagen <mark>con la rúbrica al lado y la alumna ya puesta</mark>.',
+      nota: 'Flechas, formas, texto y subrayador',
+      anot: [{ x: 61, y: 46, t: 'Tus anotaciones', izq: true, d: 4.6, h: 14 }, { x: 71, y: 17, t: 'Su rúbrica', izq: true, d: 6.2, h: 14 }, { x: 77, y: 88, t: 'La nota, sola', izq: true, d: 9.5, h: 14 }] },
+    { grupo: 'Corregir', corto: 'Con tu IA', titulo: 'Con tu IA <em>favorita.</em>',
+      frase: 'Con la IA que ya usas. <mark>Te marca propuestas en la página y tú decides cuáles se quedan</mark>.',
+      extra: IAS, nota: 'La IA solo lee lo que le pides',
+      anot: [{ x: 79, y: 31, t: 'Se lo pides', d: 3.6, h: 14 }, { x: 44, y: 36, t: '✦ Propuestas de la IA', d: 7, h: 14 }, { x: 69, y: 78, t: 'Tú decides', izq: true, d: 9.1, h: 10.55 }] },
+    { grupo: 'Corregir', corto: 'Cualquier archivo', titulo: '¿No es un PDF? <em>También.</em>', flotante: true,
+      frase: 'Photoshop, Illustrator, AutoCAD o un vídeo: cualquier archivo se abre en su programa <mark>con su rúbrica flotando encima</mark>. «Siguiente» y pasas al siguiente alumno.',
+      nota: 'La rúbrica se guarda sola',
+      anot: [{ x: 30, y: 72, t: 'Su programa', d: 0.3 }, { x: 68, y: 9, t: 'Su rúbrica, flotando', izq: true, d: 0.9 }] },
+    { grupo: 'Corregir', corto: 'En el iPad', titulo: 'Y en el iPad, <em>con el Apple Pencil.</em>', ipad: true,
+      frase: 'Lo que corriges en el iPad <mark>aparece en el Mac al momento</mark>, con o sin conexión. Sin pasarte archivos.',
+      nota: 'Próximamente en el App Store',
+      anot: [{ ipad: true, x: 8, y: 66, t: 'Corriges aquí…', d: 4.5, h: 14.5 }, { x: 40, y: 62, t: '…y aparece aquí', d: 11.5, h: 22.6 }] },
+    { grupo: 'Organizar el curso', corto: 'Calificaciones', titulo: 'Todo el curso, <em>en un sitio.</em>',
+      frase: 'Evaluaciones, bloques, rúbricas y convocatorias, cada uno con su peso. <mark>Si no cumple un mínimo o tiene faltas, la nota lo tiene en cuenta sola</mark>.',
+      nota: 'Media o evaluación continua: tú eliges',
+      anot: [{ x: 74, y: 24.5, t: 'Cada evaluación, su peso', d: 0.4, h: 4.6 }, { x: 72, y: 37, t: 'La nota que acabas de poner', d: 5.6, h: 10 }] },
+    { grupo: 'Organizar el curso', corto: 'Ejercicio nuevo', titulo: 'Un ejercicio nuevo, <em>en un minuto.</em>',
+      frase: 'Le pones nombre y peso, y <mark>su rúbrica se monta aquí mismo</mark>. Cada apartado será una columna de la tabla.',
+      nota: 'Todo se guarda en tu Excel',
+      anot: [{ x: 32, y: 37, t: 'Sus apartados', d: 7.5, h: 12.8 }, { x: 66, y: 76, t: 'Así la verás al corregir', d: 8.5, h: 12.8 }] },
+    { grupo: 'Organizar el curso', corto: 'Suelta el .zip', titulo: 'Suelta el .zip <em>y listo.</em>',
+      frase: 'El .zip de Classroom o tus carpetas: <mark>cada entrega encuentra a su alumno sola</mark>, en el ejercicio que acabas de crear.',
       nota: 'Lo que ves es lo que hay en el Finder',
-      anot: [{ x: 63, y: 45.5, t: 'Cada alumno, su entrega', d: 0.4, h: 4.9 }, { x: 97, y: 17, t: 'Por corregir · corregidas', izq: true, d: 1, h: 4.9 }, { x: 75, y: 30, t: 'Con su rúbrica al lado', izq: true, d: 5.6, h: 9 }] },
-    { corto: 'Anota y puntúa', titulo: 'Anota y puntúa <em>a la vez</em>',
-      frase: 'Correcciones sobre el PDF y su rúbrica al lado, con la alumna ya puesta. <mark>La nota se calcula sola.</mark>',
-      nota: 'El original del alumno nunca se toca',
-      anot: [{ x: 42, y: 10, t: 'Herramientas', d: 0.8, h: 14 }, { x: 61, y: 46, t: 'Tu marca', izq: true, d: 4.6, h: 14 }, { x: 71, y: 17, t: 'Rúbrica al lado', izq: true, d: 6.2, h: 14 }, { x: 77, y: 88, t: 'La nota, sola', izq: true, d: 9.5, h: 14 }] },
-    { corto: 'La IA propone', titulo: 'La IA propone. <em>Tú decides.</em>',
-      frase: 'Con tu cuenta de ChatGPT, Claude o Gemini. <mark>Cada corrección queda pendiente (✦) hasta que la aceptas</mark> o la quitas.',
-      nota: 'La IA solo lee lo que le pides',
-      anot: [{ x: 79, y: 31, t: 'Se lo pides', d: 3.6, h: 14 }, { x: 44, y: 36, t: '✦ Propuestas de la IA', d: 7, h: 14 }, { x: 84, y: 86, t: 'Tú decides', izq: true, d: 9.7, h: 11.2 }] },
-    { corto: 'Calificaciones', titulo: 'La nota, <em>ya en su sitio</em>',
-      frase: 'Calificaciones funciona <mark>como un Excel de verdad</mark>: cada nota cuenta en su evaluación y en la final, con sus porcentajes.',
-      nota: 'Se guarda en tu Calificaciones.xlsx',
-      anot: [{ x: 74, y: 3.5, t: 'Abrir en Excel', izq: true, d: 0.4, h: 2.4 }, { x: 72, y: 37, t: 'El 8,50 de Lucía', d: 5.6, h: 10 }, { x: 36, y: 20.5, t: 'Nota hasta hoy', d: 7, h: 10 }] },
-    { corto: 'Ejercicio nuevo', titulo: 'Un ejercicio nuevo, <em>sin complicarte</em>',
-      frase: 'Lo creas en su bloque, le haces la rúbrica y <mark>CocoNotas le prepara su carpeta</mark>.',
-      nota: 'Su columna en la tabla y su carpeta en el Finder',
-      anot: [{ x: 50, y: 41, t: 'Con rúbrica y carpeta', d: 3.8, h: 6.5 }, { x: 64, y: 55, t: 'La rúbrica, delante', d: 7.3, h: 12.8 }, { x: 97, y: 20, t: 'Su columna, lista', izq: true, d: 13.1, h: 99 }] },
-    { corto: 'Suelta el .zip', titulo: 'Suelta <em>el .zip</em>',
-      frase: 'El de Classroom, tal cual: <mark>se abre solo y cada entrega encuentra a su alumno por el nombre</mark>. Sin IA.',
-      nota: 'Aunque cada uno lo llame a su manera',
-      anot: [{ x: 94, y: 52, t: 'Tu .zip de Classroom', izq: true, d: 1.4, h: 3 }, { x: 48, y: 19, t: 'Todas reconocidas solas', d: 4, h: 9 }, { x: 63, y: 45.5, t: 'Cada una, a su alumno', d: 4.8, h: 9 }] },
+      anot: [{ x: 48, y: 19, t: 'Reconocidas solas', d: 4, h: 9 }, { x: 63, y: 45.5, t: 'Cada alumno, su carpeta', d: 4.8, h: 9 }] },
+    { grupo: 'Organizar el curso', corto: 'Importa tu curso', titulo: 'Tu curso, <em>desde tu Excel.</em>',
+      frase: '¿Empiezas con CocoNotas? Sueltas tu Excel de notas y tus carpetas, y <mark>la IA monta el curso entero</mark>: alumnos, evaluaciones y ejercicios.',
+      nota: 'No se copia nada hasta que tú lo ves',
+      anot: [{ x: 25, y: 42, t: 'Tu Excel de notas', d: 2.3, h: 6.5 }, { x: 62, y: 42, t: 'Tus carpetas', d: 3.5, h: 6.5 }, { x: 69, y: 28, t: 'La IA lo lee', d: 6.5, h: 7.4 }, { x: 81, y: 64, izq: true, t: 'Lo revisas antes de copiar', d: 7.9, h: 9.6 }, { x: 40, y: 6.5, t: 'Tu curso, montado', d: 11.9 }] },
   ];
+  const IPAD = PASOS.findIndex((p) => p.ipad);
 
   const escena = $('[data-escena]');
   const fija = $('[data-fija]');
   const ventana = $('[data-ventana]');
   const mensaje = $('[data-mensaje]');
-  const videos = $$('video[data-paso]', ventana);
+  // Las pantallas de la app: una por paso (data-paso); la de llegada es la del paso 01, que ya va sonando.
+  // Casi todas son vídeos; la de un paso aún por grabar es un hueco.
+  const pantallas = $$('[data-paso]', ventana);
+  const pantalla = (n) => pantallas.find((el) => +el.dataset.paso === n);
+  const esVideo = (el) => el && el.tagName === 'VIDEO';
   const capa = $('[data-anotaciones]');
+  const tableta = $('[data-tableta]');
+  const videoIpad = $('video', tableta);
+  const capaIpad = $('[data-anotaciones-ipad]');
   const paso = $('[data-paso-texto]');
   const listaPasos = $('[data-pasos]');
   const pildora = $('[data-pildora]');
@@ -73,18 +84,27 @@
     el.innerHTML = `<span class="na__rotulo">${a.t}</span>`;
     el.style.setProperty('--g', (k % 2 ? 2.5 : -3) + 'deg');          // unas a un lado y otras al otro, como pegadas a mano
     el.dataset.paso = i;
-    capa.append(el);
+    (a.ipad ? capaIpad : capa).append(el);
     return el;
   }));
 
-  // Las pastillas de los pasos (se pueden pulsar para ir a ese paso)
+  // Las pastillas de los pasos: un circulito con su número (el actual, también con su nombre), en dos grupos con su
+  // rótulo. Se pueden pulsar para ir a ese paso.
+  const pastillas = [];
   PASOS.forEach((p, i) => {
+    if (!i || p.grupo !== PASOS[i - 1].grupo) {
+      const g = document.createElement('li');
+      g.className = 'pasos__grupo' + (i ? '' : ' pasos__grupo--1');
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = p.grupo;
+      listaPasos.append(g);
+    }
     const li = document.createElement('li');
-    li.style.setProperty('--i', i);
-    li.innerHTML = `<button type="button"><i>${dos(i)}</i>${p.corto}</button>`;
-    li.firstChild.addEventListener('click', () => scrollTo({ top: escena.offsetTop + (i + 1) * innerHeight + 2, behavior: 'smooth' }));
+    li.innerHTML = `<button type="button" title="${p.corto}" aria-label="${dos(i)} · ${p.corto}"><i>${dos(i)}</i><span>${p.corto}</span></button>`;
+    li.firstChild.addEventListener('click', () => scrollTo({ top: escena.offsetTop + (i + 1.5) * innerHeight, behavior: 'smooth' }));
     listaPasos.append(li);
   });
+  [...listaPasos.children].forEach((li, k) => { li.style.setProperty('--i', k); if (!li.classList.contains('pasos__grupo')) pastillas.push(li); });
 
   // ---------- 2. Llegada: dónde empieza la ventana (abajo, ancha) y dónde acaba (a la derecha, grande) ----------
   let G = null;
@@ -99,7 +119,8 @@
     const hueco = 2.5 * rem;                                                       // entre el texto y la ventana
     const izq = m + col + hueco;
     const arriba = 5.5 * rem;                                                      // la píldora
-    const abajo = listaPasos.offsetHeight + 2.75 * rem;                            // las pastillas (una o dos filas)
+    const altoPasos = listaPasos.offsetHeight;
+    const abajo = altoPasos + 2.75 * rem;                                          // las pastillas, abajo del todo
     const altoLibre = vh - arriba - abajo;
     // La ventana: por el alto que queda, hasta 112rem de ancho. Si cabe en el ancho del contenido (90rem), va a la
     // derecha como siempre y el texto ocupa el resto; si no (monitores grandes), solo la demo se sale de los 90rem:
@@ -110,8 +131,8 @@
     const w = grande ? Math.min(wAlto, vw - 5 * rem - col - hueco) : wAlto;
     const h = w * 1580 / 2560;
     const xTexto = grande ? (vw - col - hueco - w) / 2 : m;
-    // un solo bloque en vertical: ventana + pastillas justo debajo, centrado entre la píldora y el borde de abajo
-    const y = arriba + (vh - arriba - 1.5 * rem - (h + abajo - 1.5 * rem)) / 2;
+    // en vertical, centrada entre la píldora y las pastillas (que van siempre abajo y centradas en la pantalla)
+    const y = arriba + (altoLibre - h) / 2;
     const F = { x: grande ? xTexto + col + hueco : vw - m - w, y, w };
     // al llegar: debajo del mensaje, casi a todo el ancho
     const finMensaje = mensaje.offsetTop + mensaje.offsetHeight;
@@ -119,43 +140,60 @@
     // al irse (tras el último paso): vuelve al ancho del contenido (90rem), centrada, como si nada hubiera pasado
     const wE = Math.min(w, vw - 2 * m);
     const E = { x: w > vw - 2 * m ? m : F.x, y: y + (h - wE * 1580 / 2560) / 2, w: wE };
-    G = { F, S, E };
+    // El paso del iPad (medidas del boceto, con la ventana de 1007 px): el Mac se encoge a 760 px y baja 34; el iPad
+    // (519 × 720, con el lápiz pegado a la derecha) acaba a 968 px del borde izquierdo de la ventana. Si no cabe entre
+    // la píldora y las pastillas, se hace más pequeño.
+    const k = w / 1007;
+    const tArriba = Math.max(4.5 * rem, F.y - 52 * k);
+    const tAlto = Math.min(720 * k, vh - 1.5 * rem - altoPasos - 0.75 * rem - tArriba);
+    const u = tAlto / 720;
+    G = { F, S, E, mac: { s: 760 / 1007, dy: 34 * k } };
+    fija.style.setProperty('--tab-x', (F.x + 968 * k - 519 * u) + 'px');
+    fija.style.setProperty('--tab-y', tArriba + 'px');
+    fija.style.setProperty('--tab-u', (16 * u) + 'px');
+    fija.style.setProperty('--dir-x', (F.x + 307 * k) + 'px');
+    fija.style.setProperty('--dir-y', (tArriba + 26 * u) + 'px');
     fija.style.setProperty('--sy', S.y + 'px');                    // el escritorio de adorno, por encima de la ventana
     // (la carpeta de «Tu Mac» usa el mismo tamaño que los iconos de este escritorio)
     document.documentElement.style.setProperty('--u-escritorio', getComputedStyle($('[data-escritorio]')).fontSize);
     ventana.style.left = F.x + 'px';
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
-    // el texto del paso, pegado a la izquierda de la ventana; las pastillas, debajo y centradas con ella
+    // el texto del paso, pegado a la izquierda de la ventana
     fija.style.setProperty('--col', (F.x - xTexto - hueco) + 'px');
     fija.style.setProperty('--paso-x', xTexto + 'px');
     fija.style.setProperty('--paso-y', Math.max(6.5 * rem, F.y - 3 * rem) + 'px');
-    const anchoPasos = listaPasos.offsetWidth;
-    const centro = F.x + w / 2 - anchoPasos / 2;
-    fija.style.setProperty('--pasos-x', Math.max(m, Math.min(centro, vw - m - anchoPasos)) + 'px');
-    fija.style.setProperty('--pasos-y', (F.y + h + 1.25 * rem) + 'px');
   }
 
   // ---------- 3. Pasos y anotaciones ----------
-  let actual = -1;
+  let actual = null;    // 0…7 = los pasos
   let cambio;
+  const cargar = (v) => { if (esVideo(v) && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; };
   function ponerPaso(n) {
     if (n === actual) return;
-    const primero = actual < 0;
+    const primero = actual === null;
     actual = n;
-    videos.forEach((v, i) => {
+    pantallas.forEach((v) => {
+      const i = +v.dataset.paso;
       const activo = i === n;
-      if (activo && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;                                  // carga perezosa
-      if (i === n + 1 && !v.getAttribute('src') && v.dataset.src) { v.preload = 'auto'; v.src = v.dataset.src; }     // el siguiente, listo
+      if (activo) cargar(v);                                                       // carga perezosa
+      if (i === n + 1 && esVideo(v) && !v.getAttribute('src')) { v.preload = 'auto'; cargar(v); }   // el siguiente, listo
       v.classList.toggle('activo', activo);
+      if (!esVideo(v)) return;
       if (activo) { v.currentTime = 0; reproducir(v); } else v.pause();
     });
-    [...listaPasos.children].forEach((li, i) => { li.classList.toggle('actual', i === n); li.classList.toggle('visto', i < n); });
+    // el iPad: su vídeo suena a la vez que el del Mac (grabados juntos, duran lo mismo)
+    if (n === IPAD) { cargar(videoIpad); videoIpad.currentTime = 0; reproducir(videoIpad); }
+    else { videoIpad.pause(); if (n === IPAD - 1) { videoIpad.preload = 'auto'; cargar(videoIpad); } }
+    pastillas.forEach((li, i) => { li.classList.toggle('actual', i === n); li.classList.toggle('visto', i < n); });
     anotar();
+    if (n < 0) return;
     const poner = () => {
       $('[data-paso-numero]', paso).textContent = dos(n);
+      $('[data-paso-grupo]', paso).textContent = PASOS[n].grupo;
       $('[data-paso-titulo]', paso).innerHTML = PASOS[n].titulo;
       $('[data-paso-frase]', paso).innerHTML = PASOS[n].frase;   // (texto nuestro, con <mark> en lo importante)
+      $('[data-paso-extra]', paso).innerHTML = PASOS[n].extra || '';
       $('[data-paso-nota]', paso).textContent = PASOS[n].nota;
       paso.classList.remove('cambiando');
     };
@@ -167,21 +205,26 @@
   const ANTES = 0.45;
   function anotar() {
     const ver = fija.classList.contains('listo');
-    const v = actual >= 0 ? videos[actual] : null;
-    const t = v ? v.currentTime : 0;
-    const dur = v && v.duration ? v.duration : 99;
+    const v = actual >= 0 ? pantalla(actual) : null;
+    const t = esVideo(v) ? v.currentTime : 0;
+    const dur = esVideo(v) && v.duration ? v.duration : 99;
     grupos.forEach((g, i) => g.forEach((el, k) => {
       const a = PASOS[i].anot[k];
       const on = ver && i === actual && t >= (a.d || 0) && t < Math.min(a.h || 99, dur) - ANTES;
       if (on !== el.classList.contains('on')) el.classList.toggle('on', on);
     }));
   }
-  // a cada fotograma mientras suena el vídeo (el «timeupdate» del navegador llega solo 4 veces por segundo)
+  // a cada fotograma mientras suena el vídeo (el «timeupdate» del navegador llega solo 4 veces por segundo); en el paso
+  // del iPad, además, el vídeo del iPad se mantiene al compás del Mac
   (function bucle() {
-    if (actual >= 0 && !videos[actual].paused) anotar();
+    const v = actual >= 0 ? pantalla(actual) : null;
+    if (esVideo(v) && !v.paused) {
+      anotar();
+      if (actual === IPAD && videoIpad.readyState > 1 && Math.abs(videoIpad.currentTime - v.currentTime) > 0.25) videoIpad.currentTime = v.currentTime;
+    }
     requestAnimationFrame(bucle);
   })();
-  videos.forEach((v) => v.addEventListener('timeupdate', () => { if (v.classList.contains('activo')) anotar(); }));   // por si acaso
+  pantallas.filter(esVideo).forEach((v) => v.addEventListener('timeupdate', () => { if (v.classList.contains('activo')) anotar(); }));   // por si acaso
 
   // ---------- 4. La píldora: aparece al bajar y dice dónde estás ----------
   const secciones = $$('[data-seccion]');
@@ -189,7 +232,7 @@
     const vh = innerHeight;
     const enEscena = escena.getBoundingClientRect().bottom > vh * 0.5;
     pildora.classList.toggle('ver', recorrido > vh * 0.45 || !enEscena);
-    if (enEscena) { donde.textContent = actual >= 0 ? `${dos(actual)} / 08 · ${PASOS[actual].corto}` : ""; return; }
+    if (enEscena) { donde.textContent = actual !== null && actual >= 0 ? `${dos(actual)} / 08 · ${PASOS[actual].corto}` : ""; return; }
     const s = secciones.filter((el) => el.getBoundingClientRect().top < vh * 0.5).pop();
     donde.textContent = s ? s.dataset.seccion : '';
   }
@@ -218,12 +261,18 @@
       // Salida: pasado el último paso, un trozo de scroll más (SALIDA pantallas) para volver al ancho del contenido
       const fuera = suave(limitar((recorrido - (PASOS.length + 1) * vh) / (SALIDA * vh)));
       const A = fuera > 0 ? E : S, k = fuera > 0 ? fuera : 1 - e;   // de F hacia A, en la proporción k
-      const s = (F.w + (A.w - F.w) * k) / F.w;
-      const x = (A.x - F.x) * k, y = (A.y - F.y) * k;
+      // El paso del iPad: entra y sale con el scroll, a caballo entre un paso y otro (0,25 pantallas); el Mac se encoge
+      const r = recorrido / vh;
+      const ip = IPAD < 0 ? 0 : suave(Math.min(limitar((r - IPAD - 0.9) / 0.25), limitar((IPAD + 2.1 - r) / 0.25)));
+      fija.style.setProperty('--ip', ip.toFixed(4));
+      // el escritorio de adorno se queda de fondo (35 %) mientras sube la ventana y se va al empezar el primer paso
+      fija.style.setProperty('--demo', limitar((r - 0.9) / 0.3).toFixed(4));
+      const s = (F.w + (A.w - F.w) * k) / F.w * (1 - (1 - G.mac.s) * ip);
+      const x = (A.x - F.x) * k, y = (A.y - F.y) * k + G.mac.dy * ip;
       ventana.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
       const listo = p >= 0.97 && fuera < 0.15;   // al irse, el texto, las pastillas y las notas se van antes
       if (listo !== fija.classList.contains('listo')) { fija.classList.toggle('listo', listo); anotar(); }
-      ponerPaso(limitar(Math.floor(recorrido / vh) - 1, 0, PASOS.length - 1));
+      ponerPaso(limitar(Math.floor(recorrido / vh + 0.03) - 1, 0, PASOS.length - 1));   // la llegada ya enseña el paso 01
 
       // Tu Mac: el Finder empieza a sonar al llegar; las piezas giran un poco según se baja (--q de 0 a 1)
       const t = tumac.getBoundingClientRect();
@@ -261,28 +310,30 @@
       PASOS.forEach((p, i) => {
         const ficha = document.createElement('div');
         ficha.className = 'ficha-paso';
-        ficha.innerHTML = `<p class="mini mini--tinta">${dos(i)} / 08</p><h3>${p.titulo}</h3><p>${p.frase}</p><div class="ventana"><div class="ventana__pantalla"></div></div>`;
+        ficha.innerHTML = `<p class="mini mini--tinta">${dos(i)} / 08 · ${p.grupo}</p><h3>${p.titulo}</h3><p>${p.frase}</p>${p.extra || ''}<div class="ventana"><div class="ventana__pantalla"></div></div>`;
+        const original = pantalla(i);
+        fichas.append(ficha);
         const v = document.createElement('video');
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-        v.dataset.src = videos[i].dataset.src || videos[i].getAttribute('src');
-        v.poster = videos[i].getAttribute('poster') || '';
-        v.setAttribute('aria-label', videos[i].getAttribute('aria-label') || '');
+        v.dataset.src = original.dataset.src || original.getAttribute('src');
+        v.poster = original.getAttribute('poster') || '';
+        v.setAttribute('aria-label', original.getAttribute('aria-label') || '');
+        if (p.flotante) { v.className = original.className; $('.ventana__pantalla', ficha).append($('.flotante__fondo', ventana).cloneNode()); }
         $('.ventana__pantalla', ficha).append(v);
-        fichas.append(ficha);
         if (mirar) mirar.observe(v); else { v.src = v.dataset.src; v.classList.add('activo'); }
       });
       ventana.style.display = 'none';
-      videos.forEach((v) => v.pause());
+      pantallas.filter(esVideo).forEach((v) => v.pause()); videoIpad.pause();
       fija.append(fichas);
       tumacVideos.forEach((v) => { if (mirar) mirar.observe(v); });
 
     } else if (!apilado.matches && fichas) {
       fichas.remove(); fichas = null;
       ventana.style.display = '';
-      actual = -1;
+      actual = null;
     }
     geometria();
-    if (!apilado.matches && actual < 0) ponerPaso(0);
+    if (!apilado.matches && actual === null) ponerPaso(0);
     cada();
   }
   apilado.addEventListener('change', modo);

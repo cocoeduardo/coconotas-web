@@ -50,7 +50,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .boton--borde:hover{background:var(--tinta);color:#fff}
 
 /* ---------- 4. La píldora (aparece al bajar) ---------- */
-.pildora{position:fixed;z-index:60;left:50%;top:.875rem;display:flex;align-items:center;gap:.625rem;height:2.75rem;padding:0 .375rem 0 .5rem;border-radius:var(--redondo);background:rgba(21,20,18,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25);
+.pildora{position:fixed;z-index:60;left:50%;top:.875rem;display:flex;align-items:center;gap:.625rem;height:2.75rem;padding:0 .25rem 0 .5rem;border-radius:var(--redondo);background:rgba(21,20,18,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25);
   transform:translate(-50%,-160%);opacity:0;transition:transform .45s var(--curva),opacity .3s;pointer-events:none}
 .pildora.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .pildora__logo{flex:none;display:flex;align-items:center;gap:.5rem;font-size:var(--t-pequeno);font-weight:700;text-decoration:none}
@@ -63,7 +63,8 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 /* 1 pantalla de llegada + 8 pasos + un poco de salida. --p (0→1) es la llegada; lo demás lo pone web2.js */
 .escena{position:relative;height:calc(100vh * 10.7)}
 .escena__fija{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
-.arriba{position:absolute;inset:0 0 auto;z-index:5;transform:translateY(calc(var(--p,0) * -9rem));opacity:calc(1 - var(--p,0) * 2.2)}
+/* al bajar, la barra se va la primera (antes que «Para profes…» y el titular, que suben detrás: así nunca se montan) */
+.arriba{position:absolute;inset:0 0 auto;z-index:5;transform:translateY(calc(var(--p,0) * -15rem));opacity:calc(1 - var(--p,0) * 5)}
 .tira{display:flex;align-items:center;justify-content:space-between;height:1.875rem;padding:0 var(--m);font-size:var(--t-mini);letter-spacing:.09em;text-transform:uppercase;color:#7a756d;border-bottom:1px solid rgba(21,20,18,.12);font-variant-numeric:tabular-nums}
 .tira span{display:flex;align-items:center;gap:.45rem;white-space:nowrap}
 @media (max-width: 72rem){.tira span:nth-child(4){display:none}}
@@ -108,7 +109,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
    derecha, con el pósit y la pegatina sueltos. --u es la unidad del dibujo: sale del hueco que hay entre el menú y la
    ventana (--sy, lo pone web2.js), así la rejilla cabe siempre y crece con la pantalla. */
 @property --u{syntax:"<length>";inherits:true;initial-value:16px}
-.escritorio{position:absolute;inset:0 var(--m) auto;height:var(--sy,60vh);z-index:1;--u:clamp(.75rem,min(1.3vw,calc((var(--sy,60vh) - 9.75rem) / 23)),1.375rem);font-size:var(--u);transform:translateY(calc(var(--p,0) * -7vh));opacity:calc(1 - var(--p,0) * 1.6);pointer-events:none}
+.escritorio{position:absolute;inset:0 var(--m) auto;height:var(--sy,60vh);z-index:1;--u:clamp(.75rem,min(1.3vw,calc((var(--sy,60vh) - 9.75rem) / 23)),1.375rem);font-size:var(--u);transform:translateY(calc(var(--p,0) * -7vh));opacity:calc((1 - var(--p,0) * .65) * (1 - var(--demo,0)));pointer-events:none}
 .escritorio > *{position:absolute;left:calc(100% - (3 - var(--c)) * 8.5 * var(--u) + var(--dx,0) * var(--u));top:calc(8.5rem + var(--r) * 7.75 * var(--u) + var(--dy,0) * var(--u))}
 .ic{width:8.25em;display:flex;flex-direction:column;align-items:center;gap:.55em;font-size:.72em;line-height:1.2;text-align:center}
 .ic small{display:block;max-width:100%;padding:.09em .45em;border-radius:.36em;font-size:inherit}
@@ -147,16 +148,52 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   box-shadow:0 .5rem 1.25rem rgba(255,69,13,.35);opacity:0;transform:rotate(var(--g,-3deg)) scale(.85);transition:opacity .15s,transform .15s}
 .na.on .na__rotulo{opacity:1;transform:rotate(var(--g,-3deg)) scale(1);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 
-/* ---------- 8. Los pasos, como pastillas (los vistos en negro, el actual con número naranja) ---------- */
-.pasos{position:absolute;z-index:3;left:var(--pasos-x,var(--m));top:var(--pasos-y,auto);width:max-content;max-width:calc(100vw - 2 * var(--m));display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0;padding:0;list-style:none}
-.pasos li{opacity:0;transform:translateY(1.25rem);transition:opacity .35s,transform .45s var(--curva);transition-delay:calc(var(--i) * 55ms)}
+/* ---------- 8. Los pasos: circulitos con su número en dos grupos, siempre abajo y centrados en la pantalla ----------
+   Solo el actual lleva su nombre (los demás, al pasar el ratón). Los vistos en negro; el actual, con el número naranja. */
+.pasos{position:absolute;z-index:3;left:50%;bottom:1.5rem;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2 * var(--m));display:flex;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
+.pasos li{opacity:0;transform:translateY(1.25rem);transition:opacity .35s,transform .45s var(--curva);transition-delay:calc(var(--i) * 45ms)}
 .listo .pasos li{opacity:1;transform:none}
-.pasos button{display:inline-flex;align-items:center;gap:.5rem;height:2.125rem;padding:0 .8rem 0 .375rem;border-radius:var(--redondo);border:1.5px solid rgba(21,20,18,.25);background:transparent;color:var(--gris-oscuro);font:inherit;font-size:var(--t-etiqueta);font-weight:500;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pasos__grupo{display:flex;align-items:center;gap:.5rem;margin:0 .375rem 0 .625rem;font-size:var(--t-mini);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7a756d;white-space:nowrap}
+.pasos__grupo::before{content:"";width:1px;height:1.375rem;background:rgba(21,20,18,.25)}
+.pasos__grupo--1{margin-left:0}
+.pasos__grupo--1::before{display:none}
+.pasos button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:2.125rem;height:2.125rem;padding:0;border-radius:var(--redondo);border:1.5px solid rgba(21,20,18,.25);background:transparent;color:var(--gris-oscuro);font:inherit;font-size:var(--t-etiqueta);font-weight:500;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pasos button span{display:none}
 .pasos button i{display:inline-grid;place-items:center;width:1.375rem;height:1.375rem;border-radius:50%;background:rgba(21,20,18,.08);font-style:normal;font-size:var(--t-mini);font-weight:700;color:var(--tinta);transition:background .25s,color .25s}
+.pasos button:hover{border-color:var(--tinta)}
 .pasos .visto button{color:var(--tinta);border-color:var(--tinta)}
 .pasos .visto button i{background:var(--tinta);color:#fff}
-.pasos .actual button{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pasos .actual button{justify-content:flex-start;padding:0 .8rem 0 .3rem;background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pasos .actual button span{display:inline}
 .pasos .actual button i{background:var(--naranja);color:#fff}
+
+/* Lo que va debajo de la frase de un paso: los logos de las IA */
+.paso__extra:empty{display:none}
+.ias{display:flex;flex-wrap:wrap;gap:.375rem}
+.ias span{display:inline-flex;align-items:center;gap:.375rem;height:2.125rem;padding:0 .7rem;border-radius:var(--redondo);background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);font-size:var(--t-etiqueta);font-weight:600}
+.ias img{display:block;width:auto}
+
+/* Paso 03: Illustrator de fondo (una captura, se ve mientras suena su paso) y la rúbrica flotante encima (vídeo de su
+   ventanita, 372 × 748 puntos sobre la ventana de Illustrator de 1277 × 788: arriba a la derecha, como en el Mac) */
+.ventana__pantalla{container-type:inline-size}
+.flotante__fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transition:opacity .35s ease}
+.ventana__pantalla:has(.flotante__rubrica.activo) .flotante__fondo{opacity:1}
+.ventana__pantalla video.flotante__rubrica{inset:2.5% 2% auto auto;width:29.1%;height:auto;aspect-ratio:744/1496;border-radius:1.1cqw;box-shadow:0 .4cqw 2.4cqw rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+
+/* El paso del iPad: iPad Air (M2) 11" gris espacial en vertical (178,5 × 247,6 mm → 519 × 720 en el boceto) y el
+   Apple Pencil pegado por imán a la derecha. Todo en em: web2.js pone la letra (--tab-u) para que quepa, y --ip (0 → 1)
+   lo hace entrar desde la derecha mientras la ventana del Mac se encoge. */
+.tableta{position:absolute;z-index:4;left:var(--tab-x,60%);top:var(--tab-y,5rem);width:32.4375em;height:45em;font-size:var(--tab-u,16px);opacity:var(--ip,0);transform:translateX(calc((1 - var(--ip,0)) * 5rem));pointer-events:none;will-change:transform,opacity}
+.tableta__marco{position:absolute;inset:0;border-radius:2.875em;padding:1.375em;background:#0c0c0d;
+  box-shadow:0 0 0 .125em #6b6b70,0 0 0 .22em #3e3e42,0 0 0 .28em #8a8a8f,0 3.1em 5.6em rgba(40,25,10,.38),0 .9em 1.9em rgba(40,25,10,.22)}
+.tableta__pantalla{position:relative;width:100%;height:100%;border-radius:1.5em;overflow:hidden;background:#141416}
+.tableta__pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tableta__camara{position:absolute;right:.5em;top:50%;width:.44em;height:.44em;margin-top:-.22em;border-radius:50%;background:#1d1d22;box-shadow:inset 0 0 0 .09em #2a2a30}
+.tableta__vol{position:absolute;right:-.4em;top:3.875em;width:.19em;height:2.75em;border-radius:.125em;background:#55555a}
+.tableta__vol--2{top:7em}
+.tableta__lapiz{position:absolute;left:calc(100% + .2em);top:10em;width:1.4375em;height:30.19em;overflow:visible;filter:drop-shadow(.25em .35em .45em rgba(40,25,10,.16))}
+.directo{position:absolute;z-index:6;left:var(--dir-x,40%);top:var(--dir-y,5rem);display:inline-flex;align-items:center;gap:.5rem;height:2rem;padding:0 .875rem;border-radius:var(--redondo);background:var(--tinta);color:#fff;font-size:var(--t-etiqueta);font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 .5rem 1.25rem rgba(0,0,0,.25);opacity:var(--ip,0);transform:rotate(-2deg) translateY(calc((1 - var(--ip,0)) * -1rem));pointer-events:none}
+.directo i{width:.5rem;height:.5rem;border-radius:50%;background:#30d158;box-shadow:0 0 0 .25rem rgba(48,209,88,.25)}
 
 /* ---------- 9. Tu Mac ---------- */
 .seccion{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.625rem;border-top:1px solid rgba(21,20,18,.85);font-size:var(--t-pequeno)}
@@ -253,7 +290,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .mensaje{position:static;width:auto;padding:0 var(--m);transform:none;opacity:1}
   .escritorio{display:none}
   .ventana{position:static;width:calc(100% - 2 * var(--m));margin:0 auto;transform:none !important}
-  .paso,.pasos{display:none}
+  .paso,.pasos,.tableta,.directo{display:none}
   .fichas{display:flex;flex-direction:column;gap:3rem;padding:1rem var(--m) 0}
   .ficha-paso{display:flex;flex-direction:column;gap:.875rem}
   .ficha-paso h3{margin:0;font-size:var(--t-titulo-2);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
