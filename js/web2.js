@@ -108,6 +108,8 @@
     const S = { x: m, y: Math.min(finMensaje + 2.75 * rem, vh - 4 * rem), w: vw - 2 * m };   // la app asoma siempre
     G = { F, S };
     fija.style.setProperty('--sy', S.y + 'px');                    // el escritorio de adorno, por encima de la ventana
+    // (la carpeta de «Tu Mac» usa el mismo tamaño que los iconos de este escritorio)
+    document.documentElement.style.setProperty('--u-escritorio', getComputedStyle($('[data-escritorio]')).fontSize);
     ventana.style.left = F.x + 'px';
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
