@@ -267,7 +267,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .tu-mac__cabecera{flex-direction:column;align-items:flex-start;gap:1rem}
   .tu-mac__escena{flex:none;display:flex;flex-direction:column;gap:1rem}
   .tu-mac__escena{container-type:normal}
-  .tu-mac__escena{display:block}
+  .tu-mac__escena{display:block;place-items:normal}   /* (centrar en bloque encogería la mesa) */
   .tu-mac__mesa{width:auto;aspect-ratio:auto;container-type:normal;display:flex;flex-direction:column;gap:1rem}
   .tu-mac__mesa > *{position:static}
   .tu-mac__app,.tu-mac__finder,.tu-mac__excel{position:static;width:100%;transform:none}
