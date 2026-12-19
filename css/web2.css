@@ -159,7 +159,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 /* texto a la izquierda y las ventanas a la derecha: se reparten el ancho, así caben en ventanas bajas */
 .tu-mac__fija{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(18rem,36%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(2rem,4vw,3.5rem);row-gap:2rem;padding:4.75rem var(--m) 2.5rem}
 .tu-mac__fija > .seccion{grid-column:1 / -1}
-.tu-mac__cabecera{display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,3vh,1.75rem);min-height:0}
+.tu-mac__cabecera{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(1rem,3vh,1.75rem);min-height:0}
 .tu-mac__cabecera .titulo{font-size:max(1.75rem,min(var(--t-titulo-2),6.5vh))}
 .tu-mac__cabecera .entrada{font-size:min(var(--t-entrada),max(var(--t-pequeno),2.2vh))}
 .tu-mac__lado{display:flex;flex-direction:column;gap:1.125rem;max-width:30rem}
@@ -169,12 +169,15 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .garantias span{color:var(--gris-oscuro)}
 @media (max-height: 40rem){.tu-mac__lado .entrada{display:none}}
 /* las dos ventanas, solapadas y juntas: su tamaño sale del hueco que queda (cqw/cqh = ancho/alto de la escena) */
-.tu-mac__escena{position:relative;min-height:0;container-type:size;--wa:min(64cqw,116cqh);--wd:calc(var(--wa) * .9);--x0:max(0px,calc((100cqw - var(--wa) * .58 - var(--wd)) / 2));--baja:calc(var(--wa) * .45 / 1.62);--y0:max(0px,calc((100cqh - var(--baja) - var(--wd) / 1.62) / 2))}
+.tu-mac__escena{position:relative;min-height:0;container-type:size;--wa:min(64cqw,116cqh);--wd:calc(var(--wa) * .9);--x0:max(0px,calc((100cqw - var(--wa) * .58 - var(--wd)) / 2));--baja:calc(var(--wa) * .5 / 1.83);--y0:max(0px,calc((100cqh - var(--baja) - var(--wd) / 1.655) / 2))}
+/* cada ventana con la forma de su vídeo (Excel 1600×874, Finder 1920×1160): nada se recorta */
+.tu-mac__atras .ventana__pantalla{aspect-ratio:1600/874}
+.tu-mac__delante .ventana__pantalla{aspect-ratio:1920/1160}
 .tu-mac__atras{position:absolute;left:var(--x0);top:var(--y0);width:var(--wa)}
 /* --q 0 → escondida detrás · 1 → fuera, solapada y un poco girada */
 .tu-mac__delante{position:absolute;left:calc(var(--x0) + var(--wa) * .58);top:calc(var(--y0) + var(--baja));width:var(--wd);z-index:2;
   transform:translate(calc((1 - var(--q,0)) * -30%), calc((1 - var(--q,0)) * -18%)) scale(calc(.9 + var(--q,0) * .1)) rotate(calc(var(--q,0) * 1.2deg));opacity:calc(var(--q,0) * 3);will-change:transform}
-.tu-mac__nota{position:absolute;z-index:3;left:max(0px,calc(var(--x0) + var(--wa) * .58 - 11rem));top:calc(var(--y0) + var(--baja) + var(--wd) / 1.62 - 4.5rem);width:13rem;font-size:var(--t-subtitulo);opacity:calc(var(--q,0) * 2 - 1)}
+.tu-mac__nota{position:absolute;z-index:3;left:max(0px,calc(var(--x0) + var(--wa) * .58 - 11rem));top:calc(var(--y0) + var(--baja) + var(--wd) / 1.655 - 4.5rem);width:13rem;font-size:var(--t-subtitulo)}
 
 /* ---------- 10. Lo que hay dentro: ficha técnica en filas ---------- */
 .ficha{padding:2.5rem 0 5rem}

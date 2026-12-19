@@ -170,20 +170,15 @@
     donde.textContent = s ? s.dataset.seccion : '';
   }
 
-  // ---------- 5. Tu Mac: momento 1 (Excel) y momento 2 (Finder) ----------
+  // ---------- 5. Tu Mac: el Excel de fondo; al bajar, el Finder sale de detrás ----------
   const tumac = $('[data-tumac]');
   const tumacVideos = $$('video', tumac);
   const tumacNota = $('[data-tumac-nota]');
+  const NOTAS_TUMAC = ['Tus notas, en un Excel normal ✓', 'Tus carpetas, en el Finder ✓'];
   let tumacEmpezado = false;
-  function momentoTuMac(segundo) {
-    if (tumac.dataset.momento === String(segundo)) return;
-    tumac.dataset.momento = String(segundo);
-    tumacVideos.forEach((v) => {
-      const src = segundo ? v.dataset.src2 : v.dataset.src;
-      if (src && v.getAttribute('src') !== src) { v.poster = src.replace('videos/', 'videos/carteles/').replace('.mp4', '.jpg'); v.src = src; reproducir(v); }
-      v.classList.add('activo');
-    });
-    tumacNota.textContent = segundo ? 'Su carpeta, ya en tu Finder ✓' : '8,50 aquí = 8,50 en tu Excel ✓';
+  function empezarTuMac() {
+    tumacEmpezado = true;
+    tumacVideos.forEach((v) => { if (!v.getAttribute('src')) v.src = v.dataset.src; v.classList.add('activo'); reproducir(v); });
   }
 
   // ---------- 6. Tarjeta de descarga ----------
@@ -208,10 +203,11 @@
       // Tu Mac: la ventana de delante sale de detrás en cada momento
       const t = tumac.getBoundingClientRect();
       const avance = limitar(-t.top / (t.height - vh));
-      if (t.top < vh && !tumacEmpezado) { tumacEmpezado = true; momentoTuMac(false); }
-      if (tumacEmpezado) momentoTuMac(avance >= 0.5);
-      const local = avance >= 0.5 ? (avance - 0.5) * 2 : avance * 2;
-      tumac.style.setProperty('--q', limitar(local * 1.6 - 0.2).toFixed(4));
+      if (t.top < vh && !tumacEmpezado) empezarTuMac();
+      const finder = limitar((avance - 0.3) / 0.35);                 // el Finder sale entre el 30 % y el 65 % del tramo
+      tumac.style.setProperty('--q', finder.toFixed(4));
+      const nota = NOTAS_TUMAC[finder > 0.6 ? 1 : 0];
+      if (tumacNota.textContent !== nota) tumacNota.textContent = nota;
 
       // Tarjeta: entra torcida desde abajo y se endereza a un tercio de la pantalla
       tarjeta.style.setProperty('--t', limitar((vh - tarjeta.getBoundingClientRect().top) / (vh * 0.65)).toFixed(4));
@@ -257,7 +253,7 @@
       videos.forEach((v) => v.pause());
       fija.append(fichas);
       tumacVideos.forEach((v) => { if (mirar) mirar.observe(v); });
-      tumacNota.textContent = '8,50 aquí = 8,50 en tu Excel ✓';
+      tumacNota.textContent = 'Tus notas en Excel, tus carpetas en el Finder ✓';
     } else if (!apilado.matches && fichas) {
       fichas.remove(); fichas = null;
       ventana.style.display = '';
