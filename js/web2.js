@@ -100,9 +100,18 @@
     const arriba = 5.5 * rem;                                                      // la píldora
     const abajo = listaPasos.offsetHeight + 2.75 * rem;                            // las pastillas (una o dos filas)
     const altoLibre = vh - arriba - abajo;
-    const w = Math.min(vw - m - izq, altoLibre * 2560 / 1580);
+    // La ventana: por el alto que queda, hasta 112rem de ancho. Si cabe en el ancho del contenido (90rem), va a la
+    // derecha como siempre y el texto ocupa el resto; si no (monitores grandes), solo la demo se sale de los 90rem:
+    // texto + ventana juntos y centrados.
+    const wAlto = Math.min(altoLibre * 2560 / 1580, 112 * rem);
+    const wContenido = vw - m - izq;
+    const grande = wAlto > wContenido;
+    const w = grande ? Math.min(wAlto, vw - 5 * rem - col - hueco) : wAlto;
     const h = w * 1580 / 2560;
-    const F = { x: vw - m - w, y: arriba + (altoLibre - h) / 2, w };
+    const xTexto = grande ? (vw - col - hueco - w) / 2 : m;
+    // un solo bloque en vertical: ventana + pastillas justo debajo, centrado entre la píldora y el borde de abajo
+    const y = arriba + (vh - arriba - 1.5 * rem - (h + abajo - 1.5 * rem)) / 2;
+    const F = { x: grande ? xTexto + col + hueco : vw - m - w, y, w };
     // al llegar: debajo del mensaje, casi a todo el ancho
     const finMensaje = mensaje.offsetTop + mensaje.offsetHeight;
     const S = { x: m, y: Math.min(finMensaje + 2.75 * rem, vh - 4 * rem), w: vw - 2 * m };   // la app asoma siempre
@@ -113,7 +122,14 @@
     ventana.style.left = F.x + 'px';
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
-    fija.style.setProperty('--col', (F.x - m - hueco) + 'px');
+    // el texto del paso, pegado a la izquierda de la ventana; las pastillas, debajo y centradas con ella
+    fija.style.setProperty('--col', (F.x - xTexto - hueco) + 'px');
+    fija.style.setProperty('--paso-x', xTexto + 'px');
+    fija.style.setProperty('--paso-y', Math.max(6.5 * rem, F.y - 3 * rem) + 'px');
+    const anchoPasos = listaPasos.offsetWidth;
+    const centro = F.x + w / 2 - anchoPasos / 2;
+    fija.style.setProperty('--pasos-x', Math.max(m, Math.min(centro, vw - m - anchoPasos)) + 'px');
+    fija.style.setProperty('--pasos-y', (F.y + h + 1.25 * rem) + 'px');
   }
 
   // ---------- 3. Pasos y anotaciones ----------
