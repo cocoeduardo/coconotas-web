@@ -51,12 +51,12 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .boton--borde:hover{background:var(--tinta);color:#fff}
 
 /* ---------- 4. La píldora (aparece al bajar) ---------- */
-.pildora{position:fixed;z-index:60;left:50%;top:.875rem;display:flex;align-items:center;gap:.625rem;height:2.75rem;padding:0 .25rem 0 .5rem;border-radius:var(--redondo);background:rgba(21,20,18,.94);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);
+.pildora{position:fixed;z-index:60;left:50%;width:max-content;top:.875rem;display:flex;align-items:center;gap:.625rem;height:2.75rem;padding:0 .25rem 0 .5rem;border-radius:var(--redondo);background:rgba(21,20,18,.94);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);
   transform:translate(-50%,-160%);opacity:0;transition:transform .45s var(--curva),opacity .3s;pointer-events:none}
 .pildora.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .pildora__logo{flex:none;display:flex;align-items:center;gap:.5rem;font-size:var(--t-pequeno);font-weight:700;text-decoration:none}
 .pildora__logo img{border-radius:.375rem}
-.pildora__donde{display:inline-block;overflow:hidden;padding:0 .375rem;font-size:var(--t-etiqueta);font-weight:500;color:var(--gris-claro);white-space:nowrap;font-variant-numeric:tabular-nums;transition:width .4s var(--curva),opacity .16s}
+.pildora__donde{flex:none;display:inline-block;overflow:hidden;padding:0 .375rem;font-size:var(--t-etiqueta);font-weight:500;color:var(--gris-claro);white-space:nowrap;font-variant-numeric:tabular-nums;transition:width .4s var(--curva),opacity .16s}
 .pildora__donde.cambiando{opacity:0;transition:width .4s var(--curva),opacity 0s}
 .pildora__donde:empty{padding:0}
 .pildora__descargar{flex:none;display:inline-flex;align-items:center;height:var(--boton-alto);padding:var(--boton-relleno);border-radius:var(--redondo);background:var(--naranja);font-size:var(--t-pequeno);font-weight:500;text-decoration:none}
@@ -284,35 +284,93 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .dialogo .boton--borde:hover{background:#fff;color:var(--tinta)}
 .dialogo__aviso{margin:1rem 0 0 !important;font-size:var(--t-etiqueta) !important;word-break:break-all}
 
-/* ---------- 14. Móvil y movimiento reducido: sin escenas fijas, todo apilado ---------- */
-/* (también las pantallas verticales, más altas que anchas: monitor girado, tableta) */
+/* ---------- 14. Móvil, tableta en vertical y movimiento reducido: los pasos son tarjetas que se empujan ----------
+   Lienzo «Coconotas UI 2.0», tableros 7 y 7b. La página baja normal; cada tarjeta encaja bajo la píldora (scroll-snap);
+   abajo, fijos, «Siguiente» y la barra de 8 tramos. web2.js las monta (sección 7). */
+.movil-abajo,.tarjeta__movil{display:none}
 @media (max-width: 56rem), (prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1){
+  html{scroll-snap-type:y proximity}
   .escena{height:auto}
-  .escena__fija{position:static;height:auto;overflow:visible}
-  .escena__fija{display:flex;flex-direction:column;gap:2rem;padding:0 0 3.5rem}
-  .arriba{position:static;transform:none;opacity:1}
-  .mensaje{position:static;width:auto;padding:0 var(--m);transform:none;opacity:1}
-  .escritorio{display:none}
-  .ventana{position:static;width:calc(100% - 2 * var(--m));margin:0 auto;transform:none !important}
+  .escena__fija{position:static;height:auto;overflow:visible;display:flex;flex-direction:column;gap:2rem;padding:0 0 2rem}
+  .arriba{position:static;transform:none;opacity:1;order:0}
+  .mensaje{position:static;width:auto;padding:0 var(--m);transform:none;opacity:var(--movil-o,1);order:1;gap:1rem}
+  .mensaje > .mini:last-child{display:none}
+  .mensaje .botones{gap:.5rem;flex-wrap:nowrap}
+  .mensaje .boton{padding:0 .75rem;font-size:.875rem;white-space:nowrap}
+  .escena__fija > .ventana{position:static;width:calc(100% - 2 * var(--m));margin:0 auto;transform:none !important}
   .paso,.pasos,.tableta,.directo{display:none}
-  .fichas{display:flex;flex-direction:column;gap:3rem;padding:1rem var(--m) 0}
-  .ficha-paso{display:flex;flex-direction:column;gap:.875rem}
-  .ficha-paso h3{margin:0;font-size:var(--t-titulo-2);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
-  .ficha-paso p{margin:0;font-size:var(--t-cuerpo);line-height:1.55;color:var(--tinta)}
-  .ficha-paso .ventana{width:100%}
+
+  /* el escritorio del profe, en una fila entre el mensaje y la app (sin el pósit); se va cuando la app sube */
+  .escritorio{order:2;position:relative;inset:auto;height:auto;--u:9.4px;display:flex;justify-content:space-between;align-items:flex-end;gap:.25rem;padding:0 var(--m);margin-bottom:-.5rem;transform:none;opacity:var(--movil-o,1);z-index:0}
+  .escritorio > *{position:relative;left:auto;top:auto}
+  .escritorio > :nth-child(5),.escritorio > :nth-child(6),.escritorio .nota{display:none}
+  .escritorio .ic{flex:0 1 auto;width:6em}
+  .escritorio .pegatina{flex:none;width:5.5em;height:5.5em;font-size:.6em;transform:rotate(12deg) translateY(-1.5em)}
+
+  /* las tarjetas: texto y app; cada una ocupa (casi) una pantalla, así la siguiente espera tras la barra de abajo */
+  .tarjetas{order:3;display:flex;flex-direction:column;padding:0 var(--m)}
+  .tarjeta-paso{position:relative;width:100%;max-width:34rem;margin:0 auto;min-height:calc(100svh - 10.5rem);display:flex;flex-direction:column;gap:1rem;scroll-snap-align:start;scroll-margin-top:4rem}
+  .tp__texto{display:flex;flex-direction:column;gap:.625rem;will-change:transform}
+  .tp__texto h3{margin:0;font-size:var(--t-titulo-2);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
+  .tp__frase{margin:0;font-size:var(--t-cuerpo);line-height:1.5;color:var(--tinta)}
+  .tp__frase mark{background-size:100% 108%}
+  .tp__app{position:relative;container-type:inline-size}
+  .tp__app > .notas-app{z-index:3}
+  .tp__app .ventana{width:100%;margin:0}
+  /* la del 01: su app es la que se ve al llegar; su texto, encima, aparece cuando sube (--o lo pone web2.js) */
+  .tarjeta-paso:first-child{scroll-snap-align:none}
+  .tarjeta-paso:first-child .tp__texto{position:absolute;left:0;right:0;bottom:calc(100% + 1rem);opacity:var(--o,0);z-index:1}
+  .tarjeta-paso:first-child .tp__app{scroll-snap-align:start;scroll-margin-top:var(--m01,14rem)}
+  /* etiquetas, más pequeñas */
+  .tarjetas .na__rotulo{height:1.5rem;padding:0 .625rem;font-size:.625rem}
+  /* 03: Illustrator detrás y la rúbrica delante, el doble de grande */
+  .tp__app--flotante{aspect-ratio:350/325}
+  .tp__app--flotante .ventana{position:absolute;left:0;top:0;width:85.7%}
+  .tp__fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+  .tp__rubrica{position:absolute;right:0;top:8%;width:42.3%;border-radius:.6rem;overflow:hidden;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 1.4rem 2.8rem rgba(0,0,0,.4)}
+  .tp__rubrica video{display:block;width:100%;height:auto;aspect-ratio:744/1496}
+  /* 04: el Mac detrás a la izquierda, el iPad delante a la derecha (con su lápiz), «En directo» entre los dos */
+  .tp__app--ipad{aspect-ratio:350/335}
+  .tp__app--ipad .tp__mac{position:absolute;left:0;top:0;width:71%}
+  .tp__app .tp__tableta{display:block;left:45%;top:13%;font-size:calc(53cqw / 32.4375);--ip:1}
+  .tp__app .tp__directo{display:inline-flex;left:30%;top:4%;--ip:1}
+  .tp__app .tableta__lapiz{filter:drop-shadow(0 0 .6px rgba(0,0,0,.45)) drop-shadow(1px 3px 4px rgba(40,25,10,.25))}
+
+  /* abajo, fijos: «Siguiente» y la barra, sobre un degradado crema por el que pasan las tarjetas */
+  .movil-abajo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.875rem;padding:2.75rem var(--m) calc(1.25rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(243,239,232,0),#f3efe8 34%);transform:translateY(110%);transition:transform .45s var(--curva);pointer-events:none}
+  .movil-abajo.ver{transform:none;pointer-events:auto}
+  .movil-sig{display:inline-flex;align-items:center;gap:.45rem;height:var(--boton-alto);padding:var(--boton-relleno);border-radius:var(--redondo);box-shadow:inset 0 0 0 1.5px var(--tinta);background:rgba(243,239,232,.9);color:var(--tinta);font-size:var(--t-pequeno);font-weight:500;text-decoration:none;white-space:nowrap}
+  .movil-sig svg{width:1rem;height:1rem}
+  .movil-abajo .prog{width:100%;max-width:34rem;display:flex;gap:.875rem}
+  .prog__g{flex:1;display:flex;flex-direction:column;gap:.125rem}
+  .prog__g span{font-size:var(--t-mini);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7a756d;white-space:nowrap}
+  .prog__b{display:flex;gap:.25rem}
+  .tramo{flex:1;height:1.875rem;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+  .tramo i{display:block;width:100%;height:.25rem;border-radius:2px;background:rgba(21,20,18,.15)}
+  .tramo.ok i{background:var(--tinta)}
+  .tramo.on i{background:linear-gradient(90deg,var(--naranja) calc(var(--v,0) * 100%),rgba(21,20,18,.15) 0)}
+
+  /* «¿Y si un día falla?»: la mesa como una pila de ventanas torcidas */
   .tu-mac{padding:3.5rem 0}
   .tu-mac__cabecera{grid-template-columns:1fr;row-gap:1.5rem;margin:2rem 0 0}
-  .tu-mac__mesa{aspect-ratio:auto;container-type:normal;display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
-  .tu-mac__mesa > *{position:static;width:100%;transform:none}
+  .tu-mac__mesa{aspect-ratio:350/330;margin-top:2rem}
+  .tu-mac__app{left:0;top:13%;width:86%;transform:rotate(-2deg)}
+  .tu-mac__excel{left:22%;top:45%;width:78%;transform:rotate(2deg)}
+  .tu-mac__finder{left:57%;top:0;width:40%;transform:rotate(-3deg)}
+  .tu-mac__nota{left:2%;top:84%;width:46%;font-size:3.9cqw;transform:rotate(-5deg)}
   .tu-mac__carpeta{display:none}
   .garantias mark{background-size:100% 108%}
-  .tu-mac__nota{width:auto;max-width:16rem;margin:0 auto;font-size:var(--t-subtitulo);transform:rotate(-3deg)}
   .tarjeta{grid-template-columns:1fr;gap:2.5rem;padding:2.5rem 1.5rem 3rem;transform:none}
   .tarjeta .pegatina{left:auto;right:1rem;top:1rem;width:5.5rem;height:5.5rem;font-size:var(--t-mini)}
   .preguntas__fila{grid-template-columns:1fr;gap:2rem}
   .filas li{grid-template-columns:1fr;gap:.5rem}
   .etiquetas{justify-content:flex-start}
 }
+/* en el móvil (por el aparato, no por el ancho): la tarjeta de descarga ofrece mandarte el enlace */
+.es-movil .tarjeta__movil{display:flex}
+.es-movil p.tarjeta__movil{display:block}
+.es-movil .tarjeta__llamada > .botones:not(.tarjeta__movil),.es-movil .tarjeta__detalles{display:none}
+.tarjeta__aviso{margin:0;max-width:26rem;font-size:var(--t-cuerpo);line-height:1.5;color:var(--gris-claro)}
 @media (max-width: 56rem){
   :root{--m:1.25rem}
   .contenedor,.tarjeta{width:calc(100% - 2.5rem)}
@@ -321,7 +379,6 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .barra{padding:.875rem 1.25rem 0}
   .pastillas-nav .pn:not(.pn--naranja){display:none}
   .pie{height:13rem}
-  .pildora__donde{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none !important}
