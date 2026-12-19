@@ -61,7 +61,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 
 /* ---------- 5. Escena: llegada + demo, fija mientras se baja ---------- */
 /* 1 pantalla de llegada + 8 pasos + un poco de salida. --p (0→1) es la llegada; lo demás lo pone web2.js */
-.escena{position:relative;height:calc(100vh * 10)}
+.escena{position:relative;height:calc(100vh * 10.7)}
 .escena__fija{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
 .arriba{position:absolute;inset:0 0 auto;z-index:5;transform:translateY(calc(var(--p,0) * -9rem));opacity:calc(1 - var(--p,0) * 2.2)}
 .tira{display:flex;align-items:center;justify-content:space-between;height:1.875rem;padding:0 var(--m);font-size:var(--t-mini);letter-spacing:.09em;text-transform:uppercase;color:#7a756d;border-bottom:1px solid rgba(21,20,18,.12);font-variant-numeric:tabular-nums}

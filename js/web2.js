@@ -88,6 +88,7 @@
 
   // ---------- 2. Llegada: dónde empieza la ventana (abajo, ancha) y dónde acaba (a la derecha, grande) ----------
   let G = null;
+  const SALIDA = 0.7;   // pantallas de scroll que dura la salida (en el CSS: .escena, 100vh × (8 pasos + 2 + 0,7))
   function geometria() {
     if (apilado.matches) { G = null; ['left', 'top', 'width', 'transform'].forEach((k) => { ventana.style[k] = ''; }); return; }
     const vw = innerWidth, vh = innerHeight;
@@ -115,7 +116,10 @@
     // al llegar: debajo del mensaje, casi a todo el ancho
     const finMensaje = mensaje.offsetTop + mensaje.offsetHeight;
     const S = { x: m, y: Math.min(finMensaje + 2.75 * rem, vh - 4 * rem), w: vw - 2 * m };   // la app asoma siempre
-    G = { F, S };
+    // al irse (tras el último paso): vuelve al ancho del contenido (90rem), centrada, como si nada hubiera pasado
+    const wE = Math.min(w, vw - 2 * m);
+    const E = { x: w > vw - 2 * m ? m : F.x, y: y + (h - wE * 1580 / 2560) / 2, w: wE };
+    G = { F, S, E };
     fija.style.setProperty('--sy', S.y + 'px');                    // el escritorio de adorno, por encima de la ventana
     // (la carpeta de «Tu Mac» usa el mismo tamaño que los iconos de este escritorio)
     document.documentElement.style.setProperty('--u-escritorio', getComputedStyle($('[data-escritorio]')).fontSize);
@@ -210,11 +214,14 @@
       const p = limitar(recorrido / vh);
       const e = suave(p);
       fija.style.setProperty('--p', p.toFixed(4));
-      const { F, S } = G;
-      const s = (S.w + (F.w - S.w) * e) / F.w;
-      const x = (S.x - F.x) * (1 - e), y = (S.y - F.y) * (1 - e);
+      const { F, S, E } = G;
+      // Salida: pasado el último paso, un trozo de scroll más (SALIDA pantallas) para volver al ancho del contenido
+      const fuera = suave(limitar((recorrido - (PASOS.length + 1) * vh) / (SALIDA * vh)));
+      const A = fuera > 0 ? E : S, k = fuera > 0 ? fuera : 1 - e;   // de F hacia A, en la proporción k
+      const s = (F.w + (A.w - F.w) * k) / F.w;
+      const x = (A.x - F.x) * k, y = (A.y - F.y) * k;
       ventana.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
-      const listo = p >= 0.97;
+      const listo = p >= 0.97 && fuera < 0.15;   // al irse, el texto, las pastillas y las notas se van antes
       if (listo !== fija.classList.contains('listo')) { fija.classList.toggle('listo', listo); anotar(); }
       ponerPaso(limitar(Math.floor(recorrido / vh) - 1, 0, PASOS.length - 1));
 
