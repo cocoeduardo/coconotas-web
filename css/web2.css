@@ -168,7 +168,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .pasos .visto button{color:var(--tinta);border-color:var(--tinta)}
 .pasos .visto button i{background:var(--tinta);color:#fff}
 .pasos .actual button{gap:.5rem;padding:0 .8rem 0 .28rem;background:var(--tinta);border-color:var(--tinta);color:#fff}
-.pasos .actual button span{max-width:12rem;opacity:1;transition:max-width .4s var(--curva),opacity .25s .12s}
+.pasos .actual button span{max-width:var(--ancho,12rem);opacity:1;transition:max-width .4s var(--curva),opacity .25s .12s}
 .pasos .actual button i{background:var(--naranja);color:#fff}
 
 /* Lo que va debajo de la frase de un paso: los logos de las IA */

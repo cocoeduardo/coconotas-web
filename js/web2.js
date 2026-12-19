@@ -105,6 +105,11 @@
     listaPasos.append(li);
   });
   [...listaPasos.children].forEach((li, k) => { li.style.setProperty('--i', k); if (!li.classList.contains('pasos__grupo')) pastillas.push(li); });
+  // El nombre de cada pastilla se abre hasta SU ancho exacto (no hasta un tope común): así, mientras la anterior se
+  // cierra, la nueva se abre al mismo ritmo y el conjunto no se ensancha de golpe a mitad del cambio.
+  const medirNombres = () => pastillas.forEach((li) => li.style.setProperty('--ancho', $('span', li).scrollWidth + 'px'));
+  medirNombres();
+  if (document.fonts) document.fonts.ready.then(medirNombres);
 
   // ---------- 2. Llegada: dónde empieza la ventana (abajo, ancha) y dónde acaba (a la derecha, grande) ----------
   let G = null;
@@ -346,7 +351,7 @@
 
   let pendiente = false;
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; cada(); }); } }, { passive: true });
-  addEventListener('resize', () => { geometria(); medidas(); cada(); });
+  addEventListener('resize', () => { medirNombres(); geometria(); medidas(); cada(); });
   // Desplazamiento con un clic (el logo, «Descargar», el menú, las pastillas): arranca deprisa y frena al llegar.
   // Dura según lo lejos que vaya (0,6–1,6 s). Mientras dura, los pasos de en medio no se encienden («salto»); si la
   // persona toca la rueda, el trackpad o una tecla, se para y manda ella.
