@@ -112,7 +112,6 @@
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
     fija.style.setProperty('--col', (F.x - m - hueco) + 'px');
-    document.documentElement.style.setProperty('--col-texto', (F.x - m - hueco) + 'px');   // «Tu Mac» usa las mismas columnas
   }
 
   // ---------- 3. Pasos y anotaciones ----------
