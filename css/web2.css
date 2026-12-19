@@ -88,10 +88,11 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .listo .paso{opacity:1;transform:none;transition-delay:.15s}
 .paso__titulo{margin:0;font-size:var(--t-titulo-2);line-height:.98;font-weight:500;letter-spacing:-.03em;text-transform:uppercase}
 .paso__frase{margin:0;font-size:var(--t-cuerpo);line-height:1.55;color:var(--tinta)}
-/* lo importante de cada paso, subrayado como con el rotulador de corregir: se dibuja al aparecer el paso */
-.paso__frase mark,.ficha-paso mark{color:inherit;background:linear-gradient(rgba(255,69,13,.3),rgba(255,69,13,.3)) 0 88% / 0 .5em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;margin:0 -.1em}
-.listo .paso:not(.cambiando) .paso__frase mark{background-size:100% .5em;transition:background-size .9s cubic-bezier(.6,0,.2,1) .35s}
-.ficha-paso mark{background-size:100% .5em}
+/* lo importante de cada paso, pintado con subrayador amarillo hecho a mano (bordes irregulares): se pinta de
+   izquierda a derecha al aparecer el paso, y cada línea lleva su trazo */
+.paso__frase mark,.ficha-paso mark{color:inherit;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><path fill='%23ffd60a' fill-opacity='.62' d='M4 9 C30 5 62 8 96 6 C128 4 160 7 194 5 C198 9 196 14 198 19 C197 25 199 30 196 35 C164 37 130 34 98 36 C66 38 34 35 5 37 C2 31 4 26 2 20 C3 15 1 12 4 9 Z'/><path fill='%23ffd60a' fill-opacity='.28' d='M10 12 C60 10 120 13 188 10 L190 31 C130 33 70 30 12 32 Z'/></svg>") 0 55% / 0 108% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .18em;margin:0 -.12em;border-radius:.2em}
+.listo .paso:not(.cambiando) .paso__frase mark{background-size:100% 108%;transition:background-size 1s cubic-bezier(.55,0,.25,1) .35s}
+.ficha-paso mark{background-size:100% 108%}
 .paso.cambiando .paso__titulo,.paso.cambiando .paso__frase,.paso.cambiando .mini{opacity:0}
 .paso__titulo,.paso__frase,.paso .mini{transition:opacity .2s}
 
@@ -101,7 +102,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
    ventana (--sy, lo pone web2.js), así la rejilla cabe siempre y crece con la pantalla. */
 @property --u{syntax:"<length>";inherits:true;initial-value:16px}
 .escritorio{position:absolute;inset:0 var(--m) auto;height:var(--sy,60vh);z-index:1;--u:clamp(.75rem,min(1.3vw,calc((var(--sy,60vh) - 9.75rem) / 23)),1.375rem);font-size:var(--u);transform:translateY(calc(var(--p,0) * -7vh));pointer-events:none}
-.escritorio > *{position:absolute;left:calc(100% - (3 - var(--c)) * 8.5 * var(--u));top:calc(8.5rem + var(--r) * 7.75 * var(--u))}
+.escritorio > *{position:absolute;left:calc(100% - (3 - var(--c)) * 8.5 * var(--u) + var(--dx,0) * var(--u));top:calc(8.5rem + var(--r) * 7.75 * var(--u) + var(--dy,0) * var(--u))}
 .ic{width:8.25em;display:flex;flex-direction:column;align-items:center;gap:.55em;font-size:.72em;line-height:1.2;text-align:center}
 .ic small{display:block;max-width:100%;padding:.09em .45em;border-radius:.36em;font-size:inherit}
 .ic--sel small{background:#2f6fe0;color:#fff}
