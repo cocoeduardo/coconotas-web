@@ -205,6 +205,7 @@
       // Tu Mac: el Finder empieza a sonar al llegar; las piezas giran un poco según se baja (--q de 0 a 1)
       const t = tumac.getBoundingClientRect();
       if (t.top < vh && !tumacEmpezado) empezarTuMac();
+      if (t.top < vh * 0.6) tumac.classList.add('visto');           // el subrayador de la lista se pinta al llegar
       tumac.style.setProperty('--q', limitar((vh - t.top) / (t.height + vh)).toFixed(4));   // de 0 (entra) a 1 (sale)
 
       // Tarjeta: entra torcida desde abajo y se endereza a un tercio de la pantalla
