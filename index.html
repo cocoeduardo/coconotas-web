@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="CocoNotas">
 <meta property="og:title" content="CocoNotas · Empieza a corregir de otra manera">
 <meta property="og:description" content="Tus correcciones, tus rúbricas y tus notas en un solo sitio. Beta gratuita para Mac.">
-<meta property="og:image" content="https://cocoeduardo.github.io/coconotas-web/img/compartir.jpg?v=41">
+<meta property="og:image" content="https://cocoeduardo.github.io/coconotas-web/img/compartir.jpg?v=42">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://cocoeduardo.github.io/coconotas-web/">
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
 <link rel="preload" href="./fuentes/N27-Medium.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fuentes/Fraunces-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/tokens.css?v=41">
-<link rel="stylesheet" href="css/web2.css?v=41">
+<link rel="stylesheet" href="./css/tokens.css?v=42">
+<link rel="stylesheet" href="css/web2.css?v=42">
 </head>
 <body>
 
@@ -99,15 +99,15 @@
       <div class="ventana" data-ventana id="como-funciona">
         <div class="ventana__pantalla">
           <video poster="videos/carteles/anotar.jpg" data-paso="0" muted loop playsinline preload="auto" src="videos/anotar.mp4" aria-label="Anotar el PDF y puntuar la rúbrica"></video>
-          <video poster="videos/carteles/ia.jpg" data-paso="1" muted loop playsinline preload="none" data-src="videos/ia.mp4" aria-label="La IA propone correcciones"></video>
+          <video data-poster="videos/carteles/ia.jpg" data-paso="1" muted loop playsinline preload="none" data-src="videos/ia.mp4" aria-label="La IA propone correcciones"></video>
           <!-- Paso 03: la entrega de Lucía (un .ai) abierta en Illustrator (captura) y su rúbrica flotando encima (vídeo) -->
-          <img class="flotante__fondo" src="img/illustrator-lucia.jpg" alt="" loading="lazy" decoding="async">
-          <video class="flotante__rubrica" poster="videos/carteles/flotante.jpg" data-paso="2" muted loop playsinline preload="none" data-src="videos/flotante.mp4" aria-label="Un archivo de Illustrator con su rúbrica flotando encima"></video>
-          <video poster="videos/carteles/ipad-mac.jpg" data-paso="3" muted loop playsinline preload="none" data-src="videos/ipad-mac.mp4" aria-label="Lo corregido en el iPad aparece en el Mac al momento"></video>
-          <video poster="videos/carteles/calificaciones.jpg" data-paso="4" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" aria-label="La tabla de calificaciones"></video>
-          <video poster="videos/carteles/nuevo.jpg" data-paso="5" muted loop playsinline preload="none" data-src="videos/nuevo.mp4" aria-label="Un ejercicio nuevo con su rúbrica"></video>
-          <video poster="videos/carteles/zip.jpg" data-paso="6" muted loop playsinline preload="none" data-src="videos/zip.mp4" aria-label="Soltar el zip de entregas"></video>
-          <video poster="videos/carteles/importar.jpg" data-paso="7" muted loop playsinline preload="none" data-src="videos/importar.mp4" aria-label="Importar un curso con IA"></video>
+          <img class="flotante__fondo" data-src="img/illustrator-lucia.jpg" alt="" decoding="async">
+          <video class="flotante__rubrica" data-poster="videos/carteles/flotante.jpg" data-paso="2" muted loop playsinline preload="none" data-src="videos/flotante.mp4" aria-label="Un archivo de Illustrator con su rúbrica flotando encima"></video>
+          <video data-poster="videos/carteles/ipad-mac.jpg" data-paso="3" muted loop playsinline preload="none" data-src="videos/ipad-mac.mp4" aria-label="Lo corregido en el iPad aparece en el Mac al momento"></video>
+          <video data-poster="videos/carteles/calificaciones.jpg" data-paso="4" muted loop playsinline preload="none" data-src="videos/calificaciones.mp4" aria-label="La tabla de calificaciones"></video>
+          <video data-poster="videos/carteles/nuevo.jpg" data-paso="5" muted loop playsinline preload="none" data-src="videos/nuevo.mp4" aria-label="Un ejercicio nuevo con su rúbrica"></video>
+          <video data-poster="videos/carteles/zip.jpg" data-paso="6" muted loop playsinline preload="none" data-src="videos/zip.mp4" aria-label="Soltar el zip de entregas"></video>
+          <video data-poster="videos/carteles/importar.jpg" data-paso="7" muted loop playsinline preload="none" data-src="videos/importar.mp4" aria-label="Importar un curso con IA"></video>
           <div class="notas-app" data-anotaciones aria-hidden="true"></div>
         </div>
       </div>
@@ -116,7 +116,7 @@
       <div class="tableta" data-tableta>
         <div class="tableta__marco">
           <div class="tableta__pantalla">
-            <video poster="videos/carteles/ipad.jpg" muted loop playsinline preload="none" data-src="videos/ipad.mp4" aria-label="Corregir en el iPad con el Apple Pencil"></video>
+            <video data-poster="videos/carteles/ipad.jpg" muted loop playsinline preload="none" data-src="videos/ipad.mp4" aria-label="Corregir en el iPad con el Apple Pencil"></video>
             <div class="notas-app" data-anotaciones-ipad aria-hidden="true"></div>
           </div>
           <i class="tableta__camara"></i><i class="tableta__vol"></i><i class="tableta__vol tableta__vol--2"></i>
@@ -154,8 +154,8 @@
       </div>
       <!-- La mesa del boceto C: CocoNotas, el Excel y el Finder solapados, la carpeta de copias y el pósit -->
       <div class="tu-mac__mesa">
-        <div class="ventana ventana--clara tu-mac__app"><div class="ventana__pantalla"><img src="img/tumac-calificaciones.jpg" alt="Calificaciones en CocoNotas, con el 8,50 de Lucía" decoding="async"></div></div>
-        <div class="ventana ventana--clara tu-mac__excel"><div class="ventana__pantalla"><img src="img/tumac-excel.jpg" alt="El mismo Calificaciones.xlsx, abierto en Excel, con el mismo 8,50" decoding="async"></div></div>
+        <div class="ventana ventana--clara tu-mac__app"><div class="ventana__pantalla"><img src="img/tumac-calificaciones.jpg" loading="lazy" alt="Calificaciones en CocoNotas, con el 8,50 de Lucía" decoding="async"></div></div>
+        <div class="ventana ventana--clara tu-mac__excel"><div class="ventana__pantalla"><img src="img/tumac-excel.jpg" loading="lazy" alt="El mismo Calificaciones.xlsx, abierto en Excel, con el mismo 8,50" decoding="async"></div></div>
         <div class="ventana ventana--clara tu-mac__finder"><div class="ventana__pantalla"><video poster="videos/carteles/finder.jpg" muted loop playsinline preload="none" data-src="videos/finder.mp4" aria-label="Las carpetas del curso, en el Finder"></video></div></div>
         <div class="nota tu-mac__nota">8,50 aquí = 8,50 en tu Excel ✓</div>
         <div class="ic tu-mac__carpeta" aria-hidden="true"><span class="carp carp--verde"></span><small>Copias de seguridad</small></div>
@@ -253,6 +253,6 @@
   <p class="dialogo__aviso" data-aviso aria-live="polite"></p>
 </dialog>
 
-<script src="js/web2.js?v=41"></script>
+<script src="js/web2.js?v=42"></script>
 </body>
 </html>

@@ -169,6 +169,12 @@
   let actual = null;    // 0…7 = los pasos
   let cambio;
   const cargar = (v) => { if (esVideo(v) && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; };
+  const cartel = (v) => {
+    if (v && v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster;
+    // (el paso 03 lleva además su fondo: la captura de Illustrator)
+    const fondo = v && v.classList.contains('flotante__rubrica') ? $('.flotante__fondo', ventana) : null;
+    if (fondo && !fondo.getAttribute('src')) fondo.src = fondo.dataset.src;
+  };
   function ponerPaso(n) {
     if (n === actual) return;
     const primero = actual === null;
@@ -176,13 +182,15 @@
     pantallas.forEach((v) => {
       const i = +v.dataset.paso;
       const activo = i === n;
-      if (activo) cargar(v);                                                       // carga perezosa
-      if (i === n + 1 && esVideo(v) && !v.getAttribute('src')) { v.preload = 'auto'; cargar(v); }   // el siguiente, listo
+      if (activo) { cartel(v); cargar(v); }                                         // carga perezosa
+      if (i === n + 1) cartel(v);
+      if (i === n + 1 && esVideo(v) && !v.getAttribute('src') && fija.classList.contains('listo')) { v.preload = 'auto'; cargar(v); }   // el siguiente, listo (ya en la demo: al entrar, solo el primero)
       v.classList.toggle('activo', activo);
       if (!esVideo(v)) return;
       if (activo) { v.currentTime = 0; reproducir(v); } else v.pause();
     });
     // el iPad: su vídeo suena a la vez que el del Mac (grabados juntos, duran lo mismo)
+    if (n === IPAD - 1 || n === IPAD) cartel(videoIpad);
     if (n === IPAD) { cargar(videoIpad); videoIpad.currentTime = 0; reproducir(videoIpad); }
     else { videoIpad.pause(); if (n === IPAD - 1) { videoIpad.preload = 'auto'; cargar(videoIpad); } }
     pastillas.forEach((li, i) => { li.classList.toggle('actual', i === n); li.classList.toggle('visto', i < n); });
@@ -230,11 +238,12 @@
   const secciones = $$('[data-seccion]');
   function ponerPildora(recorrido) {
     const vh = innerHeight;
-    const enEscena = escena.getBoundingClientRect().bottom > vh * 0.5;
-    pildora.classList.toggle('ver', recorrido > vh * 0.45 || !enEscena);
+    const enEscena = M.finEscena - scrollY > vh * 0.5;
+    const ver = recorrido > vh * 0.45 || !enEscena;
+    if (ver !== pildora.classList.contains('ver')) pildora.classList.toggle('ver', ver);
     if (enEscena) { ponerDonde(actual !== null && actual >= 0 ? `${dos(actual)} / 08 · ${PASOS[actual].corto}` : ''); return; }
-    const s = secciones.filter((el) => el.getBoundingClientRect().top < vh * 0.5).pop();
-    ponerDonde(s ? s.dataset.seccion : '');
+    const s = M.secciones.filter(([y]) => y - scrollY < vh * 0.5).pop();
+    ponerDonde(s ? s[1] : '');
   }
   // Cambia el texto de la píldora sin saltos: el hueco crece o encoge con suavidad hasta el ancho del texto nuevo
   // (y el texto cambia en un fundido corto). Solo si el texto es otro.
@@ -268,14 +277,37 @@
   // ---------- 6. Tarjeta de descarga ----------
   const tarjeta = $('[data-tarjeta]');
 
+  // Rendimiento (sobre todo Safari): cada valor que cambia con el scroll se escribe SOLO en la pieza que lo usa y solo
+  // si ha cambiado (escribirlo en la escena entera obligaba a recalcular sus ~190 elementos en cada movimiento), y las
+  // posiciones de las secciones se leen una vez (al cargar y al cambiar el tamaño), no en cada movimiento.
+  const escritos = new Map();
+  function poner(el, nombre, valor) {
+    let m = escritos.get(el);
+    if (!m) escritos.set(el, (m = {}));
+    if (m[nombre] === valor) return;
+    m[nombre] = valor;
+    if (nombre === 'transform') el.style.transform = valor; else el.style.setProperty(nombre, valor);
+  }
+  const arriba = $('[data-arriba]');
+  const escritorio = $('[data-escritorio]');
+  const directo = $('.directo');
+  const enPagina = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  let M = null;   // dónde empieza cada cosa en la página (en px desde arriba)
+  function medidas() {
+    M = { escena: enPagina(escena), tumac: enPagina(tumac), tumacAlto: tumac.offsetHeight, tarjeta: enPagina(tarjeta),
+          finEscena: enPagina(escena) + escena.offsetHeight, secciones: secciones.map((el) => [enPagina(el), el.dataset.seccion]) };
+  }
+
   function cada() {
     const vh = innerHeight;
-    const recorrido = -escena.getBoundingClientRect().top;
+    if (!M) medidas();
+    const recorrido = scrollY - M.escena;
     if (!apilado.matches && G) {
       // Llegada: el primer alto de pantalla coloca la ventana; luego, un paso por pantalla.
       const p = limitar(recorrido / vh);
       const e = suave(p);
-      fija.style.setProperty('--p', p.toFixed(4));
+      const pt = p.toFixed(4);
+      poner(arriba, '--p', pt); poner(mensaje, '--p', pt); poner(escritorio, '--p', pt);
       const { F, S, E } = G;
       // Salida: pasado el último paso, un trozo de scroll más (SALIDA pantallas) para volver al ancho del contenido
       const fuera = suave(limitar((recorrido - (PASOS.length + 1) * vh) / (SALIDA * vh)));
@@ -283,33 +315,38 @@
       // El paso del iPad: entra y sale con el scroll, a caballo entre un paso y otro (0,25 pantallas); el Mac se encoge
       const r = recorrido / vh;
       const ip = IPAD < 0 || (salto && salto.paso !== IPAD) ? 0 : suave(Math.min(limitar((r - IPAD - 0.9) / 0.25), limitar((IPAD + 2.1 - r) / 0.25)));
-      fija.style.setProperty('--ip', ip.toFixed(4));
+      poner(tableta, '--ip', ip.toFixed(3)); poner(directo, '--ip', ip.toFixed(3));
       // el escritorio de adorno se queda de fondo (35 %) mientras sube la ventana y se va al empezar el primer paso
-      fija.style.setProperty('--demo', limitar((r - 0.9) / 0.3).toFixed(4));
+      poner(escritorio, '--demo', limitar((r - 0.9) / 0.3).toFixed(3));
       const s = (F.w + (A.w - F.w) * k) / F.w * (1 - (1 - G.mac.s) * ip);
       const x = (A.x - F.x) * k, y = (A.y - F.y) * k + G.mac.dy * ip;
-      ventana.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
+      poner(ventana, 'transform', `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`);
       const listo = p >= 0.97 && fuera < 0.15;   // al irse, el texto, las pastillas y las notas se van antes
-      if (listo !== fija.classList.contains('listo')) { fija.classList.toggle('listo', listo); anotar(); }
+      if (listo !== fija.classList.contains('listo')) {
+        fija.classList.toggle('listo', listo); anotar();
+        const sig = listo && actual !== null ? pantalla(actual + 1) : null;   // ya en la demo: el vídeo siguiente, preparado
+        if (esVideo(sig) && !sig.getAttribute('src')) { sig.preload = 'auto'; cartel(sig); cargar(sig); }
+      }
       // (en un salto con un clic, los pasos de en medio no se encienden: se pone el de destino, o se queda como estaba)
       if (!salto) ponerPaso(limitar(Math.floor(recorrido / vh + 0.03) - 1, 0, PASOS.length - 1));   // la llegada ya enseña el paso 01
       else if (salto.paso !== null) ponerPaso(salto.paso);
 
       // Tu Mac: el Finder empieza a sonar al llegar; las piezas giran un poco según se baja (--q de 0 a 1)
-      const t = tumac.getBoundingClientRect();
-      if (t.top < vh && !tumacEmpezado) empezarTuMac();
-      if (t.top < vh * 0.6) tumac.classList.add('visto');           // el subrayador de la lista se pinta al llegar
-      tumac.style.setProperty('--q', limitar((vh - t.top) / (t.height + vh)).toFixed(4));   // de 0 (entra) a 1 (sale)
+      const tTop = M.tumac - scrollY;
+      if (tTop < vh && !tumacEmpezado) empezarTuMac();
+      if (tTop < vh * 0.6) tumac.classList.add('visto');           // el subrayador de la lista se pinta al llegar
+      if (tTop < vh && tTop > -M.tumacAlto) poner(tumac, '--q', limitar((vh - tTop) / (M.tumacAlto + vh)).toFixed(3));   // de 0 (entra) a 1 (sale)
 
       // Tarjeta: entra torcida desde abajo y se endereza a un tercio de la pantalla
-      tarjeta.style.setProperty('--t', limitar((vh - tarjeta.getBoundingClientRect().top) / (vh * 0.65)).toFixed(4));
+      const tj = M.tarjeta - scrollY;
+      if (tj < vh * 1.3) poner(tarjeta, '--t', limitar((vh - tj) / (vh * 0.65)).toFixed(3));
     }
     ponerPildora(recorrido);
   }
 
   let pendiente = false;
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; cada(); }); } }, { passive: true });
-  addEventListener('resize', () => { geometria(); cada(); });
+  addEventListener('resize', () => { geometria(); medidas(); cada(); });
   // Desplazamiento con un clic (el logo, «Descargar», el menú, las pastillas): arranca deprisa y frena al llegar.
   // Dura según lo lejos que vaya (0,6–1,6 s). Mientras dura, los pasos de en medio no se encienden («salto»); si la
   // persona toca la rueda, el trackpad o una tecla, se para y manda ella.
@@ -373,9 +410,9 @@
         const v = document.createElement('video');
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
         v.dataset.src = original.dataset.src || original.getAttribute('src');
-        v.poster = original.getAttribute('poster') || '';
+        v.poster = original.dataset.poster || original.getAttribute('poster') || '';
         v.setAttribute('aria-label', original.getAttribute('aria-label') || '');
-        if (p.flotante) { v.className = original.className; $('.ventana__pantalla', ficha).append($('.flotante__fondo', ventana).cloneNode()); }
+        if (p.flotante) { v.className = original.className; const f = $('.flotante__fondo', ventana).cloneNode(); f.src = f.dataset.src; f.loading = 'lazy'; $('.ventana__pantalla', ficha).append(f); }
         $('.ventana__pantalla', ficha).append(v);
         if (mirar) mirar.observe(v); else { v.src = v.dataset.src; v.classList.add('activo'); }
       });
@@ -394,7 +431,7 @@
     cada();
   }
   apilado.addEventListener('change', modo);
-  addEventListener('load', () => { geometria(); cada(); });   // con las fuentes ya cargadas, el mensaje mide lo suyo
+  addEventListener('load', () => { geometria(); medidas(); cada(); });   // con las fuentes ya cargadas, el mensaje mide lo suyo
   modo();
 
   // ---------- 8. Versión y peso de la descarga (siempre la última, leída de GitHub) ----------
@@ -450,7 +487,7 @@
       const hasta = abrir ? d.scrollHeight : sum.offsetHeight + parseFloat(getComputedStyle(d).borderTopWidth || 0);
       const an = d.animate({ height: [desde + 'px', hasta + 'px'] }, { duration: abrir ? 420 : 320, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
       anims.set(d, an);
-      an.onfinish = () => { anims.delete(d); if (!abrir) d.open = false; };
+      an.onfinish = () => { anims.delete(d); if (!abrir) d.open = false; medidas(); };
     }
     lista.forEach((d) => {
       d.name = '';                                  // la exclusividad la llevamos aquí, con animación
