@@ -92,10 +92,12 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .paso__titulo,.paso__frase,.paso .mini{transition:opacity .2s}
 
 /* ---------- 6. El escritorio del profe ---------- */
-/* todo el dibujo mide en «em»: su tamaño de letra (fluido) lo escala entero */
-/* ocupa el hueco entre arriba y donde empieza la ventana (--sy, lo pone web2.js), sea cual sea la forma de la pantalla */
-.escritorio{position:absolute;inset:0 var(--m) auto;height:var(--sy,60vh);z-index:1;font-size:clamp(.75rem,min(1.1vw,1.7vh),1.125rem);transform:translateY(calc(var(--p,0) * -7vh));pointer-events:none}
-.escritorio > *{position:absolute;left:var(--x);top:calc(var(--y) * 1.6 + 10%)}
+/* El escritorio del profe, ordenado como el Finder («Ordenar»): una rejilla de 3 columnas y 3 filas pegada a la
+   derecha, con el pósit y la pegatina sueltos. --u es la unidad del dibujo: sale del hueco que hay entre el menú y la
+   ventana (--sy, lo pone web2.js), así la rejilla cabe siempre y crece con la pantalla. */
+@property --u{syntax:"<length>";inherits:true;initial-value:16px}
+.escritorio{position:absolute;inset:0 var(--m) auto;height:var(--sy,60vh);z-index:1;--u:clamp(.75rem,min(1.3vw,calc((var(--sy,60vh) - 9.75rem) / 23)),1.375rem);font-size:var(--u);transform:translateY(calc(var(--p,0) * -7vh));pointer-events:none}
+.escritorio > *{position:absolute;left:calc(100% - (3 - var(--c)) * 8.5 * var(--u));top:calc(8.5rem + var(--r) * 7.75 * var(--u))}
 .ic{width:8.25em;display:flex;flex-direction:column;align-items:center;gap:.55em;font-size:.72em;line-height:1.2;text-align:center}
 .ic small{display:block;max-width:100%;padding:.09em .45em;border-radius:.36em;font-size:inherit}
 .ic--sel small{background:#2f6fe0;color:#fff}
@@ -155,29 +157,29 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .seccion a{text-decoration:none;color:var(--naranja-texto)}
 .seccion--clara{border-color:rgba(255,255,255,.7)}
 .seccion--clara i{background:var(--naranja)}
-.tu-mac{position:relative;height:calc(100vh * 3)}
+.tu-mac{position:relative;height:calc(100vh * 2)}
 /* texto a la izquierda y las ventanas a la derecha: se reparten el ancho, así caben en ventanas bajas */
-.tu-mac__fija{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(18rem,36%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(2rem,4vw,3.5rem);row-gap:2rem;padding:4.75rem var(--m) 2.5rem}
+.tu-mac__fija{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:var(--col-texto,minmax(18rem,30%)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:2.5rem;row-gap:2rem;padding:4.75rem var(--m) 2.5rem}
 .tu-mac__fija > .seccion{grid-column:1 / -1}
 .tu-mac__cabecera{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(1rem,3vh,1.75rem);min-height:0}
 .tu-mac__cabecera .titulo{font-size:max(1.75rem,min(var(--t-titulo-2),6.5vh))}
 .tu-mac__cabecera .entrada{font-size:min(var(--t-entrada),max(var(--t-pequeno),2.2vh))}
 .tu-mac__lado{display:flex;flex-direction:column;gap:1.125rem;max-width:30rem}
 .garantias{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(21,20,18,.18)}
-.garantias li{display:grid;grid-template-columns:7.75rem 1fr;gap:.875rem;padding:clamp(.35rem,1vh,.55rem) 0;border-top:1px solid rgba(21,20,18,.18);font-size:min(var(--t-pequeno),max(var(--t-etiqueta),1.8vh));line-height:1.35}
+.garantias li{display:flex;flex-direction:column;gap:.125rem;padding:clamp(.35rem,1vh,.55rem) 0;border-top:1px solid rgba(21,20,18,.18);font-size:min(var(--t-pequeno),max(var(--t-etiqueta),1.8vh));line-height:1.35}
 .garantias b{font-weight:500}
 .garantias span{color:var(--gris-oscuro)}
 @media (max-height: 40rem){.tu-mac__lado .entrada{display:none}}
 /* las dos ventanas, solapadas y juntas: su tamaño sale del hueco que queda (cqw/cqh = ancho/alto de la escena) */
-.tu-mac__escena{position:relative;min-height:0;container-type:size;--wa:min(64cqw,116cqh);--wd:calc(var(--wa) * .9);--x0:max(0px,calc((100cqw - var(--wa) * .58 - var(--wd)) / 2));--baja:calc(var(--wa) * .5 / 1.83);--y0:max(0px,calc((100cqh - var(--baja) - var(--wd) / 1.655) / 2))}
+.tu-mac__escena{position:relative;min-height:0;container-type:size;--wa:min(66cqw,116cqh);--wd:calc(var(--wa) * .9);--x0:max(0px,calc(100cqw - var(--wa) * .58 - var(--wd) - 1rem));--baja:calc(var(--wa) * .5 / 1.83);--y0:max(0px,calc((100cqh - var(--baja) - var(--wd) / 1.655) / 2))}
 /* cada ventana con la forma de su vídeo (Excel 1600×874, Finder 1920×1160): nada se recorta */
 .tu-mac__atras .ventana__pantalla{aspect-ratio:1600/874}
 .tu-mac__delante .ventana__pantalla{aspect-ratio:1920/1160}
 .tu-mac__atras{position:absolute;left:var(--x0);top:var(--y0);width:var(--wa)}
-/* --q 0 → escondida detrás · 1 → fuera, solapada y un poco girada */
+/* --q 0 → 1 al bajar: el Finder y el pósit giran un poco (los dos están siempre a la vista) */
 .tu-mac__delante{position:absolute;left:calc(var(--x0) + var(--wa) * .58);top:calc(var(--y0) + var(--baja));width:var(--wd);z-index:2;
-  transform:translate(calc((1 - var(--q,0)) * -30%), calc((1 - var(--q,0)) * -18%)) scale(calc(.9 + var(--q,0) * .1)) rotate(calc(var(--q,0) * 1.2deg));opacity:calc(var(--q,0) * 3);will-change:transform}
-.tu-mac__nota{position:absolute;z-index:3;left:max(0px,calc(var(--x0) + var(--wa) * .58 - 11rem));top:calc(var(--y0) + var(--baja) + var(--wd) / 1.655 - 4.5rem);width:13rem;font-size:var(--t-subtitulo)}
+  transform:rotate(calc(2.5deg - var(--q,0) * 3.5deg)) translateY(calc((.5 - var(--q,0)) * 1.25rem));will-change:transform}
+.tu-mac__nota{position:absolute;z-index:3;transform:rotate(calc(-7deg + var(--q,0) * 5deg));left:max(0px,calc(var(--x0) + var(--wa) * .58 - 11rem));top:calc(var(--y0) + var(--baja) + var(--wd) / 1.655 - 4.5rem);width:13rem;font-size:var(--t-subtitulo)}
 
 /* ---------- 10. Lo que hay dentro: ficha técnica en filas ---------- */
 .ficha{padding:2.5rem 0 5rem}

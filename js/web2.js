@@ -110,6 +110,7 @@
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
     fija.style.setProperty('--col', (F.x - m - hueco) + 'px');
+    document.documentElement.style.setProperty('--col-texto', (F.x - m - hueco) + 'px');   // «Tu Mac» usa las mismas columnas
   }
 
   // ---------- 3. Pasos y anotaciones ----------
@@ -170,11 +171,10 @@
     donde.textContent = s ? s.dataset.seccion : '';
   }
 
-  // ---------- 5. Tu Mac: el Excel de fondo; al bajar, el Finder sale de detrás ----------
+  // ---------- 5. Tu Mac: el Excel y el Finder juntos; al bajar giran un poco ----------
   const tumac = $('[data-tumac]');
   const tumacVideos = $$('video', tumac);
   const tumacNota = $('[data-tumac-nota]');
-  const NOTAS_TUMAC = ['Tus notas, en un Excel normal ✓', 'Tus carpetas, en el Finder ✓'];
   let tumacEmpezado = false;
   function empezarTuMac() {
     tumacEmpezado = true;
@@ -202,12 +202,8 @@
 
       // Tu Mac: la ventana de delante sale de detrás en cada momento
       const t = tumac.getBoundingClientRect();
-      const avance = limitar(-t.top / (t.height - vh));
       if (t.top < vh && !tumacEmpezado) empezarTuMac();
-      const finder = limitar((avance - 0.3) / 0.35);                 // el Finder sale entre el 30 % y el 65 % del tramo
-      tumac.style.setProperty('--q', finder.toFixed(4));
-      const nota = NOTAS_TUMAC[finder > 0.6 ? 1 : 0];
-      if (tumacNota.textContent !== nota) tumacNota.textContent = nota;
+      tumac.style.setProperty('--q', limitar((vh - t.top) / (t.height + vh)).toFixed(4));   // de 0 (entra) a 1 (sale)
 
       // Tarjeta: entra torcida desde abajo y se endereza a un tercio de la pantalla
       tarjeta.style.setProperty('--t', limitar((vh - tarjeta.getBoundingClientRect().top) / (vh * 0.65)).toFixed(4));
@@ -253,7 +249,7 @@
       videos.forEach((v) => v.pause());
       fija.append(fichas);
       tumacVideos.forEach((v) => { if (mirar) mirar.observe(v); });
-      tumacNota.textContent = 'Tus notas en Excel, tus carpetas en el Finder ✓';
+
     } else if (!apilado.matches && fichas) {
       fichas.remove(); fichas = null;
       ventana.style.display = '';

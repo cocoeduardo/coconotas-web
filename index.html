@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
 <link rel="preload" href="./fuentes/N27-Medium.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fuentes/Fraunces-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/tokens.css?v=5">
-<link rel="stylesheet" href="css/web2.css?v=5">
+<link rel="stylesheet" href="./css/tokens.css?v=10">
+<link rel="stylesheet" href="css/web2.css?v=10">
 </head>
 <body>
 
@@ -60,15 +60,15 @@
 
       <!-- El escritorio del profe (de adorno: carpetas, entregas, un pósit y una pegatina) -->
       <div class="escritorio" data-escritorio aria-hidden="true">
-        <div class="ic" style="--x:70.1%;--y:14.4%"><span class="carp"></span><small>2º Diseño Gráfico</small></div>
-        <div class="ic" style="--x:78.5%;--y:13.1%"><span class="carp"></span><small>1º GPI</small></div>
-        <div class="ic" style="--x:87.5%;--y:15.1%"><span class="carp carp--verde"></span><small>Rúbricas viejas</small></div>
-        <div class="ic ic--sel" style="--x:73.6%;--y:27.8%"><span class="doc"><i></i><i></i><b class="zip">ZIP</b></span><small>Entregas_FINAL (2).zip</small></div>
-        <div class="ic" style="--x:82.6%;--y:29.1%"><span class="doc"><i></i><i></i><i></i><b class="xls">XLSX</b></span><small>Notas 2ºB DEFINITIVO.xlsx</small></div>
-        <div class="ic" style="--x:77.1%;--y:42.2%"><span class="doc"><i></i><i></i><b class="pdf">PDF</b></span><small>IMG_4521 (1).pdf</small></div>
-        <div class="ic" style="--x:84%;--y:44%"><span class="doc"><img src="img/pdf-lucia.jpg" alt="" loading="lazy"><b class="pdf">PDF</b></span><small>Trabajo_Lucia_ok_v3.pdf</small></div>
-        <div class="nota" style="--x:61.1%;--y:33.3%">Corregir 2ºB antes del viernes!!</div>
-        <div class="pegatina" style="--x:90.7%;--y:26.2%">Hecha<br>en el<br><em>aula</em></div>
+        <div class="ic" style="--c:0;--r:0"><span class="carp"></span><small>2º Diseño Gráfico</small></div>
+        <div class="ic" style="--c:1;--r:0"><span class="carp"></span><small>1º GPI</small></div>
+        <div class="ic" style="--c:2;--r:0"><span class="carp carp--verde"></span><small>Rúbricas viejas</small></div>
+        <div class="ic ic--sel" style="--c:0;--r:1"><span class="doc"><i></i><i></i><b class="zip">ZIP</b></span><small>Entregas_FINAL (2).zip</small></div>
+        <div class="ic" style="--c:1;--r:1"><span class="doc"><i></i><i></i><i></i><b class="xls">XLSX</b></span><small>Notas 2ºB DEFINITIVO.xlsx</small></div>
+        <div class="ic" style="--c:0;--r:2"><span class="doc"><i></i><i></i><b class="pdf">PDF</b></span><small>IMG_4521 (1).pdf</small></div>
+        <div class="ic" style="--c:1;--r:2"><span class="doc"><img src="img/pdf-lucia.jpg" alt="" loading="lazy"><b class="pdf">PDF</b></span><small>Trabajo_Lucia_ok_v3.pdf</small></div>
+        <div class="nota" style="--c:-1.45;--r:1.5">Corregir 2ºB antes del viernes!!</div>
+        <div class="pegatina" style="--c:2.05;--r:1.25">Hecha<br>en el<br><em>aula</em></div>
       </div>
 
       <!-- El mensaje -->
@@ -119,7 +119,7 @@
     <div class="tu-mac__fija crema">
       <div class="seccion"><span><i>02</i>Tu Mac</span><span>Sin ataduras</span></div>
       <div class="tu-mac__cabecera">
-        <h2 class="titulo" id="titulo-tumac">¿Y si un día falla? <em>No pierdes nada.</em></h2>
+        <h2 class="titulo" id="titulo-tumac">¿Y si un día falla?<br><em>No pierdes nada.</em></h2>
         <div class="tu-mac__lado">
           <p class="entrada entrada--gris">CocoNotas no guarda nada en formatos raros ni en ningún servidor: todo es tuyo y se abre sin ella. Pruébala sin miedo.</p>
           <ul class="garantias">
@@ -132,7 +132,7 @@
       <div class="tu-mac__escena">
         <div class="ventana ventana--clara tu-mac__atras"><div class="ventana__pantalla"><video poster="videos/carteles/excel.jpg" muted loop playsinline preload="none" data-src="videos/excel.mp4" aria-label="Las notas del curso, abiertas en Excel"></video></div></div>
         <div class="ventana ventana--clara tu-mac__delante"><div class="ventana__pantalla"><video poster="videos/carteles/finder.jpg" muted loop playsinline preload="none" data-src="videos/finder.mp4" aria-label="Las carpetas del curso, en el Finder"></video></div></div>
-        <div class="nota tu-mac__nota" data-tumac-nota>Tus notas, en un Excel normal ✓</div>
+        <div class="nota tu-mac__nota" data-tumac-nota>Tu Excel y tus carpetas, como siempre ✓</div>
       </div>
     </div>
   </section>
@@ -227,6 +227,6 @@
   <p class="dialogo__aviso" data-aviso aria-live="polite"></p>
 </dialog>
 
-<script src="js/web2.js?v=5"></script>
+<script src="js/web2.js?v=10"></script>
 </body>
 </html>
