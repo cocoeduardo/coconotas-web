@@ -16,40 +16,41 @@
   const dos = (n) => String(n + 1).padStart(2, '0');
 
   // ---------- 1. Los 8 pasos: título (MAYÚSCULA + cursiva), frase, nota y anotaciones sobre la app ----------
-  // Las anotaciones van en % de la ventana: x, y = la pieza que señalan; «izq» = el rótulo a la izquierda del punto.
+  // Las anotaciones van en % de la ventana: x, y = la pieza que señalan; «izq» = la etiqueta a su izquierda.
+  // En «frase», lo que va entre <mark> sale subrayado como con el rotulador.
   const PASOS = [
     { corto: 'Recién abierta', titulo: 'CocoNotas, <em>recién abierta</em>',
-      frase: 'Todo empieza en la pantalla de inicio: tus cursos y lo último que corregiste, a un clic.',
+      frase: 'Todo empieza en la pantalla de inicio: <mark>tus cursos y lo último que corregiste, a un clic</mark>.',
       nota: 'Tus cursos son carpetas de tu Mac',
-      anot: [{ x: 52, y: 21, t: 'Tus cursos', d: 0.4, h: 5.3 }, { x: 27, y: 47, t: 'Lo último que abriste', d: 1, h: 5.3 }, { x: 75, y: 30, t: 'Se abre con su rúbrica', izq: true, d: 6.2, h: 9 }] },
+      anot: [{ x: 25, y: 17, t: 'Tus cursos', d: 0.4, h: 5.3 }, { x: 33, y: 35, t: 'Lo último que abriste', d: 1, h: 5.3 }, { x: 75, y: 30, t: 'Se abre con su rúbrica', izq: true, d: 6.2, h: 9 }] },
     { corto: 'Importar', titulo: 'Tu curso, <em>en un minuto</em>',
-      frase: 'Sueltas tu Excel de notas y tus carpetas. La IA monta el curso con sus evaluaciones, ejercicios y notas; antes de copiar nada, lo revisas.',
+      frase: 'Sueltas tu Excel de notas y tus carpetas. <mark>La IA monta el curso</mark> con sus evaluaciones, ejercicios y notas; antes de copiar nada, lo revisas.',
       nota: 'Con tu cuenta de IA · nada se copia sin tu visto bueno',
-      anot: [{ x: 35, y: 30, t: 'Tu Excel', d: 4.6, h: 8.8 }, { x: 78, y: 30, t: 'Tus carpetas', izq: true, d: 5.8, h: 8.8 }, { x: 62, y: 38, t: 'La IA lo lee', izq: true, d: 9.1, h: 9.7 }, { x: 45, y: 40, t: 'Lo revisas antes de copiar', d: 10.2, h: 11.9 }, { x: 40, y: 40, t: 'Tu curso, montado', d: 14.2, h: 18 }] },
+      anot: [{ x: 25, y: 42, t: 'Tu Excel', d: 4.6, h: 8.8 }, { x: 62, y: 42, t: 'Tus carpetas', d: 5.8, h: 8.8 }, { x: 69, y: 28, t: 'La IA lo lee', d: 8.8, h: 9.7 }, { x: 81, y: 64, izq: true, t: 'Lo revisas antes de copiar', d: 10.2, h: 11.9 }, { x: 40, y: 6.5, t: 'Tu curso, montado', d: 14.2, h: 18 }] },
     { corto: 'Entregas', titulo: 'Cada entrega, <em>con su alumno</em>',
-      frase: 'Abres un ejercicio y ves quién ha entregado y qué falta por corregir. Doble clic y se abre.',
+      frase: 'Abres un ejercicio y <mark>ves quién ha entregado y qué falta por corregir</mark>. Doble clic y se abre.',
       nota: 'Lo que ves es lo que hay en el Finder',
-      anot: [{ x: 30, y: 53, t: 'Cada alumno, su entrega', d: 0.4, h: 4.9 }, { x: 80, y: 11, t: 'Por corregir · corregidas', izq: true, d: 1, h: 4.9 }, { x: 75, y: 30, t: 'Con su rúbrica al lado', izq: true, d: 5.6, h: 9 }] },
+      anot: [{ x: 63, y: 45.5, t: 'Cada alumno, su entrega', d: 0.4, h: 4.9 }, { x: 97, y: 17, t: 'Por corregir · corregidas', izq: true, d: 1, h: 4.9 }, { x: 75, y: 30, t: 'Con su rúbrica al lado', izq: true, d: 5.6, h: 9 }] },
     { corto: 'Anota y puntúa', titulo: 'Anota y puntúa <em>a la vez</em>',
-      frase: 'Correcciones sobre el PDF y su rúbrica al lado, con la alumna ya puesta. La nota se calcula sola.',
+      frase: 'Correcciones sobre el PDF y su rúbrica al lado, con la alumna ya puesta. <mark>La nota se calcula sola.</mark>',
       nota: 'El original del alumno nunca se toca',
-      anot: [{ x: 44, y: 3.5, t: 'Herramientas', d: 0.8, h: 14 }, { x: 61, y: 46, t: 'Tu marca', izq: true, d: 4.6, h: 14 }, { x: 71, y: 17, t: 'Rúbrica al lado', izq: true, d: 6.2, h: 14 }, { x: 77, y: 88, t: 'La nota, sola', izq: true, d: 9.5, h: 14 }] },
+      anot: [{ x: 42, y: 10, t: 'Herramientas', d: 0.8, h: 14 }, { x: 61, y: 46, t: 'Tu marca', izq: true, d: 4.6, h: 14 }, { x: 71, y: 17, t: 'Rúbrica al lado', izq: true, d: 6.2, h: 14 }, { x: 77, y: 88, t: 'La nota, sola', izq: true, d: 9.5, h: 14 }] },
     { corto: 'La IA propone', titulo: 'La IA propone. <em>Tú decides.</em>',
-      frase: 'Con tu cuenta de ChatGPT, Claude o Gemini. Cada corrección queda pendiente (✦) hasta que la aceptas o la quitas.',
+      frase: 'Con tu cuenta de ChatGPT, Claude o Gemini. <mark>Cada corrección queda pendiente (✦) hasta que la aceptas</mark> o la quitas.',
       nota: 'La IA solo lee lo que le pides',
-      anot: [{ x: 82, y: 22, t: 'Se lo pides', izq: true, d: 3.6, h: 14 }, { x: 44, y: 36, t: '✦ Propuestas de la IA', d: 7, h: 14 }, { x: 84, y: 86, t: 'Tú decides', izq: true, d: 9.7, h: 11.2 }] },
+      anot: [{ x: 79, y: 31, t: 'Se lo pides', d: 3.6, h: 14 }, { x: 44, y: 36, t: '✦ Propuestas de la IA', d: 7, h: 14 }, { x: 84, y: 86, t: 'Tú decides', izq: true, d: 9.7, h: 11.2 }] },
     { corto: 'Calificaciones', titulo: 'La nota, <em>ya en su sitio</em>',
-      frase: 'Calificaciones funciona como un Excel de verdad: cada nota cuenta en su evaluación y en la final, con sus porcentajes.',
+      frase: 'Calificaciones funciona <mark>como un Excel de verdad</mark>: cada nota cuenta en su evaluación y en la final, con sus porcentajes.',
       nota: 'Se guarda en tu Calificaciones.xlsx',
-      anot: [{ x: 74, y: 3.5, t: 'Abrir en Excel', izq: true, d: 0.4, h: 2.4 }, { x: 54, y: 37, t: 'El 8,50 de Lucía', d: 5.6, h: 10 }, { x: 38, y: 37, t: 'Nota hasta hoy', d: 7, h: 10 }] },
+      anot: [{ x: 74, y: 3.5, t: 'Abrir en Excel', izq: true, d: 0.4, h: 2.4 }, { x: 72, y: 37, t: 'El 8,50 de Lucía', d: 5.6, h: 10 }, { x: 36, y: 20.5, t: 'Nota hasta hoy', d: 7, h: 10 }] },
     { corto: 'Ejercicio nuevo', titulo: 'Un ejercicio nuevo, <em>sin complicarte</em>',
-      frase: 'Lo creas en su bloque, le haces la rúbrica y CocoNotas le prepara su carpeta.',
+      frase: 'Lo creas en su bloque, le haces la rúbrica y <mark>CocoNotas le prepara su carpeta</mark>.',
       nota: 'Su columna en la tabla y su carpeta en el Finder',
-      anot: [{ x: 50, y: 41, t: 'Con rúbrica y carpeta', d: 3.8, h: 6.5 }, { x: 30, y: 30, t: 'La rúbrica, delante', d: 7.3, h: 12.8 }, { x: 88, y: 35, t: 'Su columna, lista', izq: true, d: 13.1, h: 99 }] },
+      anot: [{ x: 50, y: 41, t: 'Con rúbrica y carpeta', d: 3.8, h: 6.5 }, { x: 64, y: 55, t: 'La rúbrica, delante', d: 7.3, h: 12.8 }, { x: 97, y: 20, t: 'Su columna, lista', izq: true, d: 13.1, h: 99 }] },
     { corto: 'Suelta el .zip', titulo: 'Suelta <em>el .zip</em>',
-      frase: 'El de Classroom, tal cual: se abre solo y cada entrega encuentra a su alumno por el nombre. Sin IA.',
+      frase: 'El de Classroom, tal cual: <mark>se abre solo y cada entrega encuentra a su alumno por el nombre</mark>. Sin IA.',
       nota: 'Aunque cada uno lo llame a su manera',
-      anot: [{ x: 94, y: 52, t: 'Tu .zip de Classroom', izq: true, d: 1.4, h: 3 }, { x: 26, y: 19, t: 'Todas reconocidas solas', d: 4, h: 9 }, { x: 44, y: 60, t: 'Cada una, a su alumno', d: 4.8, h: 9 }] },
+      anot: [{ x: 94, y: 52, t: 'Tu .zip de Classroom', izq: true, d: 1.4, h: 3 }, { x: 48, y: 19, t: 'Todas reconocidas solas', d: 4, h: 9 }, { x: 63, y: 45.5, t: 'Cada una, a su alumno', d: 4.8, h: 9 }] },
   ];
 
   const escena = $('[data-escena]');
@@ -69,7 +70,8 @@
     el.className = 'na' + (a.izq ? ' na--izq' : '');
     el.style.setProperty('--x', a.x + '%');
     el.style.setProperty('--y', a.y + '%');
-    el.innerHTML = `<span class="na__linea"></span><span class="na__rotulo"><b>${String(k + 1).padStart(2, '0')}</b>${a.t}</span>`;
+    el.innerHTML = `<span class="na__rotulo">${a.t}</span>`;
+    el.style.setProperty('--g', (k % 2 ? 2.5 : -3) + 'deg');          // unas a un lado y otras al otro, como pegadas a mano
     el.dataset.paso = i;
     capa.append(el);
     return el;
@@ -132,7 +134,7 @@
     const poner = () => {
       $('[data-paso-numero]', paso).textContent = dos(n);
       $('[data-paso-titulo]', paso).innerHTML = PASOS[n].titulo;
-      $('[data-paso-frase]', paso).textContent = PASOS[n].frase;
+      $('[data-paso-frase]', paso).innerHTML = PASOS[n].frase;   // (texto nuestro, con <mark> en lo importante)
       $('[data-paso-nota]', paso).textContent = PASOS[n].nota;
       paso.classList.remove('cambiando');
     };
