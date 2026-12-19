@@ -158,35 +158,25 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .seccion a{text-decoration:none;color:var(--naranja-texto)}
 .seccion--clara{border-color:rgba(255,255,255,.7)}
 .seccion--clara i{background:var(--naranja)}
-.tu-mac{position:relative;height:calc(100vh * 2)}
-/* arriba el título y, a su derecha, el texto; debajo, la composición de ventanas a todo el ancho (como el boceto) */
-.tu-mac__fija{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:clamp(1rem,3vh,2rem);padding:4.5rem var(--m) 1.5rem}
-.tu-mac__cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem}
-.tu-mac__cabecera .titulo{font-size:max(1.75rem,min(var(--t-titulo),7vh))}
-.tu-mac__cabecera .entrada{font-size:min(var(--t-entrada),max(var(--t-pequeno),2.2vh))}
-.tu-mac__lado{display:flex;flex-direction:column;gap:1rem;width:min(28rem,38%);margin-right:9%}   /* a su derecha, la carpeta de copias */
+/* Una sección normal (no fija): la mesa ocupa SIEMPRE todo el ancho del contenido, con la proporción del boceto C
+   (lienzo «Coconotas UI 2.0»: mesa de 1360 × 575). Cada pieza va en % de la mesa; el pósit y la carpeta miden en
+   cqw (su letra crece con la mesa). --q (0 → 1, lo pone web2.js según se baja) gira un poco cada pieza. */
+.tu-mac{padding:2.5rem 0 7rem}
+.tu-mac__cabecera{display:grid;grid-template-columns:minmax(0,1fr) clamp(19rem,34%,30rem);column-gap:4%;align-items:start;margin:3.5rem 15% 0 0}
 .garantias{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(21,20,18,.18)}
-.garantias li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:clamp(.3rem,.9vh,.5rem) 0;border-top:1px solid rgba(21,20,18,.18);font-size:min(var(--t-pequeno),max(var(--t-etiqueta),1.8vh));line-height:1.35}
+.garantias li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem;padding:.55rem 0;border-top:1px solid rgba(21,20,18,.18);font-size:var(--t-pequeno);line-height:1.4}
 .garantias b{font-weight:500}
 .garantias span{color:var(--gris-oscuro)}
-/* La composición: cada pieza se mide con el ancho y el alto del hueco que queda (cqw/cqh), así cabe en cualquier pantalla.
-   --q va de 0 (la sección entra) a 1 (sale): cada pieza gira un poco a su manera. */
-/* La mesa del boceto C (lienzo «Coconotas UI 2.0»): 1360 × 575 puntos; cada pieza en % de la mesa, igual que allí.
-   La mesa ocupa el hueco que queda (lo más grande que quepa) y su letra (cqw) escala el pósit y la carpeta.
-   --q va de 0 (la sección entra) a 1 (sale): cada pieza gira un poco a su manera. */
-.tu-mac__escena{position:relative;flex:1;min-height:0;container:tumac / size;display:grid;place-items:center}
-/* si la mesa no llega a todo el ancho (pantalla baja), la carpeta caería sobre el texto: se quita (es solo adorno) */
-@container tumac (min-aspect-ratio: 12/5){.tu-mac__carpeta{display:none}}
-.tu-mac__mesa{position:relative;width:min(100cqw,calc(100cqh * 1360 / 575));aspect-ratio:1360/575;container-type:inline-size}
+.tu-mac__mesa{position:relative;margin-top:3%;aspect-ratio:1360/575;container-type:inline-size}
 .tu-mac__mesa > *{position:absolute;will-change:transform}
 .tu-mac__app{left:0;top:4.35%;width:63.2%;z-index:1;transform:rotate(calc(-.6deg + var(--q,0) * 1.2deg))}
-.tu-mac__excel{left:44.1%;top:27%;width:55.9%;z-index:2;transform:rotate(calc(1.2deg - var(--q,0) * 1.8deg)) translateY(calc((.5 - var(--q,0)) * 1rem))}
+.tu-mac__excel{left:44.1%;top:27%;width:55.9%;z-index:2;transform:rotate(calc(1.2deg - var(--q,0) * 1.8deg))}
+.tu-mac__finder{left:71.3%;top:.9%;width:27.9%;z-index:3;transform:rotate(calc(-2deg + var(--q,0) * 2.5deg))}
 .tu-mac__excel .ventana__pantalla{aspect-ratio:1600/874}
-.tu-mac__finder{left:71.3%;top:.9%;width:27.9%;z-index:3;transform:rotate(calc(-2deg + var(--q,0) * 2.5deg)) translateY(calc(var(--q,0) * -.75rem))}
 .tu-mac__finder .ventana__pantalla{aspect-ratio:1920/1160}
 .ventana__pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tu-mac__nota{left:33.8%;top:89.6%;z-index:4;width:10em;font-size:1.55cqw;transform:rotate(calc(-6deg + var(--q,0) * 4deg))}
-.tu-mac__carpeta{left:91%;top:-25%;z-index:4;font-size:1.17cqw;transform:rotate(calc(-3deg + var(--q,0) * 6deg)) translateY(calc(var(--q,0) * -.75rem))}
+.tu-mac__carpeta{left:91.5%;top:-20%;z-index:4;font-size:1.17cqw;transform:rotate(calc(-3deg + var(--q,0) * 6deg))}
 
 /* ---------- 10. Lo que hay dentro: ficha técnica en filas ---------- */
 .ficha{padding:2.5rem 0 5rem}
@@ -249,8 +239,8 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 /* ---------- 14. Móvil y movimiento reducido: sin escenas fijas, todo apilado ---------- */
 /* (también las pantallas verticales, más altas que anchas: monitor girado, tableta) */
 @media (max-width: 56rem), (prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1){
-  .escena,.tu-mac{height:auto}
-  .escena__fija,.tu-mac__fija{position:static;height:auto;overflow:visible}
+  .escena{height:auto}
+  .escena__fija{position:static;height:auto;overflow:visible}
   .escena__fija{display:flex;flex-direction:column;gap:2rem;padding:0 0 3.5rem}
   .arriba{position:static;transform:none;opacity:1}
   .mensaje{position:static;width:auto;padding:0 var(--m);transform:none;opacity:1}
@@ -262,17 +252,12 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .ficha-paso h3{margin:0;font-size:var(--t-titulo-2);line-height:1;font-weight:500;letter-spacing:-.02em;text-transform:uppercase}
   .ficha-paso p{margin:0;font-size:var(--t-cuerpo);line-height:1.55;color:var(--tinta)}
   .ficha-paso .ventana{width:100%}
-  .tu-mac__fija{display:flex;flex-direction:column;gap:1.75rem;padding:3.5rem var(--m)}
-  .tu-mac__lado{width:auto}
-  .tu-mac__cabecera{flex-direction:column;align-items:flex-start;gap:1rem}
-  .tu-mac__escena{flex:none;display:flex;flex-direction:column;gap:1rem}
-  .tu-mac__escena{container-type:normal}
-  .tu-mac__escena{display:block;place-items:normal}   /* (centrar en bloque encogería la mesa) */
-  .tu-mac__mesa{width:auto;aspect-ratio:auto;container-type:normal;display:flex;flex-direction:column;gap:1rem}
-  .tu-mac__mesa > *{position:static}
-  .tu-mac__app,.tu-mac__finder,.tu-mac__excel{position:static;width:100%;transform:none}
+  .tu-mac{padding:3.5rem 0}
+  .tu-mac__cabecera{grid-template-columns:1fr;row-gap:1.5rem;margin:2rem 0 0}
+  .tu-mac__mesa{aspect-ratio:auto;container-type:normal;display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+  .tu-mac__mesa > *{position:static;width:100%;transform:none}
   .tu-mac__carpeta{display:none}
-  .tu-mac__nota{position:static;margin:0 auto;transform:rotate(-4deg);font-size:var(--t-subtitulo)}
+  .tu-mac__nota{width:auto;max-width:16rem;margin:0 auto;font-size:var(--t-subtitulo);transform:rotate(-3deg)}
   .tarjeta{grid-template-columns:1fr;gap:2.5rem;padding:2.5rem 1.5rem 3rem;transform:none}
   .tarjeta .pegatina{left:auto;right:1rem;top:1rem;width:5.5rem;height:5.5rem;font-size:var(--t-mini)}
   .preguntas__fila{grid-template-columns:1fr;gap:2rem}

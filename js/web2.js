@@ -175,7 +175,6 @@
   // ---------- 5. Tu Mac: el Excel y el Finder juntos; al bajar giran un poco ----------
   const tumac = $('[data-tumac]');
   const tumacVideos = $$('video', tumac);
-  const tumacNota = $('[data-tumac-nota]');
   let tumacEmpezado = false;
   function empezarTuMac() {
     tumacEmpezado = true;
@@ -201,7 +200,7 @@
       if (listo !== fija.classList.contains('listo')) { fija.classList.toggle('listo', listo); anotar(); }
       ponerPaso(limitar(Math.floor(recorrido / vh) - 1, 0, PASOS.length - 1));
 
-      // Tu Mac: la ventana de delante sale de detrás en cada momento
+      // Tu Mac: el Finder empieza a sonar al llegar; las piezas giran un poco según se baja (--q de 0 a 1)
       const t = tumac.getBoundingClientRect();
       if (t.top < vh && !tumacEmpezado) empezarTuMac();
       tumac.style.setProperty('--q', limitar((vh - t.top) / (t.height + vh)).toFixed(4));   // de 0 (entra) a 1 (sale)
