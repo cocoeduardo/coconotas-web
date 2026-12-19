@@ -7,7 +7,7 @@
    ===================================================================== */
 (() => {
   const REPO = 'cocoeduardo/CocoNotas';
-  const apilado = matchMedia('(max-width: 56rem), (prefers-reduced-motion: reduce)');
+  const apilado = matchMedia('(max-width: 56rem), (prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1)');   // igual que el CSS
   const limitar = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const $ = (s, r = document) => r.querySelector(s);
@@ -91,20 +91,25 @@
     const vw = innerWidth, vh = innerHeight;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const m = Math.max(2.5 * rem, (vw - 90 * rem) / 2);              // margen: el contenido nunca pasa de 90rem (como --m)
-    const col = Math.max(250, Math.min(340, (vw - 2 * m) * 0.23));  // columna del texto del paso
-    const izq = m + col + 40;
-    const altoLibre = vh - 88 - 76;                                 // entre la píldora y las pastillas
+    // (todas las medidas en rem: siguen al tamaño de letra, como el CSS)
+    const col = Math.max(15.5 * rem, Math.min(21.25 * rem, (vw - 2 * m) * 0.23));  // columna del texto del paso
+    const hueco = 2.5 * rem;                                                       // entre el texto y la ventana
+    const izq = m + col + hueco;
+    const arriba = 5.5 * rem;                                                      // la píldora
+    const abajo = listaPasos.offsetHeight + 2.75 * rem;                            // las pastillas (una o dos filas)
+    const altoLibre = vh - arriba - abajo;
     const w = Math.min(vw - m - izq, altoLibre * 2560 / 1580);
     const h = w * 1580 / 2560;
-    const F = { x: vw - m - w, y: 88 + (altoLibre - h) / 2, w };
+    const F = { x: vw - m - w, y: arriba + (altoLibre - h) / 2, w };
     // al llegar: debajo del mensaje, casi a todo el ancho
     const finMensaje = mensaje.offsetTop + mensaje.offsetHeight;
-    const S = { x: m, y: Math.min(finMensaje + 44, vh - 160), w: vw - 2 * m };
+    const S = { x: m, y: Math.min(finMensaje + 2.75 * rem, vh - 4 * rem), w: vw - 2 * m };   // la app asoma siempre
     G = { F, S };
+    fija.style.setProperty('--sy', S.y + 'px');                    // el escritorio de adorno, por encima de la ventana
     ventana.style.left = F.x + 'px';
     ventana.style.top = F.y + 'px';
     ventana.style.width = F.w + 'px';
-    fija.style.setProperty('--col', (F.x - m - 40) + 'px');
+    fija.style.setProperty('--col', (F.x - m - hueco) + 'px');
   }
 
   // ---------- 3. Pasos y anotaciones ----------
@@ -220,7 +225,7 @@
   // «Cómo funciona» y «Ver cómo funciona»: hasta la demo, con la ventana ya en su sitio
   $$('[data-ver-demo]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
-    const destino = apilado.matches ? ventana.getBoundingClientRect().top + scrollY - 80 : escena.offsetTop + innerHeight + 2;
+    const destino = apilado.matches ? ventana.getBoundingClientRect().top + scrollY - 5 * parseFloat(getComputedStyle(document.documentElement).fontSize) : escena.offsetTop + innerHeight + 2;
     scrollTo({ top: destino, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
