@@ -175,7 +175,11 @@
   // ---------- 3. Pasos y anotaciones ----------
   let actual = null;    // 0…7 = los pasos
   let cambio;
-  const cargar = (v) => { if (esVideo(v) && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; };
+  // Los vídeos que aún no se han pedido se bajan en segundo plano (sección 10) y se guardan aquí: cuando toca ponerlos,
+  // ya están en el aparato y arrancan al instante, sin tirones ni esperas (también en el iPhone, que no precarga solo).
+  const calientes = new Map();   // dirección del vídeo → copia local ya bajada
+  const fuente = (url) => calientes.get(url) || url;
+  const cargar = (v) => { if (esVideo(v) && !v.getAttribute('src') && v.dataset.src) v.src = fuente(v.dataset.src); };
   const cartel = (v) => {
     if (v && v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster;
     // (el paso 03 lleva además su fondo: la captura de Illustrator)
@@ -524,8 +528,8 @@
       if (cerca) c.vids.forEach((v) => { if (!v.getAttribute('poster') && v.dataset.poster) v.poster = v.dataset.poster; });
       if (cerca && c.fondo && !c.fondo.getAttribute('src')) c.fondo.src = c.fondo.dataset.src;
       c.vids.forEach((v) => {
-        if (i === n) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.currentTime = 0; reproducir(v); }
-        else { v.pause(); if (i === n + 1 && !v.getAttribute('src')) { v.preload = 'metadata'; v.src = v.dataset.src; } }
+        if (i === n) { if (!v.getAttribute('src')) v.src = fuente(v.dataset.src); v.currentTime = 0; reproducir(v); }
+        else { v.pause(); if (i === n + 1 && !v.getAttribute('src')) { v.preload = 'auto'; v.src = fuente(v.dataset.src); } }
       });
     });
     movil.tramos.forEach((b, i) => { b.classList.toggle('ok', i < n); b.classList.toggle('on', i === n); if (i !== n) b.style.removeProperty('--v'); });
@@ -665,6 +669,36 @@
         mover(d, abrir);
       });
     });
+  })();
+
+  // ---------- 10b. Calentar: bajar los vídeos en segundo plano ----------
+  // Pasada la carga, de uno en uno y empezando por los que vienen después del paso en que estás, se bajan los vídeos
+  // (unos 14 MB en total) para que al llegar a cada paso ya estén. Se salta si el aparato pide ahorrar datos o la
+  // conexión es muy lenta.
+  (function calentar() {
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g/.test(c.effectiveType || ''))) return;
+    const lista = [];
+    pantallas.forEach((v) => { if (esVideo(v) && v.dataset.src) lista.push({ url: v.dataset.src, paso: +v.dataset.paso }); });
+    if (videoIpad && videoIpad.dataset.src) lista.push({ url: videoIpad.dataset.src, paso: IPAD });
+    const dir = (u) => new URL(u, location.href).href;
+    async function seguir() {
+      while (lista.length) {
+        const a = actual !== null && actual >= 0 ? actual : 0;
+        lista.sort((p, q) => ((p.paso - a + 8) % 8) - ((q.paso - a + 8) % 8));
+        const { url } = lista.shift();
+        if (calientes.has(url) || $$('video').some((v) => v.getAttribute('src') === url)) continue;   // ya se está bajando
+        try {
+          const r = await fetch(dir(url));
+          if (!r.ok) continue;
+          calientes.set(url, URL.createObjectURL(await r.blob()));
+        } catch (e) { /* si falla, ese vídeo se pedirá normal cuando toque */ }
+        await new Promise((ok) => setTimeout(ok, 150));
+      }
+      const fondo = $('.flotante__fondo', ventana); if (fondo && !fondo.getAttribute('src')) fondo.src = fondo.dataset.src;
+    }
+    const empezar = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(seguir, { timeout: 3000 }) : seguir()), 800);
+    if (document.readyState === 'complete') empezar(); else addEventListener('load', empezar, { once: true });
   })();
 
   // ---------- 11. Año del pie ----------
