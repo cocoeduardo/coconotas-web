@@ -271,6 +271,7 @@
     donde.textContent = texto;
     const despues = texto ? donde.offsetWidth : 0;
     if (primero || matchMedia('(prefers-reduced-motion: reduce)').matches) { donde.style.width = texto ? '' : '0px'; return; }
+    if (texto && Math.abs(antes - despues) <= 3) { donde.style.width = ''; return; }   // mismo ancho (01 → 02…): solo cambia el número, sin parpadeo
     donde.style.width = antes + 'px';
     void donde.offsetWidth;                         // (el navegador apunta el ancho de antes…)
     donde.style.width = despues + 'px';             // (…y la transición lleva al nuevo)
