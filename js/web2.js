@@ -249,7 +249,7 @@
     const vh = innerHeight;
     const enEscena = M.finEscena - scrollY > vh * 0.5;
     // (en el móvil, a la vez que la barra de abajo: cuando la app del 01 sube a su sitio)
-    const ver = (movil && movil.inicio.length ? scrollY > movil.inicio[0] - vh * 0.35 : recorrido > vh * 0.45) || !enEscena;
+    const ver = (movil && movil.inicio.length ? scrollY > movil.inicio[0] * 0.5 : recorrido > vh * 0.45) || !enEscena;
     if (ver !== pildora.classList.contains('ver')) pildora.classList.toggle('ver', ver);
     if (enEscena) { ponerDonde(actual !== null && actual >= 0 ? (movil ? `${dos(actual)} / 08` : `${dos(actual)} / 08 · ${PASOS[actual].corto}`) : ''); return; }
     const s = M.secciones.filter(([y]) => y - scrollY < vh * 0.5).pop();
@@ -549,7 +549,7 @@
     if (fuerte !== movilFuerte) { movilFuerte = fuerte; document.documentElement.classList.toggle('snap-fuerte', fuerte); }
     // el texto de cada tarjeta va un pelín por delante de su app mientras se mueve (se nota el empujón)
     // «Siguiente» y la barra, solo mientras hay tarjetas en pantalla
-    const ver = y > movil.inicio[0] - vh * 0.35 && y < movil.fin - vh * 0.6;
+    const ver = y > movil.inicio[0] * 0.5 && y < movil.fin - vh * 0.6;
     if (ver !== movil.abajo.classList.contains('ver')) { movil.abajo.classList.toggle('ver', ver); movil.tapa.classList.toggle('ver', ver); }
   }
 
