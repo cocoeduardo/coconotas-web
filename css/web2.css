@@ -174,8 +174,9 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 /* Lo que va debajo de la frase de un paso: los logos de las IA */
 .paso__extra:empty{display:none}
 .ias{display:flex;flex-wrap:wrap;gap:.375rem}
-.ias span{display:inline-flex;align-items:center;gap:.375rem;height:2.125rem;padding:0 .7rem;border-radius:var(--redondo);background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);font-size:var(--t-etiqueta);font-weight:600}
+.ias span{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;height:2.125rem;padding:0 .95rem;border-radius:var(--redondo);background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);font-size:var(--t-etiqueta);font-weight:600}
 .ias img{display:block;width:auto}
+.ias span:last-child{padding-left:.75rem}   /* la estrella de Gemini acaba en punta a la izquierda y parece que se va a la derecha */
 
 /* Paso 03: Illustrator de fondo (una captura, se ve mientras suena su paso) y la rúbrica flotante encima (vídeo de su
    ventanita, 372 × 748 puntos sobre la ventana de Illustrator de 1277 × 788: arriba a la derecha, como en el Mac) */
@@ -344,9 +345,13 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .tp__app .tableta__lapiz{filter:drop-shadow(0 0 .6px rgba(0,0,0,.45)) drop-shadow(1px 3px 4px rgba(40,25,10,.25))}
 
   /* abajo, fijos: «Siguiente» y la barra, sobre un degradado crema por el que pasan las tarjetas */
-  .movil-abajo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.875rem;padding:2.75rem var(--m) calc(1.25rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(243,239,232,0),#f3efe8 24%);transform:translateY(110%);transition:transform .45s var(--curva);pointer-events:none}
+  .movil-abajo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.875rem;padding:2.75rem var(--m) calc(1.25rem + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .45s var(--curva);pointer-events:none}
+  /* los degradados de arriba y abajo llevan el mismo grano que el fondo: el fondo con grano se desvanece (máscara), no un color liso */
+  .movil-abajo::before,.movil-tapa{background:#f3efe8 url("../img/grano-crema.png") 0 0 / 240px 240px}
+  .movil-abajo::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+  .movil-tapa{-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
   .movil-abajo.ver{transform:none;pointer-events:auto}
-  .movil-tapa{position:fixed;z-index:55;left:0;right:0;top:0;height:5.25rem;background:linear-gradient(#f3efe8 68%,rgba(243,239,232,0));opacity:0;transition:opacity .45s var(--curva);pointer-events:none}
+  .movil-tapa{position:fixed;z-index:55;left:0;right:0;top:0;height:5.25rem;opacity:0;transition:opacity .45s var(--curva);pointer-events:none}
   .movil-tapa.ver{opacity:1}
   .movil-sig{display:inline-flex;align-items:center;gap:.45rem;height:var(--boton-alto);padding:var(--boton-relleno);border-radius:var(--redondo);box-shadow:inset 0 0 0 1.5px var(--tinta);background:rgba(243,239,232,.9);color:var(--tinta);font-size:var(--t-pequeno);font-weight:500;text-decoration:none;white-space:nowrap}
   .movil-sig svg{width:1rem;height:1rem}
