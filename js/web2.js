@@ -231,7 +231,7 @@
   }
   // a cada fotograma mientras suena el vídeo (el «timeupdate» del navegador llega solo 4 veces por segundo); en el paso
   // del iPad, además, el vídeo del iPad se mantiene al compás del Mac
-  let movil = null;   // la versión de móvil (sección 7), cuando toca
+  let movil = null, movilFuerte = false;   // la versión de móvil (sección 7), cuando toca
   (function bucle() {
     if (movil) bucleMovil();
     const v = actual >= 0 ? pantalla(actual) : null;
@@ -368,20 +368,21 @@
     const hasta = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
     if (salto) cancelAnimationFrame(salto.raf);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(hasta - desde) < 2) { salto = null; scrollTo(0, hasta); return; }
-    const dura = Math.min(1600, 600 + Math.abs(hasta - desde) / innerHeight * 90);
+    const dura = apilado.matches ? Math.min(1500, 800 + Math.abs(hasta - desde) / innerHeight * 260) : Math.min(1600, 600 + Math.abs(hasta - desde) / innerHeight * 90);
     const t0 = performance.now();
-    const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // acelera y frena
+    const curva = apilado.matches ? (t) => 0.5 - 0.5 * Math.cos(Math.PI * t) : (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // acelera y frena (en móvil, lo más suave: senoidal)
+    document.documentElement.classList.add('sin-snap');   // el snap del navegador no pelea con la animación
     salto = { paso, raf: 0 };
     if (paso !== null) ponerPaso(paso);
     const avanzar = (ahora) => {
       const t = Math.min(1, (ahora - t0) / dura);
       scrollTo(0, desde + (hasta - desde) * curva(t));
       if (t < 1) salto.raf = requestAnimationFrame(avanzar);
-      else { salto = null; cada(); }
+      else { salto = null; document.documentElement.classList.remove('sin-snap'); cada(); }
     };
     salto.raf = requestAnimationFrame(avanzar);
   }
-  const parar = () => { if (salto) { cancelAnimationFrame(salto.raf); salto = null; cada(); } };
+  const parar = () => { if (salto) { cancelAnimationFrame(salto.raf); salto = null; document.documentElement.classList.remove('sin-snap'); cada(); } };
   ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, parar, { passive: true }));
   // «Cómo funciona» y «Ver cómo funciona»: hasta la demo, con la ventana ya en su sitio
   $$('[data-ver-demo]').forEach((a) => a.addEventListener('click', (e) => {
@@ -502,9 +503,9 @@
   function medirMovil() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const t0 = movil.T[0];
-    movil.m01 = 4 * rem + t0.texto.offsetHeight + rem;
+    movil.m01 = 5.25 * rem + t0.texto.offsetHeight + rem;
     t0.app.style.setProperty('--m01', movil.m01 + 'px');
-    movil.inicio = movil.T.map((c, i) => (i ? enPagina(c.el) - 4 * rem : enPagina(c.app) - movil.m01 + 4 * rem - 4 * rem));
+    movil.inicio = movil.T.map((c, i) => (i ? enPagina(c.el) - 5.25 * rem : 0));
     movil.inicio[0] = enPagina(t0.app) - movil.m01;
     const u = movil.T[movil.T.length - 1].el;
     movil.fin = enPagina(u) + u.offsetHeight;
@@ -535,10 +536,14 @@
     movil.inicio.forEach((ini, i) => { if (y > ini - vh * 0.5) n = i; });
     activarMovil(n);
     // el texto del 01 aparece cuando su app sube a su sitio; el mensaje y el escritorio se van a la vez
-    const falta = movil.inicio[0] - y;
-    const o = limitar(1 - falta / (vh * 0.3));
-    poner(movil.T[0].texto, '--o', o.toFixed(3));
-    poner(escritorio, '--movil-o', (1 - o).toFixed(3)); poner(mensaje, '--movil-o', (1 - o).toFixed(3));
+    // (primero se va el mensaje y, cuando ya no está, entra el texto: nunca se ven los dos a la vez)
+    const q = limitar(1 - (movil.inicio[0] - y) / Math.max(1, movil.inicio[0]));
+    const sale = (1 - limitar(q / 0.4)).toFixed(3);
+    poner(movil.T[0].texto, '--o', limitar((q - 0.6) / 0.4).toFixed(3));
+    poner(escritorio, '--movil-o', sale); poner(mensaje, '--movil-o', sale);
+    // snap obligatorio desde arriba hasta la última tarjeta; pasada esa, la página baja libre
+    const fuerte = y < movil.inicio[movil.inicio.length - 1] - 2;
+    if (fuerte !== movilFuerte) { movilFuerte = fuerte; document.documentElement.classList.toggle('snap-fuerte', fuerte); }
     // el texto de cada tarjeta va un pelín por delante de su app mientras se mueve (se nota el empujón)
     if (!sinMovimiento.matches) movil.T.forEach((c, i) => {
       if (!i) return;
@@ -579,7 +584,7 @@
       actual = null; movilActual = -1;
     } else if (!apilado.matches && movil) {
       movil.T.forEach((c) => c.vids.forEach((v) => v.pause()));
-      movil.cont.remove(); movil.abajo.remove(); movil = null;
+      movil.cont.remove(); movil.abajo.remove(); movil = null; movilFuerte = false; document.documentElement.classList.remove('snap-fuerte');
       ventana.style.display = '';
       actual = null;
     }

@@ -290,6 +290,9 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 .movil-abajo,.tarjeta__movil{display:none}
 @media (max-width: 56rem), (prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1){
   html{scroll-snap-type:y proximity}
+  html.snap-fuerte{scroll-snap-type:y mandatory}
+  html.sin-snap{scroll-snap-type:none !important}
+  .arriba{scroll-snap-align:start}
   .escena{height:auto}
   .escena__fija{position:static;height:auto;overflow:visible;display:flex;flex-direction:column;gap:2rem;padding:0 0 2rem}
   .arriba{position:static;transform:none;opacity:1;order:0}
@@ -309,18 +312,19 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 
   /* las tarjetas: texto y app; cada una ocupa (casi) una pantalla, así la siguiente espera tras la barra de abajo */
   .tarjetas{order:3;display:flex;flex-direction:column;padding:0 var(--m)}
-  .tarjeta-paso{position:relative;width:100%;max-width:34rem;margin:0 auto;min-height:calc(100svh - 10.5rem);display:flex;flex-direction:column;gap:1rem;scroll-snap-align:start;scroll-margin-top:4rem}
+  .tarjeta-paso{position:relative;width:100%;max-width:34rem;margin:0 auto;min-height:calc(100svh - 11.75rem);display:flex;flex-direction:column;gap:1rem;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:5.25rem}
   .tp__texto{display:flex;flex-direction:column;gap:.625rem;will-change:transform}
   .tp__texto h3{margin:0;font-size:var(--t-titulo-2);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
   .tp__frase{margin:0;font-size:var(--t-cuerpo);line-height:1.5;color:var(--tinta)}
   .tp__frase mark{background-size:100% 108%}
   .tp__app{position:relative;container-type:inline-size}
   .tp__app > .notas-app{z-index:3}
-  .tp__app .ventana{width:100%;margin:0}
+  .tp__app .ventana{width:100%;margin:0;border-radius:1.4cqw}
+  .escena__fija > .ventana{border-radius:calc((100vw - 2 * var(--m)) * .014)}
   /* la del 01: su app es la que se ve al llegar; su texto, encima, aparece cuando sube (--o lo pone web2.js) */
-  .tarjeta-paso:first-child{scroll-snap-align:none}
+  .tarjeta-paso:first-child{scroll-snap-align:none;scroll-snap-stop:normal}
   .tarjeta-paso:first-child .tp__texto{position:absolute;left:0;right:0;bottom:calc(100% + 1rem);opacity:var(--o,0);z-index:1}
-  .tarjeta-paso:first-child .tp__app{scroll-snap-align:start;scroll-margin-top:var(--m01,14rem)}
+  .tarjeta-paso:first-child .tp__app{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:var(--m01,14rem)}
   /* etiquetas, más pequeñas */
   .tarjetas .na__rotulo{height:1.5rem;padding:0 .625rem;font-size:.625rem}
   /* 03: Illustrator detrás y la rúbrica delante, el doble de grande */
