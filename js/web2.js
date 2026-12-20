@@ -487,8 +487,11 @@
     });
     abajo.innerHTML = `<a class="movil-sig" href="#" data-siguiente><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a><div class="prog">${barra}</div></div></div>`;
     document.body.append(abajo);
+    const tapa = document.createElement('div');   // el degradado crema bajo la píldora: tapa lo que pasa por arriba
+    tapa.className = 'movil-tapa';
+    document.body.append(tapa);
     fija.append(cont);
-    const m = { cont, T, abajo, tramos: $$('.tramo', abajo), sig: $('[data-siguiente]', abajo), inicio: [], fin: 0, m01: 0 };
+    const m = { cont, T, abajo, tapa, tramos: $$('.tramo', abajo), sig: $('[data-siguiente]', abajo), inicio: [], fin: 0, m01: 0 };
     m.tramos.forEach((b, k) => b.addEventListener('click', () => irA(m.inicio[k])));
     m.sig.addEventListener('click', (e) => {
       e.preventDefault();
@@ -545,16 +548,9 @@
     const fuerte = y < movil.inicio[movil.inicio.length - 1] - 2;
     if (fuerte !== movilFuerte) { movilFuerte = fuerte; document.documentElement.classList.toggle('snap-fuerte', fuerte); }
     // el texto de cada tarjeta va un pelín por delante de su app mientras se mueve (se nota el empujón)
-    if (!sinMovimiento.matches) movil.T.forEach((c, i) => {
-      if (!i) return;
-      const dist = movil.inicio[i] - y;
-      if (Math.abs(dist) > vh * 1.2) return;
-      const q = limitar(Math.abs(dist) / (vh * 0.75));
-      poner(c.texto, 'transform', `translateY(${(-36 * 4 * q * (1 - q)).toFixed(1)}px)`);
-    });
     // «Siguiente» y la barra, solo mientras hay tarjetas en pantalla
     const ver = y > movil.inicio[0] - vh * 0.35 && y < movil.fin - vh * 0.6;
-    if (ver !== movil.abajo.classList.contains('ver')) movil.abajo.classList.toggle('ver', ver);
+    if (ver !== movil.abajo.classList.contains('ver')) { movil.abajo.classList.toggle('ver', ver); movil.tapa.classList.toggle('ver', ver); }
   }
 
   // A cada fotograma: las etiquetas de la tarjeta que manda (en su tramo del vídeo y con la tarjeta quieta), el tramo
@@ -584,7 +580,7 @@
       actual = null; movilActual = -1;
     } else if (!apilado.matches && movil) {
       movil.T.forEach((c) => c.vids.forEach((v) => v.pause()));
-      movil.cont.remove(); movil.abajo.remove(); movil = null; movilFuerte = false; document.documentElement.classList.remove('snap-fuerte');
+      movil.cont.remove(); movil.abajo.remove(); movil.tapa.remove(); movil = null; movilFuerte = false; document.documentElement.classList.remove('snap-fuerte');
       ventana.style.display = '';
       actual = null;
     }

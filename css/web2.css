@@ -312,8 +312,8 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
 
   /* las tarjetas: texto y app; cada una ocupa (casi) una pantalla, así la siguiente espera tras la barra de abajo */
   .tarjetas{order:3;display:flex;flex-direction:column;padding:0 var(--m)}
-  .tarjeta-paso{position:relative;width:100%;max-width:34rem;margin:0 auto;min-height:calc(100svh - 11.75rem);display:flex;flex-direction:column;gap:1rem;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:5.25rem}
-  .tp__texto{display:flex;flex-direction:column;gap:.625rem;will-change:transform}
+  .tarjeta-paso{position:relative;width:100%;max-width:34rem;margin:0 auto;min-height:calc(100svh - 9.5rem);display:flex;flex-direction:column;gap:1rem;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:5.25rem}
+  .tp__texto{display:flex;flex-direction:column;gap:.625rem}
   .tp__texto h3{margin:0;font-size:var(--t-titulo-2);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
   .tp__frase{margin:0;font-size:var(--t-cuerpo);line-height:1.5;color:var(--tinta)}
   .tp__frase mark{background-size:100% 108%}
@@ -341,8 +341,10 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .tp__app .tableta__lapiz{filter:drop-shadow(0 0 .6px rgba(0,0,0,.45)) drop-shadow(1px 3px 4px rgba(40,25,10,.25))}
 
   /* abajo, fijos: «Siguiente» y la barra, sobre un degradado crema por el que pasan las tarjetas */
-  .movil-abajo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.875rem;padding:2.75rem var(--m) calc(1.25rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(243,239,232,0),#f3efe8 34%);transform:translateY(110%);transition:transform .45s var(--curva);pointer-events:none}
+  .movil-abajo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.875rem;padding:2.75rem var(--m) calc(1.25rem + env(safe-area-inset-bottom));background:linear-gradient(rgba(243,239,232,0),#f3efe8 24%);transform:translateY(110%);transition:transform .45s var(--curva);pointer-events:none}
   .movil-abajo.ver{transform:none;pointer-events:auto}
+  .movil-tapa{position:fixed;z-index:55;left:0;right:0;top:0;height:5.25rem;background:linear-gradient(#f3efe8 68%,rgba(243,239,232,0));opacity:0;transition:opacity .45s var(--curva);pointer-events:none}
+  .movil-tapa.ver{opacity:1}
   .movil-sig{display:inline-flex;align-items:center;gap:.45rem;height:var(--boton-alto);padding:var(--boton-relleno);border-radius:var(--redondo);box-shadow:inset 0 0 0 1.5px var(--tinta);background:rgba(243,239,232,.9);color:var(--tinta);font-size:var(--t-pequeno);font-weight:500;text-decoration:none;white-space:nowrap}
   .movil-sig svg{width:1rem;height:1rem}
   .movil-abajo .prog{width:100%;max-width:34rem;display:flex;gap:.875rem}
@@ -383,6 +385,7 @@ em{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-style:italic;font
   .barra{padding:.875rem 1.25rem 0}
   .pastillas-nav .pn:not(.pn--naranja){display:none}
   .pie{height:13rem}
+  .pie__marca{font-size:15.4vw;display:flex;justify-content:center}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none !important}
